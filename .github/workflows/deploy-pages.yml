@@ -4,7 +4,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, my-dev]
   # 支持在 Actions 页面手动触发重新部署
   workflow_dispatch:
 
