@@ -42,6 +42,10 @@ jobs:
           cache-dependency-path: arco-design-pro-vite/pnpm-lock.yaml
 
       - name: Install dependencies
+        # monorepo 的 .git 在仓库根目录，子目录里 husky install 会因找不到 .git 失败；
+        # HUSKY=0 在 CI 中禁用 husky 钩子安装，不影响本地开发。
+        env:
+          HUSKY: 0
         run: pnpm install --frozen-lockfile
 
       - name: Build
