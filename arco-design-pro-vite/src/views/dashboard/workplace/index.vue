@@ -62,15 +62,15 @@
 
 <style lang="less" scoped>
   .container {
-    background-color: var(--color-fill-2);
-    padding: 16px 20px;
-    padding-bottom: 0;
+    background-color: transparent;
     display: flex;
   }
 
   .left-side {
     flex: 1;
-    overflow: auto;
+    min-width: 0;
+    // 左栏不再自己滚动，交给外层 .container
+    align-self: flex-start;
   }
 
   .right-side {
@@ -80,7 +80,7 @@
 
   .panel {
     background-color: var(--color-bg-2);
-    border-radius: 4px;
+    border-radius: 8px;
     overflow: auto;
   }
   :deep(.panel-border) {
@@ -88,7 +88,7 @@
     border-bottom: 1px solid rgb(var(--gray-2));
   }
   .moduler-wrap {
-    border-radius: 4px;
+    border-radius: 8px;
     background-color: var(--color-bg-2);
     :deep(.text) {
       font-size: 12px;

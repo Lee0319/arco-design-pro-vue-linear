@@ -125,6 +125,11 @@
     color: rgb(var(--gray-8));
     font-size: 12px;
   }
+  // 四个指标数值统一高度，避免有的带小数位、有的不带导致基线参差
+  :deep(.arco-statistic-value) {
+    height: 32px;
+    line-height: 32px;
+  }
   :deep(.panel-border) {
     margin: 4px 0 0 0;
   }

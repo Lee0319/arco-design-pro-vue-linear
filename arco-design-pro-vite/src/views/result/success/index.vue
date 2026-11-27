@@ -1,6 +1,5 @@
 <template>
   <div class="container">
-    <Breadcrumb :items="['menu.result', 'menu.result.success']" />
     <div class="wrapper">
       <a-result
         class="result"
@@ -60,13 +59,10 @@
 </script>
 
 <style scoped lang="less">
-  .container {
-    padding: 0 20px 20px 20px;
-  }
   .wrapper {
     padding: 24px 150px;
     background-color: var(--color-bg-2);
-    border-radius: 4px;
+    border-radius: 8px;
   }
 
   .result {

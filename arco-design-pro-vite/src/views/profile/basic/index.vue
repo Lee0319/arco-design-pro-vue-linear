@@ -1,6 +1,5 @@
 <template>
   <div class="container">
-    <Breadcrumb :items="['menu.profile', 'menu.profile.basic']" />
     <a-space direction="vertical" :size="16" fill>
       <a-card class="general-card" :title="$t('basicProfile.title.form')">
         <template #extra>
@@ -72,10 +71,6 @@
 </script>
 
 <style scoped lang="less">
-  .container {
-    padding: 0 20px 20px 20px;
-  }
-
   .steps {
     max-width: 548px;
     margin: 0 auto 10px;

@@ -249,7 +249,7 @@
 
 <style scoped lang="less">
   :deep(.arco-card) {
-    border-radius: 4px;
+    border-radius: 8px;
   }
   :deep(.arco-card-body) {
     width: 100%;

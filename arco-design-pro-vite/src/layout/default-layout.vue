@@ -37,7 +37,6 @@
           <a-layout-content>
             <PageLayout />
           </a-layout-content>
-          <Footer v-if="footer" />
         </a-layout>
       </a-layout>
     </a-layout>
@@ -50,7 +49,6 @@
   import { useAppStore, useUserStore } from '@/store';
   import NavBar from '@/components/navbar/index.vue';
   import Menu from '@/components/menu/index.vue';
-  import Footer from '@/components/footer/index.vue';
   import TabBar from '@/components/tab-bar/index.vue';
   import usePermission from '@/hooks/permission';
   import useResponsive from '@/hooks/responsive';
@@ -67,7 +65,6 @@
   const navbar = computed(() => appStore.navbar);
   const renderMenu = computed(() => appStore.menu && !appStore.topMenu);
   const hideMenu = computed(() => appStore.hideMenu);
-  const footer = computed(() => appStore.footer);
   const menuWidth = computed(() => {
     return appStore.menuCollapse ? 48 : appStore.menuWidth;
   });
@@ -129,17 +126,12 @@
     left: 0;
     z-index: 99;
     height: 100%;
+    background-color: transparent;
+    box-shadow: none;
+    border-width: 0;
+    // 菜单底色跟随页面背景，侧栏不再是一块白色面板
+    --color-menu-light-bg: transparent;
     transition: all 0.2s cubic-bezier(0.34, 0.69, 0.1, 1);
-    &::after {
-      position: absolute;
-      top: 0;
-      right: -1px;
-      display: block;
-      width: 1px;
-      height: 100%;
-      background-color: var(--color-border);
-      content: '';
-    }
 
     > :deep(.arco-layout-sider-children) {
       overflow-y: hidden;
@@ -148,31 +140,22 @@
 
   .menu-wrapper {
     height: 100%;
-    overflow: auto;
+    overflow-y: auto;
     overflow-x: hidden;
-    :deep(.arco-menu) {
-      ::-webkit-scrollbar {
-        width: 12px;
-        height: 4px;
-      }
-
-      ::-webkit-scrollbar-thumb {
-        border: 4px solid transparent;
-        background-clip: padding-box;
-        border-radius: 7px;
-        background-color: var(--color-text-4);
-      }
-
-      ::-webkit-scrollbar-thumb:hover {
-        background-color: var(--color-text-3);
-      }
-    }
   }
 
   .layout-content {
-    min-height: 100vh;
-    overflow-y: hidden;
-    background-color: var(--color-fill-2);
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(241deg, #fcf9ff 0%, #f7f5ff 50%, #f7f9ff 100%);
     transition: padding 0.2s cubic-bezier(0.34, 0.69, 0.1, 1);
+
+    // 内容区不再整体滚动，交给页面自己的 .container 滚动
+    :deep(.arco-layout-content) {
+      flex: 1;
+      min-height: 0;
+      padding: 0 8px 8px 8px;
+      overflow: hidden;
+    }
   }
 </style>

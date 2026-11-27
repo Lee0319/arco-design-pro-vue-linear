@@ -1,6 +1,5 @@
 <template>
   <div class="container">
-    <Breadcrumb :items="['menu.exception', 'menu.exception.404']" />
     <div class="content">
       <a-result
         class="result"
@@ -30,8 +29,7 @@
 
 <style scoped lang="less">
   .container {
-    padding: 0 20px 20px 20px;
-    height: calc(100% - 40px);
+    height: 100%;
     :deep(.content) {
       position: relative;
       display: flex;
@@ -41,7 +39,7 @@
       height: 100%;
       text-align: center;
       background-color: var(--color-bg-1);
-      border-radius: 4px;
+      border-radius: 8px;
     }
   }
 </style>

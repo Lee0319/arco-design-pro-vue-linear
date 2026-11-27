@@ -1,6 +1,5 @@
 <template>
   <div class="container">
-    <Breadcrumb :items="['menu.user', 'menu.user.info']" />
     <UserInfoHeader />
     <div class="content">
       <div class="content-left">
@@ -42,10 +41,6 @@
 </script>
 
 <style scoped lang="less">
-  .container {
-    padding: 0 20px 20px 20px;
-  }
-
   .content {
     display: flex;
     margin-top: 12px;

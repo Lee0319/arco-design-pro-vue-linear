@@ -100,13 +100,13 @@
   }
   .empty-wrap {
     height: 200px;
-    border-radius: 4px;
+    border-radius: 8px;
     :deep(.arco-card) {
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 4px;
+      border-radius: 8px;
       .arco-result-title {
         color: rgb(var(--gray-6));
       }

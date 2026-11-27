@@ -64,7 +64,7 @@
       margin-left: 4px;
       color: var(--color-text-2);
       text-decoration: none;
-      font-size: 13px;
+      font-size: var(--font-size-body-3);
       cursor: pointer;
     }
   }

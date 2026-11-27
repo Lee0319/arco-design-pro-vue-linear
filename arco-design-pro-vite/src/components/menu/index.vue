@@ -157,4 +157,11 @@
       }
     }
   }
+
+  // 二级菜单去掉缩进占位，统一与一级菜单左对齐
+  :deep(.arco-menu-inline) {
+    .arco-menu-indent-list {
+      display: none;
+    }
+  }
 </style>

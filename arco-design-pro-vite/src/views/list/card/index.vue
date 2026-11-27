@@ -1,6 +1,5 @@
 <template>
   <div class="container">
-    <Breadcrumb :items="['menu.list', 'menu.list.cardList']" />
     <a-row :gutter="20" align="stretch">
       <a-col :span="24">
         <a-card class="general-card" :title="$t('menu.list.cardList')">
@@ -48,7 +47,6 @@
 
 <style scoped lang="less">
   .container {
-    padding: 0 20px 20px 20px;
     :deep(.arco-list-content) {
       overflow-x: hidden;
     }

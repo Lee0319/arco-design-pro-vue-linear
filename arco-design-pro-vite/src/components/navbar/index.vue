@@ -267,8 +267,7 @@
     display: flex;
     justify-content: space-between;
     height: 100%;
-    background-color: var(--color-bg-2);
-    border-bottom: 1px solid var(--color-border);
+    background-color: transparent;
   }
 
   .left-side {
@@ -298,10 +297,33 @@
       color: var(--color-text-1);
       text-decoration: none;
     }
+
+    // 通知红点内收一点，别贴到按钮圆角外
+    :deep(.arco-badge-dot) {
+      top: 8px;
+      right: 8px;
+    }
     .nav-btn {
-      border-color: rgb(var(--gray-2));
-      color: rgb(var(--gray-8));
-      font-size: 16px;
+      border-width: 0;
+      box-shadow: none;
+      background-color: transparent;
+      color: var(--color-text-2);
+      font-size: 18px;
+
+      // 图标统一 18×18
+      :deep(.arco-icon) {
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover,
+      &:focus,
+      &:active {
+        background-color: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        color: rgb(var(--primary-6));
+      }
     }
     .trigger-btn,
     .ref-btn {

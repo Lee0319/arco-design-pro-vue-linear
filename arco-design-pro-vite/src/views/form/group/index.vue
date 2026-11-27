@@ -1,6 +1,5 @@
 <template>
   <div class="container">
-    <Breadcrumb :items="['menu.form', 'menu.form.group']" />
     <a-form ref="formRef" layout="vertical" :model="formData">
       <a-space direction="vertical" :size="16">
         <a-card class="general-card">
@@ -276,7 +275,6 @@
 
 <style scoped lang="less">
   .container {
-    padding: 0 20px 40px 20px;
     overflow: hidden;
   }
 

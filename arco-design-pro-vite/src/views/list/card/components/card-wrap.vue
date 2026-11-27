@@ -147,14 +147,14 @@
     height: 100%;
     transition: all 0.3s;
     border: 1px solid var(--color-neutral-3);
-    border-radius: 4px;
+    border-radius: 8px;
     &:hover {
       transform: translateY(-4px);
       // box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1);
     }
     :deep(.arco-card) {
       height: 100%;
-      border-radius: 4px;
+      border-radius: 8px;
       .arco-card-body {
         height: 100%;
         .arco-space {

@@ -1,6 +1,5 @@
 <template>
   <div class="container">
-    <Breadcrumb :items="['menu.list', 'menu.list.table']" />
     <a-card class="general-card" :title="$t('menu.list.table')">
       <a-row>
         <a-col :flex="1" class="query-col">
@@ -78,9 +77,6 @@
               <div class="query-actions">
                 <a-button type="secondary" @click="reset">
                   {{ $t('searchTable.form.reset') }}
-                </a-button>
-                <a-button type="outline" @click="search">
-                  {{ $t('searchTable.form.search') }}
                 </a-button>
               </div>
             </div>
@@ -399,6 +395,15 @@
     formModel.value = generateFormModel();
   };
 
+  // 去掉“查询”按钮后，筛选项一改动就自动查询
+  watch(
+    formModel,
+    () => {
+      search();
+    },
+    { deep: true }
+  );
+
   const handleSelectDensity = (
     val: string | number | Record<string, any> | undefined,
     e: Event
@@ -473,9 +478,6 @@
 </script>
 
 <style scoped lang="less">
-  .container {
-    padding: 0 20px 20px 20px;
-  }
   :deep(.arco-table-th) {
     &:last-child {
       .arco-table-th-item-title {

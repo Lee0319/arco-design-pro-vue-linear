@@ -139,7 +139,7 @@
 <style scoped lang="less">
   .arco-card {
     padding: 14px 0 4px 4px;
-    border-radius: 4px;
+    border-radius: 8px;
   }
   :deep(.arco-avatar-trigger-icon-button) {
     width: 32px;

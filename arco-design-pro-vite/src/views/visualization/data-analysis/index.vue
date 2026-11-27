@@ -1,8 +1,5 @@
 <template>
   <div class="container">
-    <Breadcrumb
-      :items="['menu.visualization', 'menu.visualization.dataAnalysis']"
-    />
     <a-space direction="vertical" :size="12" fill>
       <a-space direction="vertical" :size="16" fill>
         <div class="space-unit">
@@ -45,13 +42,12 @@
 
 <style scoped lang="less">
   .container {
-    padding: 0 20px 20px 20px;
     margin-bottom: 20px;
   }
 
   .space-unit {
     background-color: var(--color-bg-2);
-    border-radius: 4px;
+    border-radius: 8px;
   }
 
   .title-fix {

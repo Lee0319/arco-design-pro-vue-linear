@@ -14,6 +14,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+// 页面级滚动条不占布局宽度（滚轮/触控板照常滚动）
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
 .echarts-tooltip-diy {
   background: linear-gradient(
     304.17deg,
@@ -63,7 +74,7 @@ body {
 }
 
 .general-card {
-  border-radius: 4px;
+  border-radius: 8px;
   border: none;
   & > .arco-card-header {
     height: auto;
@@ -73,6 +84,11 @@ body {
   & > .arco-card-body {
     padding: 0 20px 20px 20px;
   }
+}
+
+// 卡片（含嵌套的小卡片）统一圆角
+.arco-card {
+  border-radius: 8px;
 }
 
 .split-line {
@@ -91,4 +107,37 @@ body {
       background-color: rgb(var(--green-6));
     }
   }
+}
+
+// 页面滚动收进各页自己的 .container，滚动条只在该容器内出现
+.layout-content .arco-layout-content > .container {
+  height: 100%;
+  overflow-y: auto;
+  border-radius: 8px;
+}
+
+// 侧栏菜单与页面容器共用一套滚动条：
+// 只写标准属性（细滚动条 + 轨道透明），不用 ::-webkit-scrollbar。
+// 一旦声明 webkit 伪元素，Chrome 会切回经典滚动条，那 6px 槽位由系统画成白色，改不掉。
+.layout-content .arco-layout-content > .container,
+.layout-sider .arco-menu-inner {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-4) transparent;
+}
+
+// 侧栏 / 菜单去掉白底，滚动条不再衬出白色条带
+.layout-sider {
+  --color-menu-light-bg: transparent;
+
+  &,
+  .arco-layout-sider-children,
+  .menu-wrapper,
+  .arco-menu {
+    background-color: transparent;
+  }
+}
+
+// 暗色模式下页面底色（与 .layout-content 的浅色渐变对应）
+body[arco-theme='dark'] .layout-content {
+  background: linear-gradient(241deg, #100e19 0%, #080b18 50%, #0a0c18 100%);
 }
