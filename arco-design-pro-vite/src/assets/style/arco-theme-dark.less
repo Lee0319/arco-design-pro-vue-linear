@@ -1,0 +1,23 @@
+/**
+ * 暗色模式补全
+ *
+ * 主题包 @arco-themes/vue-linear (0.0.7) 只在浅色块声明了品牌主色
+ * （--primary-6: 20, 89, 250），暗色块的 --primary-* 仍回落到 Arco 官方蓝
+ * （--arcoblue-6: 60, 126, 255）。这里按品牌主色 #1459FA 生成暗色色阶补齐，
+ * 保证深浅色切换时品牌色一致。
+ *
+ * 色阶由 @arco-design/color 的 generate(color, { dark: true }) 生成。
+ * 若后续主题包在平台上补齐了暗色并重新发布，可直接删除本文件。
+ */
+html body[arco-theme='dark'] {
+  --primary-1: 0, 13, 77;
+  --primary-2: 4, 27, 120;
+  --primary-3: 13, 48, 163;
+  --primary-4: 27, 75, 207;
+  --primary-5: 45, 106, 250;
+  --primary-6: 58, 122, 251;
+  --primary-7: 101, 156, 252;
+  --primary-8: 144, 188, 253;
+  --primary-9: 188, 216, 254;
+  --primary-10: 232, 243, 255;
+}

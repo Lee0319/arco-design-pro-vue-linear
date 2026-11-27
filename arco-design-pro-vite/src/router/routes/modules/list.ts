@@ -13,6 +13,16 @@ const LIST: AppRouteRecordRaw = {
   },
   children: [
     {
+      path: 'table',
+      name: 'ListTable',
+      component: () => import('@/views/list/table/index.vue'),
+      meta: {
+        locale: 'menu.list.table',
+        requiresAuth: true,
+        roles: ['*'],
+      },
+    },
+    {
       path: 'search-table', // The midline path complies with SEO specifications
       name: 'SearchTable',
       component: () => import('@/views/list/search-table/index.vue'),

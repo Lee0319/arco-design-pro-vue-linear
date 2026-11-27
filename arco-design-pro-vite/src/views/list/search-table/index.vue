@@ -3,102 +3,91 @@
     <Breadcrumb :items="['menu.list', 'menu.list.searchTable']" />
     <a-card class="general-card" :title="$t('menu.list.searchTable')">
       <a-row>
-        <a-col :flex="1">
-          <a-form
-            :model="formModel"
-            :label-col-props="{ span: 6 }"
-            :wrapper-col-props="{ span: 18 }"
-            label-align="left"
-          >
-            <a-row :gutter="16">
-              <a-col :span="8">
-                <a-form-item
-                  field="number"
-                  :label="$t('searchTable.form.number')"
-                >
+        <a-col :flex="1" class="query-col">
+          <a-form :model="formModel" class="query-form">
+            <div class="query-grid">
+              <div class="query-field">
+                <span class="query-field__label">
+                  {{ $t('searchTable.form.number') }}
+                </span>
+                <div class="query-field__control">
                   <a-input
                     v-model="formModel.number"
                     :placeholder="$t('searchTable.form.number.placeholder')"
                   />
-                </a-form-item>
-              </a-col>
-              <a-col :span="8">
-                <a-form-item field="name" :label="$t('searchTable.form.name')">
+                </div>
+              </div>
+              <div class="query-field">
+                <span class="query-field__label">
+                  {{ $t('searchTable.form.name') }}
+                </span>
+                <div class="query-field__control">
                   <a-input
                     v-model="formModel.name"
                     :placeholder="$t('searchTable.form.name.placeholder')"
                   />
-                </a-form-item>
-              </a-col>
-              <a-col :span="8">
-                <a-form-item
-                  field="contentType"
-                  :label="$t('searchTable.form.contentType')"
-                >
+                </div>
+              </div>
+              <div class="query-field">
+                <span class="query-field__label">
+                  {{ $t('searchTable.form.contentType') }}
+                </span>
+                <div class="query-field__control">
                   <a-select
                     v-model="formModel.contentType"
                     :options="contentTypeOptions"
                     :placeholder="$t('searchTable.form.selectDefault')"
                   />
-                </a-form-item>
-              </a-col>
-              <a-col :span="8">
-                <a-form-item
-                  field="filterType"
-                  :label="$t('searchTable.form.filterType')"
-                >
+                </div>
+              </div>
+              <div class="query-field">
+                <span class="query-field__label">
+                  {{ $t('searchTable.form.filterType') }}
+                </span>
+                <div class="query-field__control">
                   <a-select
                     v-model="formModel.filterType"
                     :options="filterTypeOptions"
                     :placeholder="$t('searchTable.form.selectDefault')"
                   />
-                </a-form-item>
-              </a-col>
-              <a-col :span="8">
-                <a-form-item
-                  field="createdTime"
-                  :label="$t('searchTable.form.createdTime')"
-                >
+                </div>
+              </div>
+              <div class="query-field">
+                <span class="query-field__label">
+                  {{ $t('searchTable.form.createdTime') }}
+                </span>
+                <div class="query-field__control">
                   <a-range-picker
                     v-model="formModel.createdTime"
                     style="width: 100%"
                   />
-                </a-form-item>
-              </a-col>
-              <a-col :span="8">
-                <a-form-item
-                  field="status"
-                  :label="$t('searchTable.form.status')"
-                >
+                </div>
+              </div>
+              <div class="query-field">
+                <span class="query-field__label">
+                  {{ $t('searchTable.form.status') }}
+                </span>
+                <div class="query-field__control">
                   <a-select
                     v-model="formModel.status"
                     :options="statusOptions"
                     :placeholder="$t('searchTable.form.selectDefault')"
                   />
-                </a-form-item>
-              </a-col>
-            </a-row>
+                </div>
+              </div>
+              <div class="query-actions">
+                <a-button type="secondary" @click="reset">
+                  {{ $t('searchTable.form.reset') }}
+                </a-button>
+                <a-button type="outline" @click="search">
+                  {{ $t('searchTable.form.search') }}
+                </a-button>
+              </div>
+            </div>
           </a-form>
         </a-col>
-        <a-divider style="height: 84px" direction="vertical" />
-        <a-col :flex="'86px'" style="text-align: right">
-          <a-space direction="vertical" :size="18">
-            <a-button type="primary" @click="search">
-              <template #icon>
-                <icon-search />
-              </template>
-              {{ $t('searchTable.form.search') }}
-            </a-button>
-            <a-button @click="reset">
-              <template #icon>
-                <icon-refresh />
-              </template>
-              {{ $t('searchTable.form.reset') }}
-            </a-button>
-          </a-space>
-        </a-col>
       </a-row>
-      <a-divider style="margin-top: 0" />
+      <a-divider class="query-divider" />
       <a-row style="margin-bottom: 16px">
         <a-col :span="12">
           <a-space>
@@ -509,6 +498,129 @@
     .title {
       margin-left: 12px;
       cursor: pointer;
+    }
+  }
+
+  // 查询表单：标签内嵌在控件框内
+  // 所有颜色/圆角/间距均取自主题变量，不写死色值
+  // 查询区与下方操作栏的分割线：上下间距各 20px
+  .query-divider {
+    margin: 20px 0;
+  }
+
+  // 操作按钮组：作为网格最后一项，紧跟在最后一个查询项之后横向排列
+  .query-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-self: start;
+    align-self: center;
+
+    // 查询：边框按钮，边框与文字取主题主色
+    :deep(.arco-btn-outline) {
+      color: rgb(var(--primary-6));
+      border-color: rgb(var(--primary-6));
+
+      &:hover {
+        color: rgb(var(--primary-5));
+        border-color: rgb(var(--primary-5));
+        background-color: transparent;
+      }
+    }
+  }
+
+  .query-col {
+    // flex 子项默认 min-width: auto，会被网格内容撑开
+    min-width: 0;
+  }
+
+  .query-form {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .query-grid {
+    display: grid;
+    width: 100%;
+    gap: 16px;
+    justify-content: start;
+    // 列宽 320px 起、可拉伸，每条轨道等宽保证跨行对齐
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    // 6 列 × 最小 320px + 5 × 16px 间距 = 2000px，即列数上限
+    max-width: calc(6 * 320px + 5 * 16px);
+  }
+
+  .query-field {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    // 列很宽时（例如只剩一列）不铺满，保持可读宽度
+    max-width: 480px;
+    overflow: hidden;
+    background-color: var(--color-bg-2);
+    border: 1px solid var(--color-border-3);
+    border-radius: var(--border-radius-small);
+    transition: border-color 0.1s;
+
+    &:hover {
+      border-color: var(--color-border-3);
+    }
+
+    &:focus-within {
+      border-color: rgb(var(--primary-6));
+    }
+
+    &__label {
+      position: relative;
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      padding: 0 12px;
+      color: var(--color-text-2);
+      white-space: nowrap;
+      // 与右侧控件区同底色，仅用分隔线区分
+      background-color: transparent;
+
+      // 分隔线上下各留 8px，不顶到边框
+      &::after {
+        position: absolute;
+        top: 8px;
+        right: 0;
+        bottom: 8px;
+        width: 1px;
+        background-color: var(--color-border-3);
+        content: '';
+      }
+    }
+
+    &__control {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      min-width: 0;
+
+      // 内部控件只去掉自身边框与底色，交给外层容器统一呈现；
+      // 文字、图标、禁用态等颜色仍由主题变量控制
+      :deep(.arco-input-wrapper),
+      :deep(.arco-select-view),
+      :deep(.arco-picker) {
+        min-width: 0;
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      :deep(.arco-input-wrapper:hover),
+      :deep(.arco-select-view:hover),
+      :deep(.arco-picker:hover),
+      :deep(.arco-input-wrapper.arco-input-focus),
+      :deep(.arco-select-view-focus),
+      :deep(.arco-picker-focused) {
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+      }
     }
   }
 </style>

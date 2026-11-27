@@ -5,6 +5,7 @@ import localeWorkplace from '@/views/dashboard/workplace/locale/zh-CN';
 /** simple */
 import localeMonitor from '@/views/dashboard/monitor/locale/zh-CN';
 
+import localeListTable from '@/views/list/table/locale/zh-CN';
 import localeSearchTable from '@/views/list/search-table/locale/zh-CN';
 import localeCardList from '@/views/list/card/locale/zh-CN';
 
@@ -50,6 +51,7 @@ export default {
   ...localeWorkplace,
   /** simple */
   ...localeMonitor,
+  ...localeListTable,
   ...localeSearchTable,
   ...localeCardList,
   ...localeStepForm,
