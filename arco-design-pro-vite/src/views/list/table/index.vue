@@ -578,7 +578,7 @@
       flex: 0 0 auto;
       align-items: center;
       padding: 0 12px;
-      color: var(--color-text-2);
+      color: var(--color-text-1);
       white-space: nowrap;
       // 与右侧控件区同底色，仅用分隔线区分
       background-color: transparent;
