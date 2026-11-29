@@ -8,7 +8,7 @@ overrides:
 specifiers:
   '@arco-design/web-vue': ^2.59.0
   '@arco-plugins/vite-vue': ^1.4.5
-  '@arco-themes/vue-linear': ^0.0.10
+  '@arco-themes/vue-linear': ^0.0.12
   '@commitlint/cli': ^17.1.2
   '@commitlint/config-conventional': ^17.1.0
   '@types/lodash': ^4.14.186
@@ -85,7 +85,7 @@ dependencies:
 
 devDependencies:
   '@arco-plugins/vite-vue': 1.4.5
-  '@arco-themes/vue-linear': 0.0.10_mufmnmjwwz6xgrz6ivb2iju73y
+  '@arco-themes/vue-linear': 0.0.12_mufmnmjwwz6xgrz6ivb2iju73y
   '@commitlint/cli': 17.5.1
   '@commitlint/config-conventional': 17.4.4
   '@types/lodash': 4.14.192
@@ -176,8 +176,8 @@ packages:
       - supports-color
     dev: true
 
-  /@arco-themes/vue-linear/0.0.10_mufmnmjwwz6xgrz6ivb2iju73y:
-    resolution: {integrity: sha512-4mLubUV9H1YyX1PIbrrZA7PE9m2BzVc//4KVvWXlAVQuncMJOC+BqlDjBVXbFk/Ct+k7fl2Q6SZcBOpCT1QyXQ==}
+  /@arco-themes/vue-linear/0.0.12_mufmnmjwwz6xgrz6ivb2iju73y:
+    resolution: {integrity: sha512-JcxO732lvKJdhi1wN9vYtbZk1xcQ5Irg2pxNACvceFVv3ik4jr3EcFnHJDLcp9K4/U+5ofGFFD9wdjR7FWoyaA==}
     peerDependencies:
       '@arco-design/web-vue': ^2.59.0
     dependencies:
