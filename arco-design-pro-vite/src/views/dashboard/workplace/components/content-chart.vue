@@ -21,7 +21,7 @@
   import { graphic } from 'echarts';
   import useLoading from '@/hooks/loading';
   import { queryContentData, ContentDataRecord } from '@/api/dashboard';
-  import useChartOption from '@/hooks/chart-option';
+  import useChartOption, { getThemeColor } from '@/hooks/chart-option';
   import { ToolTipFormatterParams } from '@/types/echarts';
   import { AnyObject } from '@/types/global';
 
@@ -33,7 +33,6 @@
       style: {
         text: '',
         textAlign: 'center',
-        fill: '#4E5969',
         fontSize: 12,
       },
     };
@@ -59,7 +58,7 @@
         data: xAxis.value,
         boundaryGap: false,
         axisLabel: {
-          color: '#4E5969',
+          color: getThemeColor('--color-text-3'),
           formatter(value: number, idx: number) {
             if (idx === 0) return '';
             if (idx === xAxis.value.length - 1) return '';
@@ -80,14 +79,14 @@
             return true;
           },
           lineStyle: {
-            color: '#E5E8EF',
+            color: getThemeColor('--color-border-2'),
           },
         },
         axisPointer: {
           show: true,
           lineStyle: {
-            color: '#23ADFF',
-            width: 2,
+            color: getThemeColor('--color-text-3'),
+            width: 1,
           },
         },
       },
@@ -106,7 +105,7 @@
           show: true,
           lineStyle: {
             type: 'dashed',
-            color: '#E5E8EF',
+            color: getThemeColor('--color-border-2'),
           },
         },
       },
@@ -124,7 +123,14 @@
         className: 'echarts-tooltip-diy',
       },
       graphic: {
-        elements: graphicElements.value,
+        // 首尾日期文字颜色在 option 重算时动态读取主题 token，切换明暗自动生效
+        elements: graphicElements.value.map((el) => ({
+          ...el,
+          style: {
+            ...el.style,
+            fill: getThemeColor('--color-text-2'),
+          },
+        })),
       },
       series: [
         {

@@ -63,3 +63,11 @@
 
   const { isDark } = useThemes();
 </script>
+
+<style scoped lang="less">
+  // 4 张小卡之间的内部间距固定 16px（覆盖 global.less 的 .arco-grid 20px 全局规则），
+  // 仅作用于本网格内部，不影响卡片组与外部元素的间距
+  :deep(.arco-grid) {
+    gap: 16px !important;
+  }
+</style>

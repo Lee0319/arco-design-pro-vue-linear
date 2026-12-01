@@ -305,7 +305,7 @@
     }
     .nav-btn {
       border-width: 0;
-      box-shadow: none;
+      box-shadow: none !important;
       background-color: transparent;
       color: var(--color-text-2);
       font-size: 18px;

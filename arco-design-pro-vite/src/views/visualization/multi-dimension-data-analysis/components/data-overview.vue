@@ -27,7 +27,7 @@
           </a-statistic>
         </a-col>
       </a-row>
-      <Chart style="height: 328px; margin-top: 20px" :option="chartOption" />
+      <Chart style="height: 350px; margin-top: 20px" :option="chartOption" />
     </a-card>
   </a-spin>
 </template>
@@ -40,7 +40,7 @@
   import useLoading from '@/hooks/loading';
   import { ToolTipFormatterParams } from '@/types/echarts';
   import useThemes from '@/hooks/themes';
-  import useChartOption from '@/hooks/chart-option';
+  import useChartOption, { getThemeColor } from '@/hooks/chart-option';
 
   const tooltipItemsHtmlString = (items: ToolTipFormatterParams[]) => {
     return items
@@ -140,7 +140,7 @@
   const contentClickData = ref<number[]>([]);
   const contentExposureData = ref<number[]>([]);
   const activeUsersData = ref<number[]>([]);
-  const { chartOption } = useChartOption((dark) => {
+  const { chartOption } = useChartOption(() => {
     return {
       grid: {
         left: '2.6%',
@@ -154,7 +154,7 @@
         data: xAxis.value,
         boundaryGap: false,
         axisLabel: {
-          color: '#4E5969',
+          color: getThemeColor('--color-text-3'),
           formatter(value: number, idx: number) {
             if (idx === 0) return '';
             if (idx === xAxis.value.length - 1) return '';
@@ -173,8 +173,8 @@
         axisPointer: {
           show: true,
           lineStyle: {
-            color: '#23ADFF',
-            width: 2,
+            color: getThemeColor('--color-text-3'),
+            width: 1,
           },
         },
       },
@@ -191,7 +191,7 @@
         },
         splitLine: {
           lineStyle: {
-            color: dark ? '#2E2E30' : '#F2F3F5',
+            color: getThemeColor('--color-border-2'),
           },
         },
       },
@@ -215,7 +215,7 @@
             style: {
               text: '12.10',
               textAlign: 'center',
-              fill: '#4E5969',
+              fill: getThemeColor('--color-text-3'),
               fontSize: 12,
             },
           },
@@ -226,7 +226,7 @@
             style: {
               text: '12.17',
               textAlign: 'center',
-              fill: '#4E5969',
+              fill: getThemeColor('--color-text-3'),
               fontSize: 12,
             },
           },

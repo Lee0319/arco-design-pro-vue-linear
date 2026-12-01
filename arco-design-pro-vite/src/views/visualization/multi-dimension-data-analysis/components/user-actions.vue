@@ -8,7 +8,8 @@
 </template>
 
 <script lang="ts" setup>
-  import useChartOption from '@/hooks/chart-option';
+  import useChartOption, { getThemeColor } from '@/hooks/chart-option';
+  import { ToolTipFormatterParams } from '@/types/echarts';
 
   const { chartOption } = useChartOption((isDark) => {
     return {
@@ -29,7 +30,7 @@
         },
         splitLine: {
           lineStyle: {
-            color: isDark ? '#484849' : '#E5E8EF',
+            color: getThemeColor('--color-border-2'),
           },
         },
       },
@@ -38,13 +39,13 @@
         data: ['点赞量', '评论量', '分享量'],
         axisLabel: {
           show: true,
-          color: '#4E5969',
+          color: getThemeColor('--color-text-3'),
         },
         axisTick: {
           show: true,
           length: 2,
           lineStyle: {
-            color: '#A9AEB8',
+            color: getThemeColor('--color-border-2'),
           },
           alignWithLabel: true,
         },
@@ -57,6 +58,31 @@
       tooltip: {
         show: true,
         trigger: 'axis',
+        axisPointer: {
+          lineStyle: {
+            color: getThemeColor('--color-text-3'),
+            width: 1,
+          },
+        },
+        className: 'echarts-tooltip-diy',
+        // 默认 formatter 会给「名称/数值」写死灰色内联色，
+        // 单条数据用 content-single 单行结构（名称 text-2、数值 text-1）
+        formatter(params) {
+          const [firstElement] = params as ToolTipFormatterParams[];
+          return `<div>
+            <div class="content-single">
+              <p>
+                <span style="background-color: ${
+                  firstElement.color
+                }" class="tooltip-item-icon"></span>
+                <span>${firstElement.axisValueLabel}</span>
+              </p>
+              <span class="tooltip-value">${Number(
+                firstElement.value
+              ).toLocaleString()}</span>
+            </div>
+          </div>`;
+        },
       },
       series: [
         {

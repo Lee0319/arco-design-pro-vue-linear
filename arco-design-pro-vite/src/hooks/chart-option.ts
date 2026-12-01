@@ -10,6 +10,12 @@ interface optionsFn {
   (isDark: boolean): EChartsOption;
 }
 
+// ECharts 以 canvas 渲染，无法直接消费 CSS 变量；
+// 运行时从 body 读取当前主题 token 值，主题切换后随 chartOption 重算自动生效
+export function getThemeColor(cssVarName: string): string {
+  return getComputedStyle(document.body).getPropertyValue(cssVarName).trim();
+}
+
 export default function useChartOption(sourceOption: optionsFn) {
   const appStore = useAppStore();
   const isDark = computed(() => {

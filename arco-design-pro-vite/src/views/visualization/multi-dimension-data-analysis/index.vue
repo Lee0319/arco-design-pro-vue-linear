@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <a-space direction="vertical" :size="16" fill>
+    <a-space direction="vertical" :size="20" fill>
       <a-grid :cols="24" :col-gap="16" :row-gap="16">
         <a-grid-item
           :span="{ xs: 24, sm: 24, md: 24, lg: 18, xl: 18, xxl: 18 }"
@@ -8,7 +8,7 @@
           <DataOverview />
         </a-grid-item>
         <a-grid-item :span="{ xs: 24, sm: 24, md: 24, lg: 6, xl: 6, xxl: 6 }">
-          <UserActions style="margin-bottom: 16px" />
+          <UserActions style="margin-bottom: 20px" />
           <ContentTypeDistribution />
         </a-grid-item>
       </a-grid>

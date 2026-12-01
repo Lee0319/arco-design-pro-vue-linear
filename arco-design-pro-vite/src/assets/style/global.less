@@ -1,3 +1,5 @@
+@import (reference) '@arco-themes/vue-linear/tokens.less';
+
 * {
   box-sizing: border-box;
 }
@@ -25,26 +27,28 @@ body::-webkit-scrollbar {
   height: 0;
 }
 
+// ECharts 图表气泡（tooltip）样式遵循主题规范：
+// 背景 = 弹层底色（--color-bg-popup）做 60% 半透明毛玻璃，与主题 Spin 遮罩同款写法；
+// 投影 / 文字对齐主题 Tooltip 组件规范（57,77,115 投影、text-1），无描边，
+// 明暗模式由 CSS 变量自动切换，主题平台调整 token 时气泡自动跟随。
 .echarts-tooltip-diy {
-  background: linear-gradient(
-    304.17deg,
-    rgba(253, 254, 255, 0.6) -6.04%,
-    rgba(244, 247, 252, 0.6) 85.2%
-  ) !important;
+  background: color-mix(in srgb, var(--color-bg-popup) 60%, transparent) !important;
   border: none !important;
+  box-shadow: 0 2px 12px 0 rgba(57, 77, 115, 0.1) !important;
   backdrop-filter: blur(10px) !important;
-  /* Note: backdrop-filter has minimal browser support */
-
   border-radius: 6px !important;
+  // 容器基础文字色：气泡内无类名的裸文字（如序列名）继承此色；
+  // ECharts 会给 tooltip 挂内联颜色，故需 !important 压制，明暗模式自动切换
+  color: var(--color-text-2) !important;
   .content-panel {
     display: flex;
     justify-content: space-between;
     padding: 0 9px;
-    background: rgba(255, 255, 255, 0.8);
+    background: var(--color-fill-1);
     width: 164px;
     height: 32px;
     line-height: 32px;
-    box-shadow: 6px 0px 20px rgba(34, 87, 188, 0.1);
+    box-shadow: 6px 0px 20px rgba(57, 77, 115, 0.1);
     border-radius: 4px;
     margin-bottom: 4px;
   }
@@ -61,7 +65,7 @@ body::-webkit-scrollbar {
     display: flex;
     align-items: center;
     text-align: right;
-    color: #1d2129;
+    color: var(--color-text-1);
     font-weight: bold;
   }
   .tooltip-item-icon {
@@ -70,6 +74,19 @@ body::-webkit-scrollbar {
     width: 10px;
     height: 10px;
     border-radius: 50%;
+  }
+  // 单条数据（如环形图扇区）不需要 content-panel 的内层背景，
+  // 只保留一行「圆点+名称 …… 数值」，避免出现两层背景
+  .content-single {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 140px;
+  }
+  // 多序列堆叠成多行时保持行距
+  .content-single + .content-single {
+    margin-top: 4px;
   }
 }
 
@@ -93,20 +110,6 @@ body::-webkit-scrollbar {
 
 .split-line {
   border-color: rgb(var(--gray-2));
-}
-
-.arco-table-cell {
-  .circle {
-    display: inline-block;
-    margin-right: 4px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: rgb(var(--blue-6));
-    &.pass {
-      background-color: rgb(var(--green-6));
-    }
-  }
 }
 
 // 页面滚动收进各页自己的 .container，滚动条只在该容器内出现
@@ -141,3 +144,47 @@ body::-webkit-scrollbar {
 body[arco-theme='dark'] .layout-content {
   background: linear-gradient(241deg, #100e19 0%, #080b18 50%, #0a0c18 100%);
 }
+
+// 表单标签统一左对齐：
+// Arco 基础样式中标签列默认 justify-content: flex-end（右对齐），
+// 此处统一改为左对齐；加 body 前缀提高优先级，避免被懒加载注入的组件基础样式覆盖。
+body {
+  .arco-form-item-label-col {
+    justify-content: flex-start;
+  }
+}
+
+// 徽标圆点尺寸对齐主题配置：
+// @badge-size-dot-width 属于 Less 编译期 token，仅主题全量 css（css/arco.css）中生效；
+// 当前按需引入（css 模式）的基础组件样式固定 6px，主题包自定义样式只含
+// box-sizing/颜色/描边，未含尺寸，故此处引用主题 token 补齐尺寸，主题调整时自动跟随。
+// box-sizing: content-box 由主题包（@arco-themes/vue-linear >= 0.0.14）提供。
+// 加 body 前缀提高优先级，避免被懒加载注入的组件基础样式（同为单类选择器、顺序靠后）覆盖。
+body {
+  .arco-badge-dot,
+  .arco-badge-status-dot {
+    width: @badge-size-dot-width;
+    height: @badge-size-dot-width;
+  }
+}
+
+// 纵向填充 Space（arco-space-vertical arco-space-fill）间距统一 20px：
+// Space 组件把 gap 写成行内样式（columnGap/rowGap），必须用 !important 覆盖。
+.arco-space.arco-space-vertical.arco-space-fill {
+  row-gap: 20px !important;
+}
+
+// Grid 栅格间距统一 20px：
+// Grid 组件同样把 gap 写成行内样式（gap: rowGap colGap），必须用 !important 覆盖。
+.arco-grid {
+  gap: 20px !important;
+}
+
+// 固定宽窄容器（如工作台右栏 .right-side: 280px）内的通栏网格例外：
+// 24 轨道网格的列间距总量 = 23 × column-gap，窄容器中轨道被压为 0 宽时，
+// 栅格项宽度反而变成 23×20=460px，撑破 280px 容器；通栏 span=24 布局的列间距本无意义，
+// 此处恢复 0，行间距仍由上面的全局规则控制。
+.right-side .arco-grid {
+  column-gap: 0 !important;
+}
+

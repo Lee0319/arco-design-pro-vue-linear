@@ -6,7 +6,7 @@
         <DataPanel />
         <ContentChart />
       </div>
-      <a-grid :cols="24" :col-gap="16" :row-gap="16" style="margin-top: 16px">
+      <a-grid :cols="24" :col-gap="16" :row-gap="16" style="margin-top: 20px">
         <a-grid-item
           :span="{ xs: 24, sm: 24, md: 24, lg: 12, xl: 12, xxl: 12 }"
         >
@@ -75,7 +75,7 @@
 
   .right-side {
     width: 280px;
-    margin-left: 16px;
+    margin-left: 20px;
   }
 
   .panel {
@@ -142,7 +142,7 @@
       // display: none;
       width: 100%;
       margin-left: 0;
-      margin-top: 16px;
+      margin-top: 20px;
     }
   }
 </style>

@@ -87,7 +87,7 @@
       <a-row style="margin-bottom: 16px">
         <a-col :span="12">
           <a-space>
-            <a-button type="primary">
+            <a-button type="primary" @click="openCreateModal">
               <template #icon>
                 <icon-plus />
               </template>
@@ -216,26 +216,85 @@
           {{ $t(`searchTable.form.filterType.${record.filterType}`) }}
         </template>
         <template #status="{ record }">
-          <span v-if="record.status === 'offline'" class="circle"></span>
-          <span v-else class="circle pass"></span>
-          {{ $t(`searchTable.form.status.${record.status}`) }}
+          <a-badge
+            :status="record.status === 'online' ? 'success' : 'processing'"
+            :text="$t(`searchTable.form.status.${record.status}`)"
+          />
         </template>
         <template #operations>
-          <a-button v-permission="['admin']" type="text" size="small">
+          <a-button v-permission="['admin']" type="text" size="medium">
             {{ $t('searchTable.columns.operations.view') }}
           </a-button>
         </template>
       </a-table>
     </a-card>
+
+    <a-modal
+      v-model:visible="createVisible"
+      :title="$t('searchTable.create.title')"
+      :ok-loading="createLoading"
+      :ok-text="$t('searchTable.create.confirm')"
+      :cancel-text="$t('searchTable.create.cancel')"
+      :width="520"
+      @before-ok="handleCreateBeforeOk"
+      @cancel="resetCreateForm"
+    >
+      <a-form
+        ref="createFormRef"
+        :model="createFormModel"
+        :rules="createRules"
+        auto-label-width
+      >
+        <a-form-item field="number" :label="$t('searchTable.form.number')">
+          <a-input-number
+            v-model="createFormModel.number"
+            :placeholder="$t('searchTable.form.number.placeholder')"
+            hide-button
+            style="width: 100%"
+          />
+        </a-form-item>
+        <a-form-item field="name" :label="$t('searchTable.form.name')">
+          <a-input
+            v-model="createFormModel.name"
+            :placeholder="$t('searchTable.form.name.placeholder')"
+            :max-length="30"
+            allow-clear
+          />
+        </a-form-item>
+        <a-form-item
+          field="contentType"
+          :label="$t('searchTable.form.contentType')"
+        >
+          <a-select
+            v-model="createFormModel.contentType"
+            :options="contentTypeOptions"
+          />
+        </a-form-item>
+        <a-form-item
+          field="filterType"
+          :label="$t('searchTable.form.filterType')"
+        >
+          <a-select
+            v-model="createFormModel.filterType"
+            :options="filterTypeOptions"
+          />
+        </a-form-item>
+        <a-form-item field="status" :label="$t('searchTable.form.status')">
+          <a-select v-model="createFormModel.status" :options="statusOptions" />
+        </a-form-item>
+      </a-form>
+    </a-modal>
   </div>
 </template>
 
 <script lang="ts" setup>
   import { computed, ref, reactive, watch, nextTick } from 'vue';
   import { useI18n } from 'vue-i18n';
+  import { Message } from '@arco-design/web-vue';
   import useLoading from '@/hooks/loading';
   import { queryPolicyList, PolicyRecord, PolicyParams } from '@/api/list';
   import { Pagination } from '@/types/global';
+  import type { FieldRule } from '@arco-design/web-vue/es/form/interface';
   import type { SelectOptionData } from '@arco-design/web-vue/es/select/interface';
   import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
   import cloneDeep from 'lodash/cloneDeep';
@@ -393,6 +452,71 @@
   fetchData();
   const reset = () => {
     formModel.value = generateFormModel();
+  };
+
+  // 新建弹窗（纯前端演示：提交后本地插入表格数据，无真实后端接口）
+  const createVisible = ref(false);
+  const createLoading = ref(false);
+  const createFormRef = ref();
+  const generateCreateFormModel = () => ({
+    number: undefined as number | undefined,
+    name: '',
+    contentType: 'img' as PolicyRecord['contentType'],
+    filterType: 'artificial' as PolicyRecord['filterType'],
+    status: 'online' as PolicyRecord['status'],
+  });
+  const createFormModel = ref(generateCreateFormModel());
+  const createRules: Record<string, FieldRule[]> = {
+    number: [
+      { required: true, message: t('searchTable.form.number.placeholder') },
+    ],
+    name: [{ required: true, message: t('searchTable.form.name.placeholder') }],
+  };
+
+  const formatDateTime = (date: Date) => {
+    const pad = (n: number) => `${n}`.padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+      date.getDate()
+    )} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(
+      date.getSeconds()
+    )}`;
+  };
+
+  const resetCreateForm = () => {
+    createFormModel.value = generateCreateFormModel();
+    createFormRef.value?.resetFields();
+  };
+
+  const openCreateModal = () => {
+    resetCreateForm();
+    createVisible.value = true;
+  };
+
+  const handleCreateBeforeOk = async (done: (closed: boolean) => void) => {
+    try {
+      await createFormRef.value?.validate();
+    } catch (err) {
+      done(false);
+      return;
+    }
+    createLoading.value = true;
+    try {
+      renderData.value.unshift({
+        id: `${Date.now()}`,
+        number: createFormModel.value.number as number,
+        name: createFormModel.value.name,
+        contentType: createFormModel.value.contentType,
+        filterType: createFormModel.value.filterType,
+        count: 0,
+        status: createFormModel.value.status,
+        createdTime: formatDateTime(new Date()),
+      });
+      pagination.total = (pagination.total ?? 0) + 1;
+      Message.success(t('searchTable.create.success'));
+      done(true);
+    } finally {
+      createLoading.value = false;
+    }
   };
 
   // 去掉“查询”按钮后，筛选项一改动就自动查询

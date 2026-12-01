@@ -32,7 +32,8 @@
   import { computed, ref } from 'vue';
   import useLoading from '@/hooks/loading';
   import { queryDataChainGrowth, DataChainGrowth } from '@/api/visualization';
-  import useChartOption from '@/hooks/chart-option';
+  import useChartOption, { getThemeColor } from '@/hooks/chart-option';
+  import { ToolTipFormatterParams } from '@/types/echarts';
 
   const props = defineProps({
     title: {
@@ -71,7 +72,21 @@
       tooltip: {
         show: true,
         trigger: 'axis',
-        formatter: '{c}',
+        axisPointer: {
+          lineStyle: {
+            color: getThemeColor('--color-text-3'),
+            width: 1,
+          },
+        },
+        className: 'echarts-tooltip-diy',
+        // '{c}' 输出的裸文字只会继承容器基色（text-2），
+        // 数值改挂 .tooltip-value，与其他图表一致（text-1 加粗）
+        formatter(params) {
+          const [firstElement] = params as ToolTipFormatterParams[];
+          return `<span class="tooltip-value">${Number(
+            firstElement.value
+          ).toLocaleString()}</span>`;
+        },
       },
       series: [
         {
@@ -88,6 +103,20 @@
                 smooth: true,
                 lineStyle: {
                   color: '#4080FF',
+                },
+                // 曲面填充：系列色自上而下 25% → 1% 的半透明渐变
+                areaStyle: {
+                  color: {
+                    type: 'linear',
+                    x: 0,
+                    y: 0,
+                    x2: 0,
+                    y2: 1,
+                    colorStops: [
+                      { offset: 0, color: 'rgba(64, 128, 255, 0.25)' },
+                      { offset: 1, color: 'rgba(64, 128, 255, 0.01)' },
+                    ],
+                  },
                 },
               }),
         },

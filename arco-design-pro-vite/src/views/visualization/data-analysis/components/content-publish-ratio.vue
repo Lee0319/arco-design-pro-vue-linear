@@ -20,7 +20,7 @@
     queryContentPublish,
     ContentPublishRecord,
   } from '@/api/visualization';
-  import useChartOption from '@/hooks/chart-option';
+  import useChartOption, { getThemeColor } from '@/hooks/chart-option';
 
   const tooltipItemsHtmlString = (items: ToolTipFormatterParams[]) => {
     return items
@@ -59,7 +59,7 @@
         bottom: 0,
         icon: 'circle',
         textStyle: {
-          color: '#4E5969',
+          color: getThemeColor('--color-text-2'),
         },
       },
       xAxis: {
@@ -67,24 +67,24 @@
         data: xAxis.value,
         axisLine: {
           lineStyle: {
-            color: isDark ? '#3f3f3f' : '#A9AEB8',
+            color: getThemeColor('--color-border-2'),
           },
         },
         axisTick: {
           show: true,
           alignWithLabel: true,
           lineStyle: {
-            color: '#86909C',
+            color: getThemeColor('--color-border-2'),
           },
         },
         axisLabel: {
-          color: '#86909C',
+          color: getThemeColor('--color-text-3'),
         },
       },
       yAxis: {
         type: 'value',
         axisLabel: {
-          color: '#86909C',
+          color: getThemeColor('--color-text-3'),
           formatter(value: number, idx: number) {
             if (idx === 0) return `${value}`;
             return `${value / 1000}k`;
@@ -92,13 +92,19 @@
         },
         splitLine: {
           lineStyle: {
-            color: isDark ? '#3F3F3F' : '#E5E6EB',
+            color: getThemeColor('--color-border-2'),
           },
         },
       },
       tooltip: {
         show: true,
         trigger: 'axis',
+        axisPointer: {
+          lineStyle: {
+            color: getThemeColor('--color-text-3'),
+            width: 1,
+          },
+        },
         formatter(params) {
           const [firstElement] = params as ToolTipFormatterParams[];
           return `<div>

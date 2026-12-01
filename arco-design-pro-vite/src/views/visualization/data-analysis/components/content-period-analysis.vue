@@ -14,7 +14,7 @@
   import useLoading from '@/hooks/loading';
   import { queryContentPeriodAnalysis } from '@/api/visualization';
   import { ToolTipFormatterParams } from '@/types/echarts';
-  import useChartOption from '@/hooks/chart-option';
+  import useChartOption, { getThemeColor } from '@/hooks/chart-option';
 
   const tooltipItemsHtmlString = (items: ToolTipFormatterParams[]) => {
     return items
@@ -37,6 +37,28 @@
   const textChartsData = ref<number[]>([]);
   const imgChartsData = ref<number[]>([]);
   const videoChartsData = ref<number[]>([]);
+
+  // #RRGGBB → rgba()，用于曲面填充的半透明渐变
+  const withOpacity = (hex: string, alpha: number) => {
+    const rgb = [
+      parseInt(hex.slice(1, 3), 16),
+      parseInt(hex.slice(3, 5), 16),
+      parseInt(hex.slice(5, 7), 16),
+    ].join(', ');
+    return `rgba(${rgb}, ${alpha})`;
+  };
+  // 系列色自上而下 25% → 1% 的线性渐变，形成半透明曲面
+  const areaGradient = (hex: string) => ({
+    type: 'linear',
+    x: 0,
+    y: 0,
+    x2: 0,
+    y2: 1,
+    colorStops: [
+      { offset: 0, color: withOpacity(hex, 0.25) },
+      { offset: 1, color: withOpacity(hex, 0.01) },
+    ],
+  });
   const { chartOption } = useChartOption((isDark) => {
     return {
       grid: {
@@ -49,7 +71,7 @@
         bottom: 0,
         icon: 'circle',
         textStyle: {
-          color: '#4E5969',
+          color: getThemeColor('--color-text-2'),
         },
       },
       xAxis: {
@@ -58,14 +80,14 @@
         boundaryGap: false,
         axisLine: {
           lineStyle: {
-            color: isDark ? '#3f3f3f' : '#A9AEB8',
+            color: getThemeColor('--color-border-2'),
           },
         },
         axisTick: {
           show: true,
           alignWithLabel: true,
           lineStyle: {
-            color: '#86909C',
+            color: getThemeColor('--color-border-2'),
           },
           interval(idx: number) {
             if (idx === 0) return false;
@@ -74,7 +96,7 @@
           },
         },
         axisLabel: {
-          color: '#86909C',
+          color: getThemeColor('--color-text-3'),
           formatter(value: number, idx: number) {
             if (idx === 0) return '';
             if (idx === xAxis.value.length - 1) return '';
@@ -85,18 +107,24 @@
       yAxis: {
         type: 'value',
         axisLabel: {
-          color: '#86909C',
+          color: getThemeColor('--color-text-3'),
           formatter: '{value}%',
         },
         splitLine: {
           lineStyle: {
-            color: isDark ? '#3F3F3F' : '#E5E6EB',
+            color: getThemeColor('--color-border-2'),
           },
         },
       },
       tooltip: {
         show: true,
         trigger: 'axis',
+        axisPointer: {
+          lineStyle: {
+            color: getThemeColor('--color-text-3'),
+            width: 1,
+          },
+        },
         formatter(params) {
           const [firstElement] = params as ToolTipFormatterParams[];
           return `<div>
@@ -114,6 +142,8 @@
           smooth: true,
           showSymbol: false,
           color: isDark ? '#3D72F6' : '#246EFF',
+          // 曲面填充：系列色半透明渐变（顶部 25% → 底部 1%）
+          areaStyle: { color: areaGradient(isDark ? '#3D72F6' : '#246EFF') },
           symbol: 'circle',
           symbolSize: 10,
           emphasis: {
@@ -131,6 +161,8 @@
           smooth: true,
           showSymbol: false,
           color: isDark ? '#A079DC' : '#00B2FF',
+          // 曲面填充：系列色半透明渐变（顶部 25% → 底部 1%）
+          areaStyle: { color: areaGradient(isDark ? '#A079DC' : '#00B2FF') },
           symbol: 'circle',
           symbolSize: 10,
           emphasis: {
@@ -148,6 +180,8 @@
           smooth: true,
           showSymbol: false,
           color: isDark ? '#6CAAF5' : '#81E2FF',
+          // 曲面填充：系列色半透明渐变（顶部 25% → 底部 1%）
+          areaStyle: { color: areaGradient(isDark ? '#6CAAF5' : '#81E2FF') },
           symbol: 'circle',
           symbolSize: 10,
           emphasis: {

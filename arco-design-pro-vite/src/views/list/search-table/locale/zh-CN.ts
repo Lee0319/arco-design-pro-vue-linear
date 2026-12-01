@@ -21,6 +21,11 @@ export default {
   'searchTable.operation.create': '新建',
   'searchTable.operation.import': '批量导入',
   'searchTable.operation.download': '下载',
+  // create modal
+  'searchTable.create.title': '新建集合',
+  'searchTable.create.confirm': '确定',
+  'searchTable.create.cancel': '取消',
+  'searchTable.create.success': '创建成功',
   // columns
   'searchTable.columns.index': '#',
   'searchTable.columns.number': '集合编号',

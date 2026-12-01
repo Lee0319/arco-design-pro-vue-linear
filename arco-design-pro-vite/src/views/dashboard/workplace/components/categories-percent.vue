@@ -17,7 +17,8 @@
 
 <script lang="ts" setup>
   import useLoading from '@/hooks/loading';
-  import useChartOption from '@/hooks/chart-option';
+  import useChartOption, { getThemeColor } from '@/hooks/chart-option';
+  import { ToolTipFormatterParams } from '@/types/echarts';
 
   const { loading } = useLoading();
   const { chartOption } = useChartOption((isDark) => {
@@ -31,7 +32,7 @@
         icon: 'circle',
         itemWidth: 8,
         textStyle: {
-          color: isDark ? 'rgba(255, 255, 255, 0.7)' : '#4E5969',
+          color: getThemeColor('--color-text-2'),
         },
         itemStyle: {
           borderWidth: 0,
@@ -40,6 +41,28 @@
       tooltip: {
         show: true,
         trigger: 'item',
+        className: 'echarts-tooltip-diy',
+        // item 触发时 ECharts 会把「悬停扇区的系列色」写成内联 border-color，
+        // 显式置空，边框交给 .echarts-tooltip-diy 的主题样式（border-2）
+        borderColor: 'transparent',
+        borderWidth: 0,
+        backgroundColor: 'transparent',
+        // 默认 formatter 会给「名称/数值」写死灰色内联色，
+        // 单条数据不需要内层背景，用 content-single 单行结构
+        formatter(params) {
+          const { name, value, color } = params as ToolTipFormatterParams;
+          return `<div>
+            <div class="content-single">
+              <p>
+                <span style="background-color: ${color}" class="tooltip-item-icon"></span>
+                <span>${name}</span>
+              </p>
+              <span class="tooltip-value">${Number(
+                value
+              ).toLocaleString()}</span>
+            </div>
+          </div>`;
+        },
       },
       graphic: {
         elements: [

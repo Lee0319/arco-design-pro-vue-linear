@@ -46,7 +46,7 @@
 
     &-content {
       flex: 1;
-      padding: 0 16px;
+      padding: 0 20px;
     }
 
     &-right-side {

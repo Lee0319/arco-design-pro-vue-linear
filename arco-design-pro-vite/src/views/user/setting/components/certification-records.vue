@@ -19,14 +19,14 @@
         />
         <a-table-column :title="$t('userSetting.certification.columns.status')">
           <template #cell="{ record }">
-            <p v-if="record.status === 0">
-              <span class="circle"></span>
-              <span>{{ $t('userSetting.certification.cell.auditing') }}</span>
-            </p>
-            <p v-if="record.status === 1">
-              <span class="circle pass"></span>
-              <span>{{ $t('userSetting.certification.cell.pass') }}</span>
-            </p>
+            <a-badge
+              :status="record.status === 1 ? 'success' : 'processing'"
+              :text="
+                record.status === 1
+                  ? $t('userSetting.certification.cell.pass')
+                  : $t('userSetting.certification.cell.auditing')
+              "
+            />
           </template>
         </a-table-column>
         <a-table-column

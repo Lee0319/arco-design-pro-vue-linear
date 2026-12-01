@@ -21,6 +21,11 @@ export default {
   'searchTable.operation.create': 'Create',
   'searchTable.operation.import': 'Import',
   'searchTable.operation.download': 'Download',
+  // create modal
+  'searchTable.create.title': 'Create Set',
+  'searchTable.create.confirm': 'Confirm',
+  'searchTable.create.cancel': 'Cancel',
+  'searchTable.create.success': 'Created successfully',
   // columns
   'searchTable.columns.index': '#',
   'searchTable.columns.number': 'Set Number',

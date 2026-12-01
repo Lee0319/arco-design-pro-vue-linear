@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <a-row :gutter="16">
+  <div class="row-wrap">
+    <a-row :gutter="20">
       <a-col :span="6">
         <ChainItem
           :title="$t('multiDAnalysis.card.title.retentionTrends')"
@@ -36,3 +36,12 @@
 <script lang="ts" setup>
   import ChainItem from './chain-item.vue';
 </script>
+
+<style scoped lang="less">
+  // a-row 的 gutter 会给行加负 margin（gutter 20 → margin: 0 -10px），
+  // 行比父容器宽 20px 导致页面出现横向滚动条；
+  // 溢出部分是列内边距留出的不可见空白，直接裁掉，卡片对齐不变
+  .row-wrap {
+    overflow: hidden;
+  }
+</style>

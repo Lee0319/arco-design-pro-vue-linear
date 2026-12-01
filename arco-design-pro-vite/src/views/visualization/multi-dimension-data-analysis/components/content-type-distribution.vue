@@ -9,7 +9,7 @@
 </template>
 
 <script lang="ts" setup>
-  import useChartOption from '@/hooks/chart-option';
+  import useChartOption, { getThemeColor } from '@/hooks/chart-option';
 
   const { chartOption } = useChartOption((isDark) => {
     return {
@@ -48,12 +48,12 @@
         },
         axisLine: {
           lineStyle: {
-            color: isDark ? '#484849' : '#E5E6EB',
+            color: getThemeColor('--color-border-2'),
           },
         },
         splitLine: {
           lineStyle: {
-            color: isDark ? '#484849' : '#E5E6EB',
+            color: getThemeColor('--color-border-2'),
           },
         },
         splitArea: {

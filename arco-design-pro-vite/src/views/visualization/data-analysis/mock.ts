@@ -10,12 +10,49 @@ setupMock({
         const { quota = 'visitors' } = JSON.parse(params.body);
         if (['visitors', 'comment'].includes(quota)) {
           const year = new Date().getFullYear();
+          // 两个指标用不同的基线/步长范围，保证两张卡片的曲线明显不同
+          const quotaConfig = {
+            visitors: {
+              base: [40, 70] as [number, number],
+              step: [5, 12] as [number, number],
+            },
+            comment: {
+              base: [20, 45] as [number, number],
+              step: [8, 16] as [number, number],
+            },
+          }[quota as 'visitors' | 'comment'] ?? {
+            base: [30, 70] as [number, number],
+            step: [5, 12] as [number, number],
+          };
+          // 波峰波谷固定 4 个：11 步中随机挑 4 步反向，其余步保持原方向，
+          // 配合折线 smooth 样条插值，过渡平滑且起伏数可控；
+          // 数值限制在宽 30（量程 0-100 的 30%）的区间内随机游走，
+          // 保证波峰波谷数值差不超过 30%
           const getLineData = (name: number) => {
-            return new Array(12).fill(0).map((_item, index) => ({
-              x: `${index + 1}月`,
-              y: Mock.Random.natural(0, 100),
-              name: String(name),
-            }));
+            const flipAt = new Set<number>();
+            while (flipAt.size < 4) {
+              flipAt.add(Mock.Random.integer(0, 10));
+            }
+            const low = Mock.Random.natural(...quotaConfig.base);
+            const high = low + 30;
+            let cur = Mock.Random.natural(low, high);
+            let dir = Mock.Random.boolean() ? 1 : -1;
+            return new Array(12).fill(0).map((_item, index) => {
+              if (index > 0 && flipAt.has(index - 1)) {
+                dir = -dir;
+              }
+              const stepLen = Mock.Random.integer(...quotaConfig.step);
+              let next = cur + dir * stepLen;
+              // 越界反射而不是截断，避免边界平台抹掉波峰
+              if (next > high) next = high - (next - high);
+              if (next < low) next = low + (low - next);
+              cur = next;
+              return {
+                x: `${index + 1}月`,
+                y: Math.round(cur),
+                name: String(name),
+              };
+            });
           };
           return successResponseWrap({
             count: 5670,
