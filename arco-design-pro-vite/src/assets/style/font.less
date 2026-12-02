@@ -1,0 +1,21 @@
+// 第三方字体：Bebas Regular
+// 字体文件：src/assets/fonts/Bebas-Regular.ttf
+// 说明：
+// 1. 字体族名必须与主题里写的 `font-family: Bebas Regular` 完全一致，否则匹配不上；
+// 2. url 用相对路径交给 Vite 处理（打包后自动加 hash），
+//    不要写成 /fonts/xxx.ttf —— 生产环境 base 是 /arco-design-pro-vue-linear/，绝对路径会 404；
+// 3. font-weight 声明为区间，避免主题里 font-weight: 600 触发合成粗体（Bebas 只有单一字重）。
+@font-face {
+  font-family: 'Bebas Regular';
+  src: url('../fonts/Bebas-Regular.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+// 全局：所有 Statistic 的数值改用 Bebas
+// Bebas 只包含数字与大写拉丁字形，中文会回退到后面的系统字体栈
+.arco-statistic-value {
+  font-family: 'Bebas Regular', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}

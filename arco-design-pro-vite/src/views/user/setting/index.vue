@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <a-row style="margin-bottom: 16px">
+    <a-row class="user-panel-row">
       <a-col :span="24">
         <UserPanel />
       </a-col>
@@ -37,6 +37,11 @@
 </script>
 
 <style scoped lang="less">
+  // 用户信息卡与下方 tabs 卡之间的纵向间距
+  .user-panel-row {
+    margin-bottom: 20px;
+  }
+
   .wrapper {
     padding: 20px 0 0 20px;
     min-height: 580px;

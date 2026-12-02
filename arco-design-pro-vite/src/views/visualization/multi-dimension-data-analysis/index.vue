@@ -1,6 +1,7 @@
 <template>
   <div class="container">
     <a-space direction="vertical" :size="20" fill>
+      <DataChainGrowth />
       <a-grid :cols="24" :col-gap="16" :row-gap="16">
         <a-grid-item
           :span="{ xs: 24, sm: 24, md: 24, lg: 18, xl: 18, xxl: 18 }"
@@ -12,7 +13,6 @@
           <ContentTypeDistribution />
         </a-grid-item>
       </a-grid>
-      <DataChainGrowth />
       <ContentPublishingSource />
     </a-space>
   </div>

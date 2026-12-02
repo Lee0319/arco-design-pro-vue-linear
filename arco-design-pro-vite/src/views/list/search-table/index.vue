@@ -224,10 +224,28 @@
             :text="$t(`searchTable.form.status.${record.status}`)"
           />
         </template>
-        <template #operations>
-          <a-button v-permission="['admin']" type="text" size="medium">
-            {{ $t('searchTable.columns.operations.view') }}
-          </a-button>
+        <template #operations="{ record }">
+          <a-space :size="0">
+            <a-button
+              v-permission="['admin']"
+              type="text"
+              size="medium"
+              @click="openEditDrawer(record)"
+            >
+              {{ $t('searchTable.columns.operations.edit') }}
+            </a-button>
+            <a-button v-permission="['admin']" type="text" size="medium">
+              {{ $t('searchTable.columns.operations.detail') }}
+            </a-button>
+            <a-button
+              v-permission="['admin']"
+              type="text"
+              size="medium"
+              @click="handleDelete(record)"
+            >
+              {{ $t('searchTable.columns.operations.delete') }}
+            </a-button>
+          </a-space>
         </template>
       </a-table>
     </a-card>
@@ -297,13 +315,79 @@
         </a-space>
       </template>
     </a-drawer>
+
+    <a-drawer
+      v-model:visible="editVisible"
+      :title="$t('searchTable.edit.title')"
+      :width="420"
+      unmount-on-close
+    >
+      <a-form
+        ref="editFormRef"
+        :model="editFormModel"
+        :rules="createRules"
+        auto-label-width
+      >
+        <a-form-item field="number" :label="$t('searchTable.form.number')">
+          <a-input-number
+            v-model="editFormModel.number"
+            :placeholder="$t('searchTable.form.number.placeholder')"
+            hide-button
+            style="width: 100%"
+          />
+        </a-form-item>
+        <a-form-item field="name" :label="$t('searchTable.form.name')">
+          <a-input
+            v-model="editFormModel.name"
+            :placeholder="$t('searchTable.form.name.placeholder')"
+            :max-length="30"
+            allow-clear
+          />
+        </a-form-item>
+        <a-form-item
+          field="contentType"
+          :label="$t('searchTable.form.contentType')"
+        >
+          <a-select
+            v-model="editFormModel.contentType"
+            :options="contentTypeOptions"
+          />
+        </a-form-item>
+        <a-form-item
+          field="filterType"
+          :label="$t('searchTable.form.filterType')"
+        >
+          <a-select
+            v-model="editFormModel.filterType"
+            :options="filterTypeOptions"
+          />
+        </a-form-item>
+        <a-form-item field="status" :label="$t('searchTable.form.status')">
+          <a-select v-model="editFormModel.status" :options="statusOptions" />
+        </a-form-item>
+      </a-form>
+      <template #footer>
+        <a-space>
+          <a-button @click="editVisible = false">
+            {{ $t('searchTable.create.cancel') }}
+          </a-button>
+          <a-button
+            type="primary"
+            :loading="editLoading"
+            @click="handleEditConfirm"
+          >
+            {{ $t('searchTable.edit.confirm') }}
+          </a-button>
+        </a-space>
+      </template>
+    </a-drawer>
   </div>
 </template>
 
 <script lang="ts" setup>
   import { computed, ref, reactive, watch, nextTick } from 'vue';
   import { useI18n } from 'vue-i18n';
-  import { Message } from '@arco-design/web-vue';
+  import { Message, Modal } from '@arco-design/web-vue';
   import useLoading from '@/hooks/loading';
   import { queryPolicyList, PolicyRecord, PolicyParams } from '@/api/list';
   import { Pagination } from '@/types/global';
@@ -524,6 +608,73 @@
     } finally {
       createLoading.value = false;
     }
+  };
+
+  // 编辑抽屉（纯前端演示：保存后原地更新当前页表格数据，无真实后端接口）
+  const editVisible = ref(false);
+  const editLoading = ref(false);
+  const editFormRef = ref();
+  const editingId = ref('');
+  const editFormModel = ref(generateCreateFormModel());
+
+  const openEditDrawer = (record: PolicyRecord) => {
+    editingId.value = record.id;
+    editFormModel.value = {
+      number: record.number,
+      name: record.name,
+      contentType: record.contentType,
+      filterType: record.filterType,
+      status: record.status,
+    };
+    editVisible.value = true;
+  };
+
+  const handleEditConfirm = async () => {
+    try {
+      await editFormRef.value?.validate();
+    } catch (err) {
+      return;
+    }
+    editLoading.value = true;
+    try {
+      const target = renderData.value.find(
+        (item) => item.id === editingId.value
+      );
+      if (target) {
+        target.number = editFormModel.value.number as number;
+        target.name = editFormModel.value.name;
+        target.contentType = editFormModel.value.contentType;
+        target.filterType = editFormModel.value.filterType;
+        target.status = editFormModel.value.status;
+      }
+      Message.success(t('searchTable.edit.success'));
+      editVisible.value = false;
+    } finally {
+      editLoading.value = false;
+    }
+  };
+
+  // 删除：二次确认后从当前页移除（纯前端演示）
+  const handleDelete = (record: PolicyRecord) => {
+    Modal.confirm({
+      title: t('searchTable.delete.title'),
+      content: t('searchTable.delete.content', { name: record.name }),
+      okText: t('searchTable.delete.confirm'),
+      cancelText: t('searchTable.create.cancel'),
+      okButtonProps: { type: 'primary' },
+      onOk: () => {
+        const index = renderData.value.findIndex(
+          (item) => item.id === record.id
+        );
+        if (index > -1) {
+          renderData.value.splice(index, 1);
+          if (pagination.total) {
+            pagination.total -= 1;
+          }
+        }
+        Message.success(t('searchTable.delete.success'));
+      },
+    });
   };
 
   const handleSelectDensity = (

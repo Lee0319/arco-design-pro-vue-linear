@@ -26,6 +26,17 @@ export default {
   'searchTable.create.confirm': 'Confirm',
   'searchTable.create.cancel': 'Cancel',
   'searchTable.create.success': 'Created successfully',
+
+  // edit modal
+  'searchTable.edit.title': 'Edit Collection',
+  'searchTable.edit.confirm': 'Save',
+  'searchTable.edit.success': 'Saved successfully',
+  // delete confirm
+  'searchTable.delete.title': 'Delete Collection',
+  'searchTable.delete.content':
+    'Are you sure to delete "{name}"? This action cannot be undone.',
+  'searchTable.delete.confirm': 'Delete',
+  'searchTable.delete.success': 'Deleted successfully',
   // columns
   'searchTable.columns.index': '#',
   'searchTable.columns.number': 'Set Number',
@@ -37,6 +48,9 @@ export default {
   'searchTable.columns.status': 'Status',
   'searchTable.columns.operations': 'Operations',
   'searchTable.columns.operations.view': 'View',
+  'searchTable.columns.operations.edit': 'Edit',
+  'searchTable.columns.operations.detail': 'Detail',
+  'searchTable.columns.operations.delete': 'Delete',
   // size
   'searchTable.size.mini': 'mini',
   'searchTable.size.small': 'small',

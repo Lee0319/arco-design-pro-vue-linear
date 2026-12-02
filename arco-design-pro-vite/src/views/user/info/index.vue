@@ -3,7 +3,7 @@
     <UserInfoHeader />
     <div class="content">
       <div class="content-left">
-        <a-grid :cols="24" :col-gap="16" :row-gap="16">
+        <a-grid :cols="24" :col-gap="20" :row-gap="20">
           <a-grid-item :span="24">
             <MyProject />
           </a-grid-item>
@@ -13,7 +13,7 @@
         </a-grid>
       </div>
       <div class="content-right">
-        <a-grid :cols="24" :row-gap="16">
+        <a-grid :cols="24" :col-gap="20" :row-gap="20">
           <a-grid-item :span="24">
             <MyTeam />
           </a-grid-item>
@@ -43,11 +43,11 @@
 <style scoped lang="less">
   .content {
     display: flex;
-    margin-top: 12px;
+    margin-top: 20px;
 
     &-left {
       flex: 1;
-      margin-right: 16px;
+      margin-right: 20px;
       overflow: hidden;
       // background-color: var(--color-bg-2);
 
@@ -72,7 +72,7 @@
       display: block;
       &-left {
         margin-right: 0;
-        margin-bottom: 16px;
+        margin-bottom: 20px;
       }
       &-right {
         width: 100%;

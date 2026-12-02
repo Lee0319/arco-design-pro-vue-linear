@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <a-form ref="formRef" layout="vertical" :model="formData">
-      <a-space direction="vertical" :size="16">
+      <a-space direction="vertical" :size="20">
         <a-card class="general-card">
           <template #title>
             {{ $t('groupForm.title.video') }}

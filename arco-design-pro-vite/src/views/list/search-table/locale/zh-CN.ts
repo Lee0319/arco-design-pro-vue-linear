@@ -26,6 +26,16 @@ export default {
   'searchTable.create.confirm': '确定',
   'searchTable.create.cancel': '取消',
   'searchTable.create.success': '创建成功',
+
+  // edit modal
+  'searchTable.edit.title': '编辑集合',
+  'searchTable.edit.confirm': '保存',
+  'searchTable.edit.success': '保存成功',
+  // delete confirm
+  'searchTable.delete.title': '删除集合',
+  'searchTable.delete.content': '确定删除「{name}」吗？删除后不可恢复。',
+  'searchTable.delete.confirm': '删除',
+  'searchTable.delete.success': '删除成功',
   // columns
   'searchTable.columns.index': '#',
   'searchTable.columns.number': '集合编号',
@@ -37,6 +47,9 @@ export default {
   'searchTable.columns.status': '状态',
   'searchTable.columns.operations': '操作',
   'searchTable.columns.operations.view': '查看',
+  'searchTable.columns.operations.edit': '编辑',
+  'searchTable.columns.operations.detail': '详情',
+  'searchTable.columns.operations.delete': '删除',
 
   // size
   'searchTable.size.mini': '迷你',
