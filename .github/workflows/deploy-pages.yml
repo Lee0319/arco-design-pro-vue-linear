@@ -27,20 +27,20 @@ jobs:
         working-directory: arco-design-pro-vite
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v5
         with:
           # 与本地开发一致：lockfile 为 pnpm 9 生成的 v9.0 格式，
           # 用 pnpm 7 会因不兼容直接 ERR_PNPM_LOCKFILE_CONFIG_MISMATCH
           version: 9
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          # pnpm 9 要求 Node >= 18
-          node-version: 20
+          # pnpm 9 要求 Node >= 18；与本地 Node 22 保持一致
+          node-version: 22
           cache: pnpm
           cache-dependency-path: arco-design-pro-vite/pnpm-lock.yaml
 
@@ -62,7 +62,7 @@ jobs:
         run: cp dist/index.html dist/404.html
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: arco-design-pro-vite/dist
 
@@ -75,4 +75,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
