@@ -3,7 +3,7 @@
     <a-card
       class="general-card"
       :title="title"
-      :header-style="{ paddingBottom: '12px' }"
+      :header-style="{ paddingBottom: '0' }"
     >
       <div class="content">
         <a-statistic
@@ -57,14 +57,17 @@
   const { chartOption } = useChartOption(() => {
     return {
       grid: {
-        left: 0,
-        right: 0,
+        // 柱状图两侧各留半个柱宽（7px 的一半），首尾柱子才不会被画布边缘截断
+        left: props.chartType === 'bar' ? 4 : 0,
+        right: props.chartType === 'bar' ? 4 : 0,
         top: 0,
         bottom: 0,
       },
       xAxis: {
         type: 'category',
         show: false,
+        // 四种图表统一贴住画布两端，避免边界半格留白随卡片宽度等比放大
+        boundaryGap: false,
       },
       yAxis: {
         show: false,
