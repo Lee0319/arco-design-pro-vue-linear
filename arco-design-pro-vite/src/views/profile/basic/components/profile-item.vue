@@ -4,13 +4,7 @@
       <a-descriptions
         v-for="(item, idx) in blockDataList"
         :key="idx"
-        :label-style="{
-          textAlign: 'right',
-          width: '200px',
-          paddingRight: '10px',
-          color: 'rgb(var(--gray-8))',
-        }"
-        :value-style="{ width: '400px' }"
+        :column="{ xs: 1, sm: 1, md: 2, lg: 3 }"
         :title="item.title"
         :data="item.data"
       >
@@ -141,8 +135,5 @@
 <style scoped lang="less">
   .item-container {
     padding-top: 20px;
-    :deep(.arco-descriptions-item-label) {
-      font-weight: normal;
-    }
   }
 </style>

@@ -12,12 +12,14 @@
         :pagination="false"
         :bordered="false"
         style="margin-bottom: 20px"
+        size="medium"
         :scroll="{ x: '100%', y: '350px' }"
       >
         <template #columns>
           <a-table-column
             :title="$t('dataAnalysis.popularAuthor.column.ranking')"
             data-index="ranking"
+            :width="60"
           >
           </a-table-column>
           <a-table-column
@@ -28,6 +30,7 @@
           <a-table-column
             :title="$t('dataAnalysis.popularAuthor.column.content')"
             data-index="contentCount"
+            :width="100"
             :sortable="{
               sortDirections: ['ascend', 'descend'],
             }"
@@ -36,6 +39,7 @@
           <a-table-column
             :title="$t('dataAnalysis.popularAuthor.column.click')"
             data-index="clickCount"
+            :width="100"
             :sortable="{
               sortDirections: ['ascend', 'descend'],
             }"

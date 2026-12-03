@@ -189,3 +189,18 @@ body {
   column-gap: 0 !important;
 }
 
+// Descriptions（无边框）基础样式统一：
+// 1) 标签后补一个全角冒号；2) 每一项下方留 8px 间距。
+// 只作用于无边框形态（:not(.arco-descriptions-border)）；有边框的表格化描述
+// 靠单元格背景和分隔线区分标签与值，保持原样。
+.arco-descriptions:not(.arco-descriptions-border) {
+  .arco-descriptions-item-label::after {
+    content: '：';
+  }
+
+  // 条目是 <td>（display: table-cell），margin 不生效，用 padding 实现
+  .arco-descriptions-item {
+    padding: 0 0 8px 0;
+  }
+}
+

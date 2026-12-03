@@ -31,10 +31,15 @@
           :data="renderList"
           :pagination="false"
           :bordered="false"
+          size="medium"
           :scroll="{ x: '100%', y: '264px' }"
         >
           <template #columns>
-            <a-table-column title="排名" data-index="key"></a-table-column>
+            <a-table-column
+              title="排名"
+              data-index="key"
+              :width="60"
+            ></a-table-column>
             <a-table-column title="内容标题" data-index="title">
               <template #cell="{ record }">
                 <a-typography-paragraph
@@ -46,11 +51,12 @@
                 </a-typography-paragraph>
               </template>
             </a-table-column>
-            <a-table-column title="点击量" data-index="clickNumber">
+            <a-table-column title="点击量" data-index="clickNumber" :width="120">
             </a-table-column>
             <a-table-column
               title="日涨幅"
               data-index="increases"
+              :width="120"
               :sortable="{
                 sortDirections: ['ascend', 'descend'],
               }"
@@ -103,7 +109,7 @@
     min-height: 395px;
   }
   :deep(.arco-table-tr) {
-    height: 44px;
+    // 行高交给表格自身的 size（medium）控制，不再写死 44px
     .arco-typography {
       margin-bottom: 0;
     }

@@ -10,7 +10,7 @@
             </a-button>
           </a-space>
         </template>
-        <a-steps v-model:current="step" line-less class="steps">
+        <a-steps v-model:current="step" class="steps">
           <a-step>{{ $t('basicProfile.steps.commit') }}</a-step>
           <a-step>{{ $t('basicProfile.steps.approval') }}</a-step>
           <a-step>{{ $t('basicProfile.steps.finish') }}</a-step>

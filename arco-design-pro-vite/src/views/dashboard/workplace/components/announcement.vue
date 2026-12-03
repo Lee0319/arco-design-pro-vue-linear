@@ -55,7 +55,7 @@
     align-items: center;
     width: 100%;
     height: 24px;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
     .item-content {
       flex: 1;
       overflow: hidden;

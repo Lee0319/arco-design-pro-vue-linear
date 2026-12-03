@@ -64,7 +64,8 @@
             <a-button @click="toggle(false)">
               {{ closeTxt }}
             </a-button>
-            <a-button type="primary" @click="toggle(true)">
+            <!-- 内容质检卡片的操作按钮：蓝色描边样式 -->
+            <a-button type="outline" @click="toggle(true)">
               {{ openTxt }}
             </a-button>
           </a-space>
@@ -146,8 +147,13 @@
   .card-wrap {
     height: 100%;
     transition: all 0.3s;
-    border: 1px solid var(--color-neutral-3);
+    border: 1px solid var(--color-border-2);
     border-radius: 8px;
+    // 图标所在的 space-item 被拉满卡片高度，图标默认在其中垂直居中，
+    // 这里把图标固定到顶部，与标题首行对齐
+    :deep(.arco-avatar) {
+      align-self: flex-start;
+    }
     &:hover {
       transform: translateY(-4px);
       // box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1);
@@ -167,15 +173,18 @@
             }
             .arco-card-meta {
               height: 100%;
+              // space-item 是 align-items: center 的 flex 容器，
+              // meta 作为其子项会收缩到内容宽度，这里撑满父容器
+              width: 100%;
               display: flex;
               flex-flow: column;
               .arco-card-meta-content {
                 flex: 1;
+                width: 100%;
                 .arco-card-meta-description {
-                  margin-top: 8px;
-                  color: rgb(var(--gray-6));
+                  margin-top: 4px;
+                  color: var(--color-text-3);
                   line-height: 20px;
-                  font-size: 12px;
                 }
               }
               .arco-card-meta-footer {

@@ -9,7 +9,6 @@
           <a-steps
             v-model:current="step"
             style="width: 580px"
-            line-less
             class="steps"
           >
             <a-step :description="$t('stepForm.step.subTitle.baseInfo')">

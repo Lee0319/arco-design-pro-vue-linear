@@ -1,17 +1,14 @@
 <template>
   <div class="list-wrap">
-    <a-typography-title class="block-title" :heading="6">
-      {{ $t('cardList.tab.title.service') }}
-    </a-typography-title>
-    <a-row class="list-row" :gutter="24">
+    <a-row class="list-row" :gutter="20">
       <a-col
-        v-for="item in renderData"
+        v-for="item in listData"
         :key="item.id"
-        :xs="12"
+        :xs="24"
         :sm="12"
         :md="12"
-        :lg="6"
-        :xl="6"
+        :lg="8"
+        :xl="8"
         :xxl="6"
         class="list-col"
         style="min-height: 162px"
@@ -43,15 +40,24 @@
 </template>
 
 <script lang="ts" setup>
+  import { computed } from 'vue';
   import { queryTheServiceList, ServiceRecord } from '@/api/list';
   import useRequest from '@/hooks/request';
   import CardWrap from './card-wrap.vue';
 
-  const defaultValue: ServiceRecord[] = new Array(4).fill({});
+  const props = defineProps<{ newRecords?: ServiceRecord[] }>();
+
+  const defaultValue: ServiceRecord[] = new Array(24).fill({});
   const { loading, response: renderData } = useRequest<ServiceRecord[]>(
     queryTheServiceList,
     defaultValue
   );
+
+  // 新建的卡片优先排在前面
+  const listData = computed(() => [
+    ...(props.newRecords ?? []),
+    ...(renderData.value ?? []),
+  ]);
 </script>
 
 <style scoped lang="less"></style>

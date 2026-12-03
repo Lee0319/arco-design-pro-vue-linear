@@ -4,7 +4,7 @@
       {{ $t('basicProfile.title.operationLog') }}
     </template>
     <a-spin :loading="loading" style="width: 100%">
-      <a-table :data="renderData">
+      <a-table :data="renderData" size="medium">
         <template #columns>
           <a-table-column
             :title="$t('basicProfile.column.contentNumber')"
