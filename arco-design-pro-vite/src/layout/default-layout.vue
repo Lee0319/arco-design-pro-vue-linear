@@ -129,6 +129,7 @@
     background-color: transparent;
     box-shadow: none;
     border-width: 0;
+
     // 菜单底色跟随页面背景，侧栏不再是一块白色面板
     --color-menu-light-bg: transparent;
     transition: all 0.2s cubic-bezier(0.34, 0.69, 0.1, 1);

@@ -4,77 +4,52 @@
       <a-row>
         <a-col :flex="1" class="query-col">
           <a-form :model="formModel" class="query-form">
-            <div class="query-grid">
-              <div class="query-field">
-                <span class="query-field__label">
-                  {{ $t('searchTable.form.number') }}
-                </span>
+            <div ref="gridRef" class="query-grid">
+              <div
+                v-for="field in visibleFields"
+                :key="field.key"
+                class="query-field"
+              >
+                <span class="query-field__label">{{ field.label }}</span>
                 <div class="query-field__control">
                   <a-input
-                    v-model="formModel.number"
-                    :placeholder="$t('searchTable.form.number.placeholder')"
+                    v-if="field.type === 'input'"
+                    v-model="formModel[field.key]"
+                    allow-clear
+                    :placeholder="field.placeholder"
                   />
-                </div>
-              </div>
-              <div class="query-field">
-                <span class="query-field__label">
-                  {{ $t('searchTable.form.name') }}
-                </span>
-                <div class="query-field__control">
-                  <a-input
-                    v-model="formModel.name"
-                    :placeholder="$t('searchTable.form.name.placeholder')"
-                  />
-                </div>
-              </div>
-              <div class="query-field">
-                <span class="query-field__label">
-                  {{ $t('searchTable.form.contentType') }}
-                </span>
-                <div class="query-field__control">
                   <a-select
-                    v-model="formModel.contentType"
-                    :options="contentTypeOptions"
+                    v-else-if="field.type === 'select'"
+                    v-model="formModel[field.key]"
+                    allow-clear
+                    :options="field.options"
                     :placeholder="$t('searchTable.form.selectDefault')"
                   />
-                </div>
-              </div>
-              <div class="query-field">
-                <span class="query-field__label">
-                  {{ $t('searchTable.form.filterType') }}
-                </span>
-                <div class="query-field__control">
-                  <a-select
-                    v-model="formModel.filterType"
-                    :options="filterTypeOptions"
-                    :placeholder="$t('searchTable.form.selectDefault')"
-                  />
-                </div>
-              </div>
-              <div class="query-field">
-                <span class="query-field__label">
-                  {{ $t('searchTable.form.createdTime') }}
-                </span>
-                <div class="query-field__control">
                   <a-range-picker
-                    v-model="formModel.createdTime"
+                    v-else
+                    v-model="formModel[field.key]"
+                    allow-clear
                     style="width: 100%"
                   />
                 </div>
               </div>
-              <div class="query-field">
-                <span class="query-field__label">
-                  {{ $t('searchTable.form.status') }}
-                </span>
-                <div class="query-field__control">
-                  <a-select
-                    v-model="formModel.status"
-                    :options="statusOptions"
-                    :placeholder="$t('searchTable.form.selectDefault')"
-                  />
-                </div>
-              </div>
               <div class="query-actions">
+                <a-button
+                  v-if="canToggle"
+                  type="text"
+                  class="query-toggle"
+                  @click="expanded = !expanded"
+                >
+                  <template #icon>
+                    <icon-double-up v-if="expanded" />
+                    <icon-double-down v-else />
+                  </template>
+                  {{
+                    expanded
+                      ? $t('searchTable.form.collapse')
+                      : $t('searchTable.form.expand')
+                  }}
+                </a-button>
                 <a-button type="secondary" @click="reset">
                   {{ $t('searchTable.form.reset') }}
                 </a-button>
@@ -87,15 +62,19 @@
         </a-col>
       </a-row>
       <a-divider class="query-divider" />
-      <a-row style="margin-bottom: 16px">
-        <a-col :span="12">
+      <a-row style="margin-bottom: 20px">
+        <a-col
+          :span="24"
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
+          <span class="action-total">
+            {{ $t('searchTable.operation.total', { total: pagination.total }) }}
+          </span>
           <a-space>
-            <a-button type="primary" @click="openCreateDrawer">
-              <template #icon>
-                <icon-plus />
-              </template>
-              {{ $t('searchTable.operation.create') }}
-            </a-button>
             <a-upload action="/">
               <template #upload-button>
                 <a-button>
@@ -103,72 +82,67 @@
                 </a-button>
               </template>
             </a-upload>
-          </a-space>
-        </a-col>
-        <a-col
-          :span="12"
-          style="display: flex; align-items: center; justify-content: end"
-        >
-          <a-button>
-            <template #icon>
-              <icon-download />
-            </template>
-            {{ $t('searchTable.operation.download') }}
-          </a-button>
-          <a-tooltip :content="$t('searchTable.actions.refresh')">
-            <div class="action-icon" @click="search"
-              ><icon-refresh size="18"
-            /></div>
-          </a-tooltip>
-          <a-dropdown @select="handleSelectDensity">
-            <a-tooltip :content="$t('searchTable.actions.density')">
-              <div class="action-icon"><icon-line-height size="18" /></div>
+            <a-button type="primary" @click="openCreateDrawer">
+              <template #icon>
+                <icon-plus />
+              </template>
+              {{ $t('searchTable.operation.create') }}
+            </a-button>
+            <a-tooltip :content="$t('searchTable.actions.refresh')">
+              <div class="action-icon" @click="search"
+                ><icon-refresh size="18"
+              /></div>
             </a-tooltip>
-            <template #content>
-              <a-doption
-                v-for="item in densityList"
-                :key="item.value"
-                :value="item.value"
-                :class="{ active: item.value === size }"
-              >
-                <span>{{ item.name }}</span>
-              </a-doption>
-            </template>
-          </a-dropdown>
-          <a-tooltip :content="$t('searchTable.actions.columnSetting')">
-            <a-popover
-              trigger="click"
-              position="bl"
-              @popup-visible-change="popupVisibleChange"
-            >
-              <div class="action-icon"><icon-settings size="18" /></div>
+            <a-dropdown @select="handleSelectDensity">
+              <a-tooltip :content="$t('searchTable.actions.density')">
+                <div class="action-icon"><icon-line-height size="18" /></div>
+              </a-tooltip>
               <template #content>
-                <div id="tableSetting">
-                  <div
-                    v-for="(item, index) in showColumns"
-                    :key="item.dataIndex"
-                    class="setting"
-                  >
-                    <div style="margin-right: 4px; cursor: move">
-                      <icon-drag-arrow />
-                    </div>
-                    <div>
-                      <a-checkbox
-                        v-model="item.checked"
-                        @change="
-                          handleChange($event, item as TableColumnData, index)
-                        "
-                      >
-                      </a-checkbox>
-                    </div>
-                    <div class="title">
-                      {{ item.title === '#' ? '序列号' : item.title }}
+                <a-doption
+                  v-for="item in densityList"
+                  :key="item.value"
+                  :value="item.value"
+                  :class="{ active: item.value === size }"
+                >
+                  <span>{{ item.name }}</span>
+                </a-doption>
+              </template>
+            </a-dropdown>
+            <a-tooltip :content="$t('searchTable.actions.columnSetting')">
+              <a-popover
+                trigger="click"
+                position="bl"
+                @popup-visible-change="popupVisibleChange"
+              >
+                <div class="action-icon"><icon-settings size="18" /></div>
+                <template #content>
+                  <div id="tableSetting">
+                    <div
+                      v-for="(item, index) in showColumns"
+                      :key="item.dataIndex"
+                      class="setting"
+                    >
+                      <div style="margin-right: 4px; cursor: move">
+                        <icon-drag-arrow />
+                      </div>
+                      <div>
+                        <a-checkbox
+                          v-model="item.checked"
+                          @change="
+                            handleChange($event, item as TableColumnData, index)
+                          "
+                        >
+                        </a-checkbox>
+                      </div>
+                      <div class="title">
+                        {{ item.title === '#' ? '序列号' : item.title }}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </template>
-            </a-popover>
-          </a-tooltip>
+                </template>
+              </a-popover>
+            </a-tooltip>
+          </a-space>
         </a-col>
       </a-row>
       <a-table
@@ -385,7 +359,15 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref, reactive, watch, nextTick } from 'vue';
+  import {
+    computed,
+    ref,
+    reactive,
+    watch,
+    nextTick,
+    onMounted,
+    onBeforeUnmount,
+  } from 'vue';
   import { useI18n } from 'vue-i18n';
   import { Message, Modal } from '@arco-design/web-vue';
   import useLoading from '@/hooks/loading';
@@ -408,12 +390,16 @@
       filterType: '',
       createdTime: [],
       status: '',
+      countRange: '',
+      owner: '',
+      source: '',
+      updatedTime: [],
     };
   };
   const { loading, setLoading } = useLoading(true);
   const { t } = useI18n();
   const renderData = ref<PolicyRecord[]>([]);
-  const formModel = ref(generateFormModel());
+  const formModel = ref<Record<string, any>>(generateFormModel());
   const cloneColumns = ref<Column[]>([]);
   const showColumns = ref<Column[]>([]);
 
@@ -425,6 +411,8 @@
   };
   const pagination = reactive({
     ...basePagination,
+    // 数据总量：首屏未返回前先占位 0，避免文案缺数字
+    total: 0,
   });
   const densityList = computed(() => [
     {
@@ -486,6 +474,145 @@
       slotName: 'operations',
     },
   ]);
+  const sourceOptions = computed<SelectOptionData[]>(() => [
+    {
+      label: t('searchTable.form.source.internal'),
+      value: 'internal',
+    },
+    {
+      label: t('searchTable.form.source.external'),
+      value: 'external',
+    },
+    {
+      label: t('searchTable.form.source.partner'),
+      value: 'partner',
+    },
+  ]);
+
+  const countRangeOptions = computed<SelectOptionData[]>(() => [
+    {
+      label: t('searchTable.form.countRange.small'),
+      value: 'small',
+    },
+    {
+      label: t('searchTable.form.countRange.medium'),
+      value: 'medium',
+    },
+    {
+      label: t('searchTable.form.countRange.large'),
+      value: 'large',
+    },
+  ]);
+
+  // 查询条件配置：10 项，按配置渲染，便于控制「默认 2 行 / 展开全部」
+  const queryFields = computed<
+    {
+      key: string;
+      label: string;
+      type: 'input' | 'select' | 'range';
+      placeholder?: string;
+      options?: SelectOptionData[];
+    }[]
+  >(() => [
+    {
+      key: 'number',
+      label: t('searchTable.form.number'),
+      type: 'input',
+      placeholder: t('searchTable.form.number.placeholder'),
+    },
+    {
+      key: 'name',
+      label: t('searchTable.form.name'),
+      type: 'input',
+      placeholder: t('searchTable.form.name.placeholder'),
+    },
+    {
+      key: 'contentType',
+      label: t('searchTable.form.contentType'),
+      type: 'select',
+      options: contentTypeOptions.value,
+    },
+    {
+      key: 'filterType',
+      label: t('searchTable.form.filterType'),
+      type: 'select',
+      options: filterTypeOptions.value,
+    },
+    {
+      key: 'createdTime',
+      label: t('searchTable.form.createdTime'),
+      type: 'range',
+    },
+    {
+      key: 'status',
+      label: t('searchTable.form.status'),
+      type: 'select',
+      options: statusOptions.value,
+    },
+    {
+      key: 'countRange',
+      label: t('searchTable.form.countRange'),
+      type: 'select',
+      options: countRangeOptions.value,
+    },
+    {
+      key: 'owner',
+      label: t('searchTable.form.owner'),
+      type: 'input',
+      placeholder: t('searchTable.form.owner.placeholder'),
+    },
+    {
+      key: 'source',
+      label: t('searchTable.form.source'),
+      type: 'select',
+      options: sourceOptions.value,
+    },
+    {
+      key: 'updatedTime',
+      label: t('searchTable.form.updatedTime'),
+      type: 'range',
+    },
+  ]);
+
+  const gridRef = ref<HTMLElement>();
+  // 网格当前列数（由 auto-fill 实际算出的轨道数决定）
+  const gridColumns = ref(1);
+  const expanded = ref(false);
+
+  const measureColumns = () => {
+    const el = gridRef.value;
+    if (!el) return;
+    const tracks = window
+      .getComputedStyle(el)
+      .gridTemplateColumns.split(' ')
+      .filter(Boolean);
+    gridColumns.value = Math.max(tracks.length, 1);
+  };
+
+  // 默认展示 2 行：操作按钮组占据第 2 行最后一格，故收起时少显示 1 个字段
+  const collapsedCount = computed(() => Math.max(gridColumns.value * 2 - 1, 1));
+  const canToggle = computed(
+    () => queryFields.value.length > collapsedCount.value
+  );
+  const visibleFields = computed(() =>
+    expanded.value
+      ? queryFields.value
+      : queryFields.value.slice(0, collapsedCount.value)
+  );
+
+  let resizeObserver: ResizeObserver | null = null;
+  onMounted(() => {
+    measureColumns();
+    if (gridRef.value && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => measureColumns());
+      resizeObserver.observe(gridRef.value);
+    }
+  });
+  onBeforeUnmount(() => {
+    resizeObserver?.disconnect();
+    resizeObserver = null;
+  });
+
   const contentTypeOptions = computed<SelectOptionData[]>(() => [
     {
       label: t('searchTable.form.contentType.img'),
@@ -758,8 +885,16 @@
       }
     }
   }
+  // 操作行左侧的数据总量文案
+  .action-total {
+    color: var(--color-text-2);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
   .action-icon {
-    margin-left: 12px;
+    display: flex;
+    align-items: center;
     cursor: pointer;
   }
   .active {
@@ -790,6 +925,22 @@
     align-items: center;
     justify-self: start;
     align-self: center;
+
+    // 展开/收起：蓝色文字按钮
+    .query-toggle.arco-btn-text {
+      padding: 0 4px;
+      color: rgb(var(--primary-6));
+
+      // 图标不做右外边距，与文字紧贴
+      :deep(.arco-btn-icon) {
+        margin: 0;
+      }
+
+      &:hover {
+        color: rgb(var(--primary-5));
+        background-color: transparent;
+      }
+    }
 
     // 查询：边框按钮，边框与文字取主题主色
     :deep(.arco-btn-outline) {
@@ -828,6 +979,9 @@
   .query-field {
     display: flex;
     align-items: stretch;
+    // 统一高度：外层 32px（含上下 1px 边框），内部控件 30px
+    box-sizing: border-box;
+    height: 32px;
     min-width: 0;
     // 列很宽时（例如只剩一列）不铺满，保持可读宽度
     max-width: 480px;
@@ -835,14 +989,17 @@
     background-color: var(--color-bg-2);
     border: 1px solid var(--color-border-3);
     border-radius: var(--border-radius-small);
-    transition: border-color 0.1s;
+    // 交互态与主题包 input token 对齐：
+    // 默认 --color-border-3 / hover 与 focus 取 primary-6 / focus 带 2px primary-1 光圈
+    transition: border-color 0.1s linear, box-shadow 0.1s linear;
 
     &:hover {
-      border-color: var(--color-border-3);
+      border-color: rgb(var(--primary-6));
     }
 
     &:focus-within {
       border-color: rgb(var(--primary-6));
+      box-shadow: 0 0 0 2px rgb(var(--primary-1));
     }
 
     &__label {
@@ -879,6 +1036,7 @@
       :deep(.arco-input-wrapper),
       :deep(.arco-select-view),
       :deep(.arco-picker) {
+        height: 30px;
         min-width: 0;
         background-color: transparent;
         border: none;

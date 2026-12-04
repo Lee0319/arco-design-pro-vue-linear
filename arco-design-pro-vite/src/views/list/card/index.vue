@@ -195,8 +195,8 @@
   }
 
   .toolbar-search {
-    flex: 0 0 328px;
-    width: 328px;
+    flex: 0 0 316px;
+    width: 316px;
   }
 
   // 新建按钮贴住行尾，前面的元素自然左对齐
