@@ -26,6 +26,8 @@ export default {
   'basicProfile.label.audio.encoding.profile': 'Encoding Profile',
   'basicProfile.unit.audio.channels': 'channels',
   'basicProfile.goBack': 'GoBack',
+  'basicProfile.secondaryAction': 'Secondary action',
+  'basicProfile.primaryAction': 'Primary action',
   'basicProfile.cancel': 'Cancel Process',
   'basicProfile.title.operationLog': 'Operation Log',
   'basicProfile.column.contentNumber': 'Content Number',

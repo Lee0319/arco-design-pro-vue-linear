@@ -1,29 +1,32 @@
 <template>
   <div class="container">
-    <a-space direction="vertical" :size="16" fill>
-      <a-card class="general-card" :title="$t('basicProfile.title.form')">
+    <a-card class="general-card">
+      <page-header :title="$t('basicProfile.title.form')">
         <template #extra>
           <a-space>
-            <a-button>{{ $t('basicProfile.cancel') }}</a-button>
+            <!-- 次要操作 -->
+            <a-button type="secondary">
+              {{ $t('basicProfile.secondaryAction') }}
+            </a-button>
+            <!-- 主要操作 -->
             <a-button type="primary">
-              {{ $t('basicProfile.goBack') }}
+              {{ $t('basicProfile.primaryAction') }}
             </a-button>
           </a-space>
         </template>
-        <a-steps v-model:current="step" class="steps">
-          <a-step>{{ $t('basicProfile.steps.commit') }}</a-step>
-          <a-step>{{ $t('basicProfile.steps.approval') }}</a-step>
-          <a-step>{{ $t('basicProfile.steps.finish') }}</a-step>
-        </a-steps>
-      </a-card>
-      <a-card class="general-card">
-        <ProfileItem :loading="loading" :render-data="currentData" />
-      </a-card>
-      <a-card class="general-card">
-        <ProfileItem :loading="preLoading" type="pre" :render-data="preData" />
-      </a-card>
+      </page-header>
+      <a-steps v-model:current="step" class="steps">
+        <a-step>{{ $t('basicProfile.steps.commit') }}</a-step>
+        <a-step>{{ $t('basicProfile.steps.approval') }}</a-step>
+        <a-step>{{ $t('basicProfile.steps.finish') }}</a-step>
+      </a-steps>
+      <a-divider class="section-divider" />
+      <ProfileItem :loading="loading" :render-data="currentData" />
+      <a-divider class="section-divider" />
+      <ProfileItem :loading="preLoading" type="pre" :render-data="preData" />
+      <a-divider class="section-divider" />
       <OperationLog />
-    </a-space>
+    </a-card>
   </div>
 </template>
 
@@ -31,6 +34,7 @@
   import { ref } from 'vue';
   import useLoading from '@/hooks/loading';
   import { queryProfileBasic, ProfileBasicRes } from '@/api/profile';
+  import PageHeader from '@/components/page-header/index.vue';
   import ProfileItem from './components/profile-item.vue';
   import OperationLog from './components/operation-log.vue';
 
@@ -74,5 +78,9 @@
   .steps {
     max-width: 548px;
     margin: 0 auto 10px;
+  }
+
+  .section-divider {
+    margin: 20px 0;
   }
 </style>

@@ -1,9 +1,9 @@
 <template>
   <div class="item-container">
-    <a-space :size="16" direction="vertical" fill>
+    <template v-for="(item, idx) in blockDataList" :key="idx">
+      <a-divider v-if="idx > 0" class="block-divider" />
       <a-descriptions
-        v-for="(item, idx) in blockDataList"
-        :key="idx"
+        layout="inline-horizontal"
         :column="{ xs: 1, sm: 1, md: 2, lg: 3 }"
         :title="item.title"
         :data="item.data"
@@ -15,7 +15,7 @@
           <span v-else>{{ value }}</span>
         </template>
       </a-descriptions>
-    </a-space>
+    </template>
   </div>
 </template>
 
@@ -134,6 +134,10 @@
 
 <style scoped lang="less">
   .item-container {
-    padding-top: 20px;
+    padding-top: 0;
+  }
+
+  .block-divider {
+    margin: 20px 0;
   }
 </style>

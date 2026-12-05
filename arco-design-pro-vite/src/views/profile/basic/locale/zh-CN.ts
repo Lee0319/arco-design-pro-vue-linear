@@ -26,6 +26,8 @@ export default {
   'basicProfile.label.audio.encoding.profile': '编码 profile',
   'basicProfile.unit.audio.channels': '声道',
   'basicProfile.goBack': '返回',
+  'basicProfile.secondaryAction': '次要操作',
+  'basicProfile.primaryAction': '主要操作',
   'basicProfile.cancel': '取消流程',
   'basicProfile.title.operationLog': '参数调整记录',
   'basicProfile.column.contentNumber': '内容编号',

@@ -1,8 +1,8 @@
 <template>
-  <a-card class="general-card">
-    <template #title>
+  <div class="operation-log">
+    <div class="section-title">
       {{ $t('basicProfile.title.operationLog') }}
-    </template>
+    </div>
     <a-spin :loading="loading" style="width: 100%">
       <a-table :data="renderData" size="medium">
         <template #columns>
@@ -43,7 +43,7 @@
         </template>
       </a-table>
     </a-spin>
-  </a-card>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -67,6 +67,14 @@
 </script>
 
 <style scoped lang="less">
+  .section-title {
+    margin-bottom: 16px;
+    color: var(--color-text-1);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
   :deep(.arco-table-th) {
     &:last-child {
       .arco-table-th-item-title {
