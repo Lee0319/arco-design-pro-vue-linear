@@ -11,7 +11,11 @@ export interface AppRouteRecordRaw {
   name?: string | symbol;
   meta?: RouteMeta;
   redirect?: string;
-  component: Component | string;
+  /**
+   * 分组路由（只有 children、自身不渲染页面）可以不传 component，
+   * 子路由会渲染到最近一层祖先的 router-view
+   */
+  component?: Component | string;
   children?: AppRouteRecordRaw[];
   alias?: string | string[];
   props?: Record<string, any>;

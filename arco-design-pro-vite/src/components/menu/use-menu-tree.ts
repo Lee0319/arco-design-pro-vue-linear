@@ -1,13 +1,17 @@
 import { computed } from 'vue';
-import { RouteRecordRaw, RouteRecordNormalized } from 'vue-router';
+import { useRoute, RouteRecordRaw, RouteRecordNormalized } from 'vue-router';
 import usePermission from '@/hooks/permission';
 import { useAppStore } from '@/store';
 import appClientMenus from '@/router/app-menus';
+import { matchSubsystem } from '@/config/subsystems';
 import { cloneDeep } from 'lodash';
 
 export default function useMenuTree() {
   const permission = usePermission();
   const appStore = useAppStore();
+  const route = useRoute();
+  // 当前所在子系统：菜单只展示属于该子系统的一级路由
+  const currentSubsystemId = computed(() => matchSubsystem(route.path).id);
   const appRoute = computed(() => {
     if (appStore.menuFromServer) {
       return appStore.appAsyncMenus;
@@ -15,7 +19,14 @@ export default function useMenuTree() {
     return appClientMenus;
   });
   const menuTree = computed(() => {
-    const copyRouter = cloneDeep(appRoute.value) as RouteRecordNormalized[];
+    const copyRouter = (
+      cloneDeep(appRoute.value) as RouteRecordNormalized[]
+    ).filter(
+      // 只展示当前子系统的一级路由；hideInMenu 的一级路由（如重定向占位）不进菜单
+      (el) =>
+        matchSubsystem(el.path).id === currentSubsystemId.value &&
+        el.meta?.hideInMenu !== true
+    );
     copyRouter.sort((a: RouteRecordNormalized, b: RouteRecordNormalized) => {
       return (a.meta.order || 0) - (b.meta.order || 0);
     });
