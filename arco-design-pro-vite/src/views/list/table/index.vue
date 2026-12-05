@@ -2,14 +2,19 @@
   <div class="container">
     <a-card class="general-card" :title="$t('menu.list.table')">
       <a-row style="margin: 0 0 20px">
-        <a-col :span="24" style="display: flex; align-items: center; gap: 12px">
-          <div class="query-toolbar">
+        <a-col
+          ref="rowRef"
+          :span="24"
+          style="display: flex; align-items: center; gap: 12px"
+        >
+          <div ref="toolbarRef" class="query-toolbar">
             <a-input-search
               v-model="formModel.number"
               class="query-search"
               :placeholder="$t('searchTable.form.number.placeholder')"
               allow-clear
               @search="search"
+              @clear="search"
             />
             <a-radio-group
               v-model="formModel.status"
@@ -27,7 +32,33 @@
                 {{ $t('searchTable.form.status.offline') }}
               </a-radio>
             </a-radio-group>
+            <!-- 一行放得下的筛选项直接平铺，放不下的收进高级筛选 -->
+            <div
+              v-for="field in inlineFilterFields"
+              :key="field.key"
+              class="query-field query-field--inline"
+            >
+              <span class="query-field__label">{{ field.label }}</span>
+              <div class="query-field__control">
+                <a-select
+                  v-if="field.type === 'select'"
+                  v-model="formModel[field.key]"
+                  allow-clear
+                  :options="field.options"
+                  :placeholder="$t('searchTable.form.selectDefault')"
+                  @change="search"
+                />
+                <a-range-picker
+                  v-else
+                  v-model="formModel[field.key]"
+                  allow-clear
+                  style="width: 100%"
+                  @change="search"
+                />
+              </div>
+            </div>
             <a-button
+              v-if="hasAdvancedFields"
               type="secondary"
               class="query-filter-btn"
               :class="{ 'query-filter-btn--active': filterExpanded }"
@@ -38,7 +69,7 @@
               </template>
             </a-button>
           </div>
-          <a-space style="margin-left: auto">
+          <a-space class="query-actions-right" style="margin-left: auto">
             <a-upload action="/">
               <template #upload-button>
                 <a-button>
@@ -108,42 +139,32 @@
             </a-tooltip>
           </a-space>
         </a-col>
-        <a-col v-if="filterExpanded" :span="24" class="query-extra-col">
-          <div class="query-field">
-            <span class="query-field__label">
-              {{ $t('searchTable.form.contentType') }}
-            </span>
+        <a-col
+          v-if="hasAdvancedFields && filterExpanded"
+          :span="24"
+          class="query-extra-col"
+        >
+          <div
+            v-for="field in advancedFilterFields"
+            :key="field.key"
+            class="query-field"
+          >
+            <span class="query-field__label">{{ field.label }}</span>
             <div class="query-field__control">
               <a-select
-                v-model="formModel.contentType"
+                v-if="field.type === 'select'"
+                v-model="formModel[field.key]"
                 allow-clear
-                :options="contentTypeOptions"
+                :options="field.options"
                 :placeholder="$t('searchTable.form.selectDefault')"
+                @change="search"
               />
-            </div>
-          </div>
-          <div class="query-field">
-            <span class="query-field__label">
-              {{ $t('searchTable.form.filterType') }}
-            </span>
-            <div class="query-field__control">
-              <a-select
-                v-model="formModel.filterType"
-                allow-clear
-                :options="filterTypeOptions"
-                :placeholder="$t('searchTable.form.selectDefault')"
-              />
-            </div>
-          </div>
-          <div class="query-field">
-            <span class="query-field__label">
-              {{ $t('searchTable.form.createdTime') }}
-            </span>
-            <div class="query-field__control">
               <a-range-picker
-                v-model="formModel.createdTime"
+                v-else
+                v-model="formModel[field.key]"
                 allow-clear
                 style="width: 100%"
+                @change="search"
               />
             </div>
           </div>
@@ -343,7 +364,15 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref, reactive, watch, nextTick } from 'vue';
+  import {
+    computed,
+    ref,
+    reactive,
+    watch,
+    nextTick,
+    onMounted,
+    onBeforeUnmount,
+  } from 'vue';
   import { useI18n } from 'vue-i18n';
   import { Message, Modal } from '@arco-design/web-vue';
   import useLoading from '@/hooks/loading';
@@ -501,13 +530,132 @@
     } as unknown as PolicyParams);
   };
   const onPageChange = (current: number) => {
-    fetchData({ ...basePagination, current });
+    // 翻页时保留当前查询条件，否则会退回全量数据
+    fetchData({
+      ...basePagination,
+      current,
+      ...formModel.value,
+    } as unknown as PolicyParams);
   };
 
   fetchData();
 
   // 高级筛选（漏斗按钮控制）：默认收起
   const filterExpanded = ref(false);
+
+  // 除搜索框、状态外的高级筛选项；能放进一行就平铺，放不下的收进高级筛选
+  const filterFields = computed<
+    {
+      key: 'contentType' | 'filterType' | 'createdTime';
+      label: string;
+      type: 'select' | 'range';
+      options?: SelectOptionData[];
+    }[]
+  >(() => [
+    {
+      key: 'contentType',
+      label: t('searchTable.form.contentType'),
+      type: 'select',
+      options: contentTypeOptions.value,
+    },
+    {
+      key: 'filterType',
+      label: t('searchTable.form.filterType'),
+      type: 'select',
+      options: filterTypeOptions.value,
+    },
+    {
+      key: 'createdTime',
+      label: t('searchTable.form.createdTime'),
+      type: 'range',
+    },
+  ]);
+
+  const toolbarRef = ref<HTMLElement>();
+  const rowRef = ref<any>();
+  // 一行里平铺的筛选项数量，由实际可用宽度算出
+  const inlineCount = ref(0);
+  const inlineFilterFields = computed(() =>
+    filterFields.value.slice(0, inlineCount.value)
+  );
+  const advancedFilterFields = computed(() =>
+    filterFields.value.slice(inlineCount.value)
+  );
+  const hasAdvancedFields = computed(
+    () => advancedFilterFields.value.length > 0
+  );
+
+  // 与样式里的 .query-field--inline / .query-search 宽度保持一致
+  const FIELD_WIDTH = 220;
+  const ROW_GAP = 12;
+  const FUNNEL_WIDTH = 32;
+  const SEARCH_WIDTH = 280;
+
+  const measureInlineFilters = () => {
+    const rowEl: HTMLElement | undefined = rowRef.value?.$el ?? rowRef.value;
+    const el = toolbarRef.value;
+    if (!rowEl || !el) return;
+    const total = rowEl.clientWidth;
+    const statusWidth =
+      el.querySelector('.query-status')?.getBoundingClientRect().width ?? 0;
+    const actionsWidth =
+      rowEl.querySelector('.query-actions-right')?.getBoundingClientRect()
+        .width ?? 0;
+    // 搜索框 + 状态 + 漏斗 + 右侧操作区 + 基础间隔
+    let used =
+      SEARCH_WIDTH + statusWidth + FUNNEL_WIDTH + actionsWidth + ROW_GAP * 3;
+    let count = 0;
+    filterFields.value.forEach(() => {
+      if (used + FIELD_WIDTH + ROW_GAP <= total) {
+        used += FIELD_WIDTH + ROW_GAP;
+        count += 1;
+      }
+    });
+    if (count !== inlineCount.value) {
+      inlineCount.value = count;
+      // 平铺数量变化会改变行内元素宽度，再校一次避免误判
+      nextTick(() => {
+        const nextRow: HTMLElement | undefined =
+          rowRef.value?.$el ?? rowRef.value;
+        const next = toolbarRef.value;
+        if (!next || !nextRow) return;
+        const nextTotal = nextRow.clientWidth;
+        const nextStatus =
+          next.querySelector('.query-status')?.getBoundingClientRect().width ??
+          0;
+        const nextActions =
+          nextRow.querySelector('.query-actions-right')?.getBoundingClientRect()
+            .width ?? 0;
+        let rest =
+          SEARCH_WIDTH + nextStatus + FUNNEL_WIDTH + nextActions + ROW_GAP * 3;
+        let recount = 0;
+        filterFields.value.forEach(() => {
+          if (rest + FIELD_WIDTH + ROW_GAP <= nextTotal) {
+            rest += FIELD_WIDTH + ROW_GAP;
+            recount += 1;
+          }
+        });
+        if (recount !== inlineCount.value) inlineCount.value = recount;
+        if (!hasAdvancedFields.value) filterExpanded.value = false;
+      });
+    } else if (!hasAdvancedFields.value) {
+      filterExpanded.value = false;
+    }
+  };
+
+  let toolbarObserver: ResizeObserver | null = null;
+  onMounted(() => {
+    measureInlineFilters();
+    const rowEl: HTMLElement | undefined = rowRef.value?.$el ?? rowRef.value;
+    if (rowEl && typeof ResizeObserver !== 'undefined') {
+      toolbarObserver = new ResizeObserver(() => measureInlineFilters());
+      toolbarObserver.observe(rowEl);
+    }
+  });
+  onBeforeUnmount(() => {
+    toolbarObserver?.disconnect();
+    toolbarObserver = null;
+  });
 
   // 新建弹窗（纯前端演示：提交后本地插入表格数据，无真实后端接口）
   const createVisible = ref(false);
@@ -787,12 +935,20 @@
     }
   }
 
-  // 查询工具栏：搜索框 + 状态单选组 + 重置
+  // 查询工具栏：搜索框 + 状态单选组 + 一行放得下的筛选项 + 漏斗
   .query-toolbar {
     display: flex;
     align-items: center;
     gap: 12px;
     flex: 0 0 auto;
+    // 容纳动态平铺的筛选项时不出行内折行
+    flex-wrap: nowrap;
+  }
+
+  // 平铺在工具栏里的筛选项：比高级筛选行窄，尽量挤进同一行
+  .query-field--inline {
+    flex: 0 0 220px;
+    width: 220px;
   }
 
   // 展开后的第二行筛选条件：三个组件固定 316px 等宽排列
@@ -817,8 +973,8 @@
   }
 
   .query-search {
-    flex: 0 0 316px;
-    width: 316px;
+    flex: 0 0 280px;
+    width: 280px;
   }
 
   .query-col {
