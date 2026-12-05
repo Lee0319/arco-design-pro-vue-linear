@@ -6,11 +6,7 @@
           {{ $t('stepForm.step.title') }}
         </template>
         <div class="wrapper">
-          <a-steps
-            v-model:current="step"
-            style="width: 580px"
-            class="steps"
-          >
+          <a-steps v-model:current="step" style="width: 580px" class="steps">
             <a-step :description="$t('stepForm.step.subTitle.baseInfo')">
               {{ $t('stepForm.step.title.baseInfo') }}
             </a-step>

@@ -51,7 +51,11 @@
                 </a-typography-paragraph>
               </template>
             </a-table-column>
-            <a-table-column title="点击量" data-index="clickNumber" :width="120">
+            <a-table-column
+              title="点击量"
+              data-index="clickNumber"
+              :width="120"
+            >
             </a-table-column>
             <a-table-column
               title="日涨幅"
