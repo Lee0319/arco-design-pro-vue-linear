@@ -44,13 +44,15 @@
                   v-if="field.type === 'select'"
                   v-model="formModel[field.key]"
                   allow-clear
+                  :multiple="field.multiple"
                   :options="field.options"
                   :placeholder="$t('searchTable.form.selectDefault')"
                   @change="search"
                 />
+                <!-- 区间字段只有创建时间，直接绑到对应字段，避免联合类型推断问题 -->
                 <a-range-picker
                   v-else
-                  v-model="formModel[field.key]"
+                  v-model="formModel.createdTime"
                   allow-clear
                   style="width: 100%"
                   @change="search"
@@ -155,13 +157,14 @@
                 v-if="field.type === 'select'"
                 v-model="formModel[field.key]"
                 allow-clear
+                :multiple="field.multiple"
                 :options="field.options"
                 :placeholder="$t('searchTable.form.selectDefault')"
                 @change="search"
               />
               <a-range-picker
                 v-else
-                v-model="formModel[field.key]"
+                v-model="formModel.createdTime"
                 allow-clear
                 style="width: 100%"
                 @change="search"
@@ -179,6 +182,8 @@
         :bordered="false"
         :size="size"
         @page-change="onPageChange"
+        @filter-change="onFilterChange"
+        @sorter-change="onSorterChange"
       >
         <template #index="{ rowIndex }">
           {{ rowIndex + 1 + (pagination.current - 1) * pagination.pageSize }}
@@ -391,9 +396,10 @@
     return {
       number: '',
       name: '',
-      contentType: '',
+      // 内容体裁支持多选：表头筛选与工具栏共用这一份状态
+      contentType: [] as string[],
       filterType: '',
-      createdTime: [],
+      createdTime: [] as string[],
       status: '',
     };
   };
@@ -431,48 +437,6 @@
       value: 'large',
     },
   ]);
-  const columns = computed<TableColumnData[]>(() => [
-    {
-      title: t('searchTable.columns.index'),
-      dataIndex: 'index',
-      slotName: 'index',
-    },
-    {
-      title: t('searchTable.columns.number'),
-      dataIndex: 'number',
-    },
-    {
-      title: t('searchTable.columns.name'),
-      dataIndex: 'name',
-    },
-    {
-      title: t('searchTable.columns.contentType'),
-      dataIndex: 'contentType',
-      slotName: 'contentType',
-    },
-    {
-      title: t('searchTable.columns.filterType'),
-      dataIndex: 'filterType',
-    },
-    {
-      title: t('searchTable.columns.count'),
-      dataIndex: 'count',
-    },
-    {
-      title: t('searchTable.columns.createdTime'),
-      dataIndex: 'createdTime',
-    },
-    {
-      title: t('searchTable.columns.status'),
-      dataIndex: 'status',
-      slotName: 'status',
-    },
-    {
-      title: t('searchTable.columns.operations'),
-      dataIndex: 'operations',
-      slotName: 'operations',
-    },
-  ]);
   const contentTypeOptions = computed<SelectOptionData[]>(() => [
     {
       label: t('searchTable.form.contentType.img'),
@@ -507,6 +471,113 @@
       value: 'offline',
     },
   ]);
+
+  // 表头筛选与工具栏筛选共用 formModel，真正的过滤、排序都交给服务端
+  const toFilterValues = (value: string | string[]) => {
+    if (Array.isArray(value)) return value;
+    return value ? [value] : [];
+  };
+  const toFilterItems = (options: SelectOptionData[]) =>
+    options.map((item) => ({
+      text: String(item.label ?? ''),
+      value: String(item.value ?? ''),
+    }));
+  const createdTimeFilterOptions = computed(() => [
+    { text: t('listTable.createdTime.today'), value: 'today' },
+    { text: t('listTable.createdTime.week'), value: 'week' },
+    { text: t('listTable.createdTime.month'), value: 'month' },
+    { text: t('listTable.createdTime.quarter'), value: 'quarter' },
+  ]);
+  // 创建时间表头当前选中的快捷区间
+  const createdTimePreset = ref<string[]>([]);
+  const CREATED_TIME_PRESET_DAYS: Record<string, number> = {
+    today: 0,
+    week: 6,
+    month: 29,
+    quarter: 89,
+  };
+  const formatDate = (date: Date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+      2,
+      '0'
+    )}-${String(date.getDate()).padStart(2, '0')}`;
+  // 快捷区间换算成 yyyy-MM-dd 区间，复用 mock 已有的日期区间筛选
+  const getCreatedTimeRange = (preset: string) => {
+    const end = new Date();
+    const start = new Date();
+    start.setDate(end.getDate() - (CREATED_TIME_PRESET_DAYS[preset] ?? 0));
+    return [formatDate(start), formatDate(end)];
+  };
+  // 表头排序状态，交给服务端排序后再分页
+  const sorter = reactive<{
+    field: string;
+    direction: '' | 'ascend' | 'descend';
+  }>({ field: '', direction: '' });
+
+  const columns = computed<TableColumnData[]>(() => [
+    {
+      title: t('searchTable.columns.index'),
+      dataIndex: 'index',
+      slotName: 'index',
+    },
+    {
+      title: t('searchTable.columns.number'),
+      dataIndex: 'number',
+    },
+    {
+      title: t('searchTable.columns.name'),
+      dataIndex: 'name',
+    },
+    {
+      title: t('searchTable.columns.contentType'),
+      dataIndex: 'contentType',
+      slotName: 'contentType',
+      filterable: {
+        filters: toFilterItems(contentTypeOptions.value),
+        // 恒返回 true：不在当前页做客户端过滤，条件随请求发给服务端
+        filter: () => true,
+        multiple: true,
+        filteredValue: toFilterValues(formModel.value.contentType),
+      },
+    },
+    {
+      title: t('searchTable.columns.filterType'),
+      dataIndex: 'filterType',
+    },
+    {
+      title: t('searchTable.columns.count'),
+      dataIndex: 'count',
+    },
+    {
+      title: t('searchTable.columns.createdTime'),
+      dataIndex: 'createdTime',
+      sortable: {
+        sortDirections: ['ascend', 'descend'],
+        // true 表示服务端排序，组件不再对当前页数据重排
+        sorter: true,
+      },
+      filterable: {
+        filters: createdTimeFilterOptions.value,
+        filter: () => true,
+        filteredValue: createdTimePreset.value,
+      },
+    },
+    {
+      title: t('searchTable.columns.status'),
+      dataIndex: 'status',
+      slotName: 'status',
+      filterable: {
+        filters: toFilterItems(statusOptions.value),
+        filter: () => true,
+        filteredValue: toFilterValues(formModel.value.status),
+      },
+    },
+    {
+      title: t('searchTable.columns.operations'),
+      dataIndex: 'operations',
+      slotName: 'operations',
+    },
+  ]);
   const fetchData = async (
     params: PolicyParams = { current: 1, pageSize: 20 }
   ) => {
@@ -523,20 +594,55 @@
     }
   };
 
-  const search = () => {
-    fetchData({
-      ...basePagination,
-      ...formModel.value,
-    } as unknown as PolicyParams);
-  };
-  const onPageChange = (current: number) => {
-    // 翻页时保留当前查询条件，否则会退回全量数据
-    fetchData({
+  const buildSearchParams = (current: number) => {
+    const params: Record<string, unknown> = {
       ...basePagination,
       current,
       ...formModel.value,
-    } as unknown as PolicyParams);
+    };
+    if (sorter.field && sorter.direction) {
+      params.sortField = sorter.field;
+      params.sortDirection = sorter.direction;
+    }
+    return params as unknown as PolicyParams;
   };
+
+  const search = () => {
+    fetchData(buildSearchParams(1));
+  };
+  const onPageChange = (current: number) => {
+    // 翻页时保留当前查询与排序条件，否则会退回全量数据
+    fetchData(buildSearchParams(current));
+  };
+
+  // 表头筛选：写回同一份 formModel 后重新查询，工具栏与表头状态始终一致
+  const onFilterChange = (dataIndex: string, filteredValues: string[]) => {
+    if (dataIndex === 'contentType') {
+      formModel.value.contentType = filteredValues;
+    } else if (dataIndex === 'status') {
+      formModel.value.status = filteredValues[0] || '';
+    } else if (dataIndex === 'createdTime') {
+      createdTimePreset.value = filteredValues;
+      formModel.value.createdTime = filteredValues.length
+        ? getCreatedTimeRange(filteredValues[0])
+        : [];
+    }
+    search();
+  };
+
+  const onSorterChange = (dataIndex: string, direction: string) => {
+    sorter.field = direction ? dataIndex : '';
+    sorter.direction = (direction || '') as '' | 'ascend' | 'descend';
+    search();
+  };
+
+  // 清空工具栏里的时间区间时，表头快捷筛选同步清空
+  watch(
+    () => formModel.value.createdTime,
+    (value) => {
+      if (!value || value.length === 0) createdTimePreset.value = [];
+    }
+  );
 
   fetchData();
 
@@ -550,6 +656,7 @@
       label: string;
       type: 'select' | 'range';
       options?: SelectOptionData[];
+      multiple?: boolean;
     }[]
   >(() => [
     {
@@ -557,6 +664,8 @@
       label: t('searchTable.form.contentType'),
       type: 'select',
       options: contentTypeOptions.value,
+      // 与表头筛选保持一致，支持多选
+      multiple: true,
     },
     {
       key: 'filterType',

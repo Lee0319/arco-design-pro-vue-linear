@@ -16,6 +16,9 @@ export interface PolicyRecord {
 export interface PolicyParams extends Partial<PolicyRecord> {
   current: number;
   pageSize: number;
+  // 表头排序：字段名与方向，交给服务端排序后再分页
+  sortField?: string;
+  sortDirection?: 'ascend' | 'descend';
 }
 
 export interface PolicyListRes {
