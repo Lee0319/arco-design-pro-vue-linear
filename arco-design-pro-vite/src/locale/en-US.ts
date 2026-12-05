@@ -13,6 +13,7 @@ import localeStepForm from '@/views/form/step/locale/en-US';
 import localeGroupForm from '@/views/form/group/locale/en-US';
 
 import localeBasicProfile from '@/views/profile/basic/locale/en-US';
+import localeModelPlaza from '@/views/model/plaza/locale/en-US';
 
 import localeDataAnalysis from '@/views/visualization/data-analysis/locale/en-US';
 import localeMultiDAnalysis from '@/views/visualization/multi-dimension-data-analysis/locale/en-US';
@@ -30,6 +31,8 @@ import localeUserSetting from '@/views/user/setting/locale/en-US';
 import localeSettings from './en-US/settings';
 
 export default {
+  'subsystem.base': 'Base Platform',
+  'subsystem.model': 'Model Center',
   'menu.dashboard': 'Dashboard',
   'menu.server.dashboard': 'Dashboard-Server',
   'menu.server.workplace': 'Workplace-Server',
@@ -57,6 +60,7 @@ export default {
   ...localeStepForm,
   ...localeGroupForm,
   ...localeBasicProfile,
+  ...localeModelPlaza,
   ...localeDataAnalysis,
   ...localeMultiDAnalysis,
   ...localeSuccess,

@@ -12,6 +12,7 @@
         >
           Arco Pro
         </a-typography-title>
+        <SubsystemSwitcher />
         <icon-menu-fold
           v-if="!topMenu && appStore.device === 'mobile'"
           style="font-size: 22px; cursor: pointer"
@@ -206,6 +207,7 @@
   import useLocale from '@/hooks/locale';
   import useUser from '@/hooks/user';
   import Menu from '@/components/menu/index.vue';
+  import SubsystemSwitcher from '@/components/subsystem-switcher/index.vue';
   import MessageBox from '../message-box/index.vue';
 
   const appStore = useAppStore();
