@@ -182,7 +182,6 @@
         :bordered="false"
         :size="size"
         @page-change="onPageChange"
-        @filter-change="onFilterChange"
         @sorter-change="onSorterChange"
       >
         <template #index="{ rowIndex }">
@@ -472,42 +471,6 @@
     },
   ]);
 
-  // 表头筛选与工具栏筛选共用 formModel，真正的过滤、排序都交给服务端
-  const toFilterValues = (value: string | string[]) => {
-    if (Array.isArray(value)) return value;
-    return value ? [value] : [];
-  };
-  const toFilterItems = (options: SelectOptionData[]) =>
-    options.map((item) => ({
-      text: String(item.label ?? ''),
-      value: String(item.value ?? ''),
-    }));
-  const createdTimeFilterOptions = computed(() => [
-    { text: t('listTable.createdTime.today'), value: 'today' },
-    { text: t('listTable.createdTime.week'), value: 'week' },
-    { text: t('listTable.createdTime.month'), value: 'month' },
-    { text: t('listTable.createdTime.quarter'), value: 'quarter' },
-  ]);
-  // 创建时间表头当前选中的快捷区间
-  const createdTimePreset = ref<string[]>([]);
-  const CREATED_TIME_PRESET_DAYS: Record<string, number> = {
-    today: 0,
-    week: 6,
-    month: 29,
-    quarter: 89,
-  };
-  const formatDate = (date: Date) =>
-    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
-      2,
-      '0'
-    )}-${String(date.getDate()).padStart(2, '0')}`;
-  // 快捷区间换算成 yyyy-MM-dd 区间，复用 mock 已有的日期区间筛选
-  const getCreatedTimeRange = (preset: string) => {
-    const end = new Date();
-    const start = new Date();
-    start.setDate(end.getDate() - (CREATED_TIME_PRESET_DAYS[preset] ?? 0));
-    return [formatDate(start), formatDate(end)];
-  };
   // 表头排序状态，交给服务端排序后再分页
   const sorter = reactive<{
     field: string;
@@ -532,13 +495,6 @@
       title: t('searchTable.columns.contentType'),
       dataIndex: 'contentType',
       slotName: 'contentType',
-      filterable: {
-        filters: toFilterItems(contentTypeOptions.value),
-        // 恒返回 true：不在当前页做客户端过滤，条件随请求发给服务端
-        filter: () => true,
-        multiple: true,
-        filteredValue: toFilterValues(formModel.value.contentType),
-      },
     },
     {
       title: t('searchTable.columns.filterType'),
@@ -556,21 +512,11 @@
         // true 表示服务端排序，组件不再对当前页数据重排
         sorter: true,
       },
-      filterable: {
-        filters: createdTimeFilterOptions.value,
-        filter: () => true,
-        filteredValue: createdTimePreset.value,
-      },
     },
     {
       title: t('searchTable.columns.status'),
       dataIndex: 'status',
       slotName: 'status',
-      filterable: {
-        filters: toFilterItems(statusOptions.value),
-        filter: () => true,
-        filteredValue: toFilterValues(formModel.value.status),
-      },
     },
     {
       title: t('searchTable.columns.operations'),
@@ -615,34 +561,11 @@
     fetchData(buildSearchParams(current));
   };
 
-  // 表头筛选：写回同一份 formModel 后重新查询，工具栏与表头状态始终一致
-  const onFilterChange = (dataIndex: string, filteredValues: string[]) => {
-    if (dataIndex === 'contentType') {
-      formModel.value.contentType = filteredValues;
-    } else if (dataIndex === 'status') {
-      formModel.value.status = filteredValues[0] || '';
-    } else if (dataIndex === 'createdTime') {
-      createdTimePreset.value = filteredValues;
-      formModel.value.createdTime = filteredValues.length
-        ? getCreatedTimeRange(filteredValues[0])
-        : [];
-    }
-    search();
-  };
-
   const onSorterChange = (dataIndex: string, direction: string) => {
     sorter.field = direction ? dataIndex : '';
     sorter.direction = (direction || '') as '' | 'ascend' | 'descend';
     search();
   };
-
-  // 清空工具栏里的时间区间时，表头快捷筛选同步清空
-  watch(
-    () => formModel.value.createdTime,
-    (value) => {
-      if (!value || value.length === 0) createdTimePreset.value = [];
-    }
-  );
 
   fetchData();
 
