@@ -69,7 +69,7 @@
               </template>
             </a-button>
           </div>
-          <a-space class="query-actions-right" style="margin-left: auto">
+          <a-space class="query-actions-right">
             <a-upload action="/">
               <template #upload-button>
                 <a-button>
@@ -949,6 +949,8 @@
   .query-actions-right {
     flex: 0 0 316px;
     width: 316px;
+    // 占满左侧剩余空间，把操作区推到行尾
+    margin-left: auto;
     justify-content: flex-end;
   }
 
