@@ -586,10 +586,10 @@
   );
 
   // 与样式里的 .query-field--inline / .query-search 宽度保持一致
-  const FIELD_WIDTH = 220;
+  const FIELD_WIDTH = 316;
   const ROW_GAP = 12;
   const FUNNEL_WIDTH = 32;
-  const SEARCH_WIDTH = 280;
+  const SEARCH_WIDTH = 316;
 
   const measureInlineFilters = () => {
     const rowEl: HTMLElement | undefined = rowRef.value?.$el ?? rowRef.value;
@@ -945,10 +945,10 @@
     flex-wrap: nowrap;
   }
 
-  // 平铺在工具栏里的筛选项：比高级筛选行窄，尽量挤进同一行
+  // 平铺在工具栏里的筛选项：与高级筛选行同宽，能塞进一行就平铺
   .query-field--inline {
-    flex: 0 0 220px;
-    width: 220px;
+    flex: 0 0 316px;
+    width: 316px;
   }
 
   // 展开后的第二行筛选条件：三个组件固定 316px 等宽排列
@@ -973,8 +973,8 @@
   }
 
   .query-search {
-    flex: 0 0 280px;
-    width: 280px;
+    flex: 0 0 316px;
+    width: 316px;
   }
 
   .query-col {
