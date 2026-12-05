@@ -40,6 +40,29 @@ const data = Mock.mock({
   ],
 }) as { list: PolicyItem[] };
 
+// 创建时间留一部分落在最近 120 天内，让「今天 / 近 7 天 / 近 30 天」等表头快捷筛选有数据
+const pad = (value: number) => String(value).padStart(2, '0');
+const formatDateTime = (date: Date) =>
+  `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+    date.getDate()
+  )} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(
+    date.getSeconds()
+  )}`;
+const recentDaysAgo = [
+  0, 0, 1, 2, 3, 5, 6, 10, 12, 18, 20, 26, 30, 45, 60, 75, 90, 110,
+];
+
+data.list.forEach((item, index) => {
+  if (index % 4 !== 0) return;
+  const daysAgo = recentDaysAgo[(index / 4) % recentDaysAgo.length];
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  date.setHours(8 + Math.floor(Math.random() * 10));
+  date.setMinutes(Math.floor(Math.random() * 60));
+  date.setSeconds(Math.floor(Math.random() * 60));
+  item.createdTime = formatDateTime(date);
+});
+
 const isEmpty = (value: unknown) =>
   value === undefined ||
   value === null ||
@@ -50,6 +73,13 @@ const includesKeyword = (source: unknown, keyword: string) =>
   String(source ?? '')
     .toLowerCase()
     .includes(keyword.trim().toLowerCase());
+
+// 表头多选传数组、工具栏单选传字符串，两种都按「命中其一」处理
+const matchOneOf = (value: string, filter: unknown) => {
+  if (isEmpty(filter)) return true;
+  if (Array.isArray(filter)) return filter.map(String).includes(value);
+  return value === String(filter);
+};
 
 const inDateRange = (value: string, range: unknown) => {
   if (!Array.isArray(range) || range.length < 2) return true;
@@ -66,6 +96,13 @@ const inCountRange = (count: number, range: unknown) => {
   if (value === 'medium') return count >= 100 && count <= 1000;
   if (value === 'large') return count > 1000;
   return true;
+};
+
+// 数字按大小比，其余（时间、状态等字符串）按字典序比
+const compareValue = (a: unknown, b: unknown) => {
+  if (a === b) return 0;
+  if (typeof a === 'number' && typeof b === 'number') return a - b;
+  return String(a) > String(b) ? 1 : -1;
 };
 
 setupMock({
@@ -94,10 +131,7 @@ setupMock({
         ) {
           return false;
         }
-        if (
-          !isEmpty(query.contentType) &&
-          item.contentType !== query.contentType
-        ) {
+        if (!matchOneOf(item.contentType, query.contentType)) {
           return false;
         }
         if (
@@ -106,7 +140,7 @@ setupMock({
         ) {
           return false;
         }
-        if (!isEmpty(query.status) && item.status !== query.status) {
+        if (!matchOneOf(item.status, query.status)) {
           return false;
         }
         if (!isEmpty(query.source) && item.source !== query.source) {
@@ -122,6 +156,25 @@ setupMock({
         if (!inDateRange(item.updatedTime, query.updatedTime)) return false;
         return true;
       });
+
+      // 表头排序：先排序再分页，跨页顺序才对
+      const sortField = String(query.sortField || '');
+      const sortDirection = String(query.sortDirection || '');
+      if (
+        sortField &&
+        ['number', 'name', 'count', 'createdTime', 'status'].includes(
+          sortField
+        ) &&
+        (sortDirection === 'ascend' || sortDirection === 'descend')
+      ) {
+        list.sort((a, b) => {
+          const result = compareValue(
+            a[sortField as keyof PolicyItem],
+            b[sortField as keyof PolicyItem]
+          );
+          return sortDirection === 'descend' ? -result : result;
+        });
+      }
 
       return successResponseWrap({
         list: list.slice((current - 1) * pageSize, current * pageSize),
