@@ -1,150 +1,18 @@
 <template>
   <div class="container">
     <a-card class="general-card" :title="$t('menu.list.searchTable')">
-      <a-row>
-        <a-col :flex="1" class="query-col">
-          <a-form :model="formModel" class="query-form">
-            <div ref="gridRef" class="query-grid">
-              <div
-                v-for="field in visibleFields"
-                :key="field.key"
-                class="query-field"
-              >
-                <span class="query-field__label">{{ field.label }}</span>
-                <div class="query-field__control">
-                  <a-input
-                    v-if="field.type === 'input'"
-                    v-model="formModel[field.key]"
-                    allow-clear
-                    :placeholder="field.placeholder"
-                  />
-                  <a-select
-                    v-else-if="field.type === 'select'"
-                    v-model="formModel[field.key]"
-                    allow-clear
-                    :options="field.options"
-                    :placeholder="$t('searchTable.form.selectDefault')"
-                  />
-                  <a-range-picker
-                    v-else
-                    v-model="formModel[field.key]"
-                    allow-clear
-                    style="width: 100%"
-                  />
-                </div>
-              </div>
-              <div class="query-actions">
-                <a-button
-                  v-if="canToggle"
-                  type="text"
-                  class="query-toggle"
-                  @click="expanded = !expanded"
-                >
-                  <template #icon>
-                    <icon-double-up v-if="expanded" />
-                    <icon-double-down v-else />
-                  </template>
-                  {{
-                    expanded
-                      ? $t('searchTable.form.collapse')
-                      : $t('searchTable.form.expand')
-                  }}
-                </a-button>
-                <a-button type="secondary" @click="reset">
-                  {{ $t('searchTable.form.reset') }}
-                </a-button>
-                <a-button type="outline" @click="search">
-                  {{ $t('searchTable.form.search') }}
-                </a-button>
-              </div>
-            </div>
-          </a-form>
-        </a-col>
-      </a-row>
-      <a-divider class="query-divider" />
-      <a-row style="margin-bottom: 20px">
-        <a-col
-          :span="24"
-          style="
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-          "
-        >
-          <span class="action-total">
-            {{ $t('searchTable.operation.total', { total: pagination.total }) }}
-          </span>
-          <a-space>
-            <a-upload action="/">
-              <template #upload-button>
-                <a-button>
-                  {{ $t('searchTable.operation.import') }}
-                </a-button>
-              </template>
-            </a-upload>
-            <a-button type="primary" @click="openCreateDrawer">
-              <template #icon>
-                <icon-plus />
-              </template>
-              {{ $t('searchTable.operation.create') }}
-            </a-button>
-            <a-tooltip :content="$t('searchTable.actions.refresh')">
-              <div class="action-icon" @click="search"
-                ><icon-refresh size="18"
-              /></div>
-            </a-tooltip>
-            <a-dropdown @select="handleSelectDensity">
-              <a-tooltip :content="$t('searchTable.actions.density')">
-                <div class="action-icon"><icon-line-height size="18" /></div>
-              </a-tooltip>
-              <template #content>
-                <a-doption
-                  v-for="item in densityList"
-                  :key="item.value"
-                  :value="item.value"
-                  :class="{ active: item.value === size }"
-                >
-                  <span>{{ item.name }}</span>
-                </a-doption>
-              </template>
-            </a-dropdown>
-            <a-tooltip :content="$t('searchTable.actions.columnSetting')">
-              <a-popover
-                trigger="click"
-                position="bl"
-                @popup-visible-change="popupVisibleChange"
-              >
-                <div class="action-icon"><icon-settings size="18" /></div>
-                <template #content>
-                  <div id="tableSetting">
-                    <div
-                      v-for="(item, index) in showColumns"
-                      :key="item.dataIndex"
-                      class="setting"
-                    >
-                      <div style="margin-right: 4px; cursor: move">
-                        <icon-drag-arrow />
-                      </div>
-                      <div>
-                        <a-checkbox
-                          v-model="item.checked"
-                          @change="
-                            handleChange($event, item as TableColumnData, index)
-                          "
-                        >
-                        </a-checkbox>
-                      </div>
-                      <div class="title">
-                        {{ item.title === '#' ? '序列号' : item.title }}
-                      </div>
-                    </div>
-                  </div>
-                </template>
-              </a-popover>
-            </a-tooltip>
-          </a-space>
-        </a-col>
-      </a-row>
+      <!-- 手动查询：筛选模块与分割线由业务组件承担 -->
+      <manual-query-filter @search="search" @reset="resetQuery" />
+      <!-- 表格工具栏：总量与按钮区，按钮区可通过 #actions 插槽自定义 -->
+      <table-toolbar
+        v-model:size="size"
+        :total="pagination.total"
+        :columns="showColumns"
+        @refresh="search"
+        @create="openCreateDrawer"
+        @toggle-column="handleChange"
+        @sort-column="handleColumnSort"
+      />
       <a-table
         row-key="id"
         :loading="loading"
@@ -359,47 +227,25 @@
 </template>
 
 <script lang="ts" setup>
-  import {
-    computed,
-    ref,
-    reactive,
-    watch,
-    nextTick,
-    onMounted,
-    onBeforeUnmount,
-  } from 'vue';
+  import { computed, ref, reactive, watch } from 'vue';
   import { useI18n } from 'vue-i18n';
   import { Message, Modal } from '@arco-design/web-vue';
   import useLoading from '@/hooks/loading';
   import { queryPolicyList, PolicyRecord, PolicyParams } from '@/api/list';
   import { Pagination } from '@/types/global';
   import type { FieldRule } from '@arco-design/web-vue/es/form/interface';
-  import type { SelectOptionData } from '@arco-design/web-vue/es/select/interface';
   import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
   import cloneDeep from 'lodash/cloneDeep';
-  import Sortable from 'sortablejs';
+  import TableToolbar from '../components/table-toolbar.vue';
+  import ManualQueryFilter from './components/manual-query-filter.vue';
+  import usePolicyOptions from '../hooks/use-policy-options';
 
   type SizeProps = 'mini' | 'small' | 'medium' | 'large';
-  type Column = TableColumnData & { checked?: true };
+  type Column = TableColumnData & { checked?: boolean | string | number };
 
-  const generateFormModel = () => {
-    return {
-      number: '',
-      name: '',
-      contentType: '',
-      filterType: '',
-      createdTime: [],
-      status: '',
-      countRange: '',
-      owner: '',
-      source: '',
-      updatedTime: [],
-    };
-  };
   const { loading, setLoading } = useLoading(true);
   const { t } = useI18n();
   const renderData = ref<PolicyRecord[]>([]);
-  const formModel = ref<Record<string, any>>(generateFormModel());
   const cloneColumns = ref<Column[]>([]);
   const showColumns = ref<Column[]>([]);
 
@@ -414,24 +260,6 @@
     // 数据总量：首屏未返回前先占位 0，避免文案缺数字
     total: 0,
   });
-  const densityList = computed(() => [
-    {
-      name: t('searchTable.size.mini'),
-      value: 'mini',
-    },
-    {
-      name: t('searchTable.size.small'),
-      value: 'small',
-    },
-    {
-      name: t('searchTable.size.medium'),
-      value: 'medium',
-    },
-    {
-      name: t('searchTable.size.large'),
-      value: 'large',
-    },
-  ]);
   const columns = computed<TableColumnData[]>(() => [
     {
       title: t('searchTable.columns.index'),
@@ -474,179 +302,9 @@
       slotName: 'operations',
     },
   ]);
-  const sourceOptions = computed<SelectOptionData[]>(() => [
-    {
-      label: t('searchTable.form.source.internal'),
-      value: 'internal',
-    },
-    {
-      label: t('searchTable.form.source.external'),
-      value: 'external',
-    },
-    {
-      label: t('searchTable.form.source.partner'),
-      value: 'partner',
-    },
-  ]);
+  const { contentTypeOptions, filterTypeOptions, statusOptions } =
+    usePolicyOptions();
 
-  const countRangeOptions = computed<SelectOptionData[]>(() => [
-    {
-      label: t('searchTable.form.countRange.small'),
-      value: 'small',
-    },
-    {
-      label: t('searchTable.form.countRange.medium'),
-      value: 'medium',
-    },
-    {
-      label: t('searchTable.form.countRange.large'),
-      value: 'large',
-    },
-  ]);
-
-  // 查询条件配置：10 项，按配置渲染，便于控制「默认 2 行 / 展开全部」
-  const queryFields = computed<
-    {
-      key: string;
-      label: string;
-      type: 'input' | 'select' | 'range';
-      placeholder?: string;
-      options?: SelectOptionData[];
-    }[]
-  >(() => [
-    {
-      key: 'number',
-      label: t('searchTable.form.number'),
-      type: 'input',
-      placeholder: t('searchTable.form.number.placeholder'),
-    },
-    {
-      key: 'name',
-      label: t('searchTable.form.name'),
-      type: 'input',
-      placeholder: t('searchTable.form.name.placeholder'),
-    },
-    {
-      key: 'contentType',
-      label: t('searchTable.form.contentType'),
-      type: 'select',
-      options: contentTypeOptions.value,
-    },
-    {
-      key: 'filterType',
-      label: t('searchTable.form.filterType'),
-      type: 'select',
-      options: filterTypeOptions.value,
-    },
-    {
-      key: 'createdTime',
-      label: t('searchTable.form.createdTime'),
-      type: 'range',
-    },
-    {
-      key: 'status',
-      label: t('searchTable.form.status'),
-      type: 'select',
-      options: statusOptions.value,
-    },
-    {
-      key: 'countRange',
-      label: t('searchTable.form.countRange'),
-      type: 'select',
-      options: countRangeOptions.value,
-    },
-    {
-      key: 'owner',
-      label: t('searchTable.form.owner'),
-      type: 'input',
-      placeholder: t('searchTable.form.owner.placeholder'),
-    },
-    {
-      key: 'source',
-      label: t('searchTable.form.source'),
-      type: 'select',
-      options: sourceOptions.value,
-    },
-    {
-      key: 'updatedTime',
-      label: t('searchTable.form.updatedTime'),
-      type: 'range',
-    },
-  ]);
-
-  const gridRef = ref<HTMLElement>();
-  // 网格当前列数（由 auto-fill 实际算出的轨道数决定）
-  const gridColumns = ref(1);
-  const expanded = ref(false);
-
-  const measureColumns = () => {
-    const el = gridRef.value;
-    if (!el) return;
-    const tracks = window
-      .getComputedStyle(el)
-      .gridTemplateColumns.split(' ')
-      .filter(Boolean);
-    gridColumns.value = Math.max(tracks.length, 1);
-  };
-
-  // 默认展示 2 行：操作按钮组占据第 2 行最后一格，故收起时少显示 1 个字段
-  const collapsedCount = computed(() => Math.max(gridColumns.value * 2 - 1, 1));
-  const canToggle = computed(
-    () => queryFields.value.length > collapsedCount.value
-  );
-  const visibleFields = computed(() =>
-    expanded.value
-      ? queryFields.value
-      : queryFields.value.slice(0, collapsedCount.value)
-  );
-
-  let resizeObserver: ResizeObserver | null = null;
-  onMounted(() => {
-    measureColumns();
-    if (gridRef.value && typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(() => measureColumns());
-      resizeObserver.observe(gridRef.value);
-    }
-  });
-  onBeforeUnmount(() => {
-    resizeObserver?.disconnect();
-    resizeObserver = null;
-  });
-
-  const contentTypeOptions = computed<SelectOptionData[]>(() => [
-    {
-      label: t('searchTable.form.contentType.img'),
-      value: 'img',
-    },
-    {
-      label: t('searchTable.form.contentType.horizontalVideo'),
-      value: 'horizontalVideo',
-    },
-    {
-      label: t('searchTable.form.contentType.verticalVideo'),
-      value: 'verticalVideo',
-    },
-  ]);
-  const filterTypeOptions = computed<SelectOptionData[]>(() => [
-    {
-      label: t('searchTable.form.filterType.artificial'),
-      value: 'artificial',
-    },
-    {
-      label: t('searchTable.form.filterType.rules'),
-      value: 'rules',
-    },
-  ]);
-  const statusOptions = computed<SelectOptionData[]>(() => [
-    {
-      label: t('searchTable.form.status.online'),
-      value: 'online',
-    },
-    {
-      label: t('searchTable.form.status.offline'),
-      value: 'offline',
-    },
-  ]);
   const fetchData = async (
     params: PolicyParams = { current: 1, pageSize: 20 }
   ) => {
@@ -663,27 +321,29 @@
     }
   };
 
-  const search = () => {
+  // 筛选条件由「手动查询」组件持有，页面只记住最近一次查询条件，翻页/刷新时复用
+  const lastQuery = ref<Record<string, any>>({});
+  const search = (values: Record<string, any> = lastQuery.value) => {
+    lastQuery.value = values;
     fetchData({
       ...basePagination,
-      ...formModel.value,
+      ...values,
     } as unknown as PolicyParams);
+  };
+  // 重置后立即按空条件重新查询，避免表格仍停留在上一次结果
+  const resetQuery = () => {
+    search({});
   };
   const onPageChange = (current: number) => {
     // 翻页时保留当前查询条件，否则会退回全量数据
     fetchData({
       ...basePagination,
       current,
-      ...formModel.value,
+      ...lastQuery.value,
     } as unknown as PolicyParams);
   };
 
   fetchData();
-  const reset = () => {
-    formModel.value = generateFormModel();
-    // 重置后立即按空条件重新查询，避免表格仍停留在上一次结果
-    fetchData({ ...basePagination });
-  };
 
   // 新建抽屉（纯前端演示：提交后本地插入表格数据，无真实后端接口）
   const createVisible = ref(false);
@@ -811,18 +471,16 @@
     });
   };
 
-  const handleSelectDensity = (
-    val: string | number | Record<string, any> | undefined,
-    e: Event
-  ) => {
-    size.value = val as SizeProps;
-  };
-
-  const handleChange = (
-    checked: boolean | (string | boolean | number)[],
-    column: Column,
-    index: number
-  ) => {
+  // 列设置：工具栏组件只抛 { column, index, checked }，列数据仍由页面维护
+  const handleChange = ({
+    column,
+    index,
+    checked,
+  }: {
+    column: Column;
+    index: number;
+    checked: boolean;
+  }) => {
     if (!checked) {
       cloneColumns.value = showColumns.value.filter(
         (item) => item.dataIndex !== column.dataIndex
@@ -850,19 +508,16 @@
     return newArray;
   };
 
-  const popupVisibleChange = (val: boolean) => {
-    if (val) {
-      nextTick(() => {
-        const el = document.getElementById('tableSetting') as HTMLElement;
-        const sortable = new Sortable(el, {
-          onEnd(e: any) {
-            const { oldIndex, newIndex } = e;
-            exchangeArray(cloneColumns.value, oldIndex, newIndex);
-            exchangeArray(showColumns.value, oldIndex, newIndex);
-          },
-        });
-      });
-    }
+  // 列设置拖拽：工具栏组件给的是索引，页面同步调整两份列数据
+  const handleColumnSort = ({
+    oldIndex,
+    newIndex,
+  }: {
+    oldIndex: number;
+    newIndex: number;
+  }) => {
+    exchangeArray(cloneColumns.value, oldIndex, newIndex);
+    exchangeArray(showColumns.value, oldIndex, newIndex);
   };
 
   watch(
@@ -889,177 +544,6 @@
     &:last-child {
       .arco-table-th-item-title {
         margin-left: 16px;
-      }
-    }
-  }
-  // 操作行左侧的数据总量文案
-  .action-total {
-    color: var(--color-text-2);
-    font-size: 16px;
-    font-weight: 500;
-  }
-
-  .action-icon {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-  }
-  .active {
-    color: #0960bd;
-    background-color: #e3f4fc;
-  }
-  .setting {
-    display: flex;
-    align-items: center;
-    width: 200px;
-    .title {
-      margin-left: 12px;
-      cursor: pointer;
-    }
-  }
-
-  // 查询表单：标签内嵌在控件框内
-  // 所有颜色/圆角/间距均取自主题变量，不写死色值
-  // 查询区与下方操作栏的分割线：上下间距各 20px
-  .query-divider {
-    margin: 20px 0;
-  }
-
-  // 操作按钮组：作为网格最后一项，紧跟在最后一个查询项之后横向排列
-  .query-actions {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    justify-self: start;
-    align-self: center;
-
-    // 展开/收起：蓝色文字按钮
-    .query-toggle.arco-btn-text {
-      padding: 0 4px;
-      color: rgb(var(--primary-6));
-
-      // 图标不做右外边距，与文字紧贴
-      :deep(.arco-btn-icon) {
-        margin: 0;
-      }
-
-      &:hover {
-        color: rgb(var(--primary-5));
-        background-color: transparent;
-      }
-    }
-
-    // 查询：边框按钮，边框与文字取主题主色
-    :deep(.arco-btn-outline) {
-      color: rgb(var(--primary-6));
-      border-color: rgb(var(--primary-6));
-
-      &:hover {
-        color: rgb(var(--primary-5));
-        border-color: rgb(var(--primary-5));
-        background-color: transparent;
-      }
-    }
-  }
-
-  .query-col {
-    // flex 子项默认 min-width: auto，会被网格内容撑开
-    min-width: 0;
-  }
-
-  .query-form {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .query-grid {
-    display: grid;
-    width: 100%;
-    gap: 16px;
-    justify-content: start;
-    // 列宽 320px 起、可拉伸，每条轨道等宽保证跨行对齐
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    // 6 列 × 最小 320px + 5 × 16px 间距 = 2000px，即列数上限
-    max-width: calc(6 * 320px + 5 * 16px);
-  }
-
-  .query-field {
-    display: flex;
-    align-items: stretch;
-    // 统一高度：外层 32px（含上下 1px 边框），内部控件 30px
-    box-sizing: border-box;
-    height: 32px;
-    min-width: 0;
-    // 列很宽时（例如只剩一列）不铺满，保持可读宽度
-    max-width: 480px;
-    overflow: hidden;
-    background-color: var(--color-bg-2);
-    border: 1px solid var(--color-border-3);
-    border-radius: var(--border-radius-small);
-    // 交互态与主题包 input token 对齐：
-    // 默认 --color-border-3 / hover 与 focus 取 primary-6 / focus 带 2px primary-1 光圈
-    transition: border-color 0.1s linear, box-shadow 0.1s linear;
-
-    &:hover {
-      border-color: rgb(var(--primary-6));
-    }
-
-    &:focus-within {
-      border-color: rgb(var(--primary-6));
-      box-shadow: 0 0 0 2px rgb(var(--primary-1));
-    }
-
-    &__label {
-      position: relative;
-      display: flex;
-      flex: 0 0 auto;
-      align-items: center;
-      padding: 0 12px;
-      color: var(--color-text-1);
-      white-space: nowrap;
-      // 与右侧控件区同底色，仅用分隔线区分
-      background-color: transparent;
-
-      // 分隔线上下各留 8px，不顶到边框
-      &::after {
-        position: absolute;
-        top: 8px;
-        right: 0;
-        bottom: 8px;
-        width: 1px;
-        background-color: var(--color-border-3);
-        content: '';
-      }
-    }
-
-    &__control {
-      display: flex;
-      flex: 1 1 auto;
-      align-items: center;
-      min-width: 0;
-
-      // 内部控件只去掉自身边框与底色，交给外层容器统一呈现；
-      // 文字、图标、禁用态等颜色仍由主题变量控制
-      :deep(.arco-input-wrapper),
-      :deep(.arco-select-view),
-      :deep(.arco-picker) {
-        height: 30px;
-        min-width: 0;
-        background-color: transparent;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-      }
-
-      :deep(.arco-input-wrapper:hover),
-      :deep(.arco-select-view:hover),
-      :deep(.arco-picker:hover),
-      :deep(.arco-input-wrapper.arco-input-focus),
-      :deep(.arco-select-view-focus),
-      :deep(.arco-picker-focused) {
-        background-color: transparent;
-        border: none;
-        box-shadow: none;
       }
     }
   }

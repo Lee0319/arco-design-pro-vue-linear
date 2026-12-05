@@ -5,35 +5,24 @@
     <a-row align="stretch">
       <a-col :span="24">
         <a-card class="general-card" :title="$t('menu.list.cardList')">
-          <!-- 搜索框在左、分区切换在右，两者间距 12px -->
-          <div class="toolbar">
-            <a-input-search
-              :placeholder="$t('cardList.searchInput.placeholder')"
-              class="toolbar-search"
-            />
-            <a-radio-group v-model="activeTab" type="button" class="tab-switch">
-              <a-radio value="content">
-                {{ $t('cardList.tab.title.content') }}
-              </a-radio>
-              <a-radio value="service">
-                {{ $t('cardList.tab.title.service') }}
-              </a-radio>
-              <a-radio value="preset">
-                {{ $t('cardList.tab.title.preset') }}
-              </a-radio>
-            </a-radio-group>
-            <!-- margin-left: auto 把新建按钮顶到行尾 -->
-            <a-button
-              type="primary"
-              class="toolbar-create"
-              @click="createVisible = true"
-            >
-              <template #icon>
-                <icon-plus />
-              </template>
-              {{ $t('cardList.create') }}
-            </a-button>
-          </div>
+          <!-- 复用「实时查询」组件：搜索框 + 分区切换 + 右侧操作区插槽 -->
+          <realtime-query
+            tab-key="tab"
+            tab="content"
+            :tab-options="tabOptions"
+            :filters="[]"
+            :search-placeholder="$t('cardList.searchInput.placeholder')"
+            @update:tab="activeTab = $event"
+          >
+            <template #actions>
+              <a-button type="primary" @click="createVisible = true">
+                <template #icon>
+                  <icon-plus />
+                </template>
+                {{ $t('cardList.create') }}
+              </a-button>
+            </template>
+          </realtime-query>
           <QualityInspection
             v-if="activeTab === 'content'"
             :new-records="created.content"
@@ -82,11 +71,12 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref } from 'vue';
+  import { computed, reactive, ref } from 'vue';
   import { Message } from '@arco-design/web-vue';
   import type { FormInstance } from '@arco-design/web-vue';
   import { useI18n } from 'vue-i18n';
   import type { ServiceRecord } from '@/api/list';
+  import RealtimeQuery from '../table/components/realtime-query.vue';
   import QualityInspection from './components/quality-inspection.vue';
   import TheService from './components/the-service.vue';
   import RulesPreset from './components/rules-preset.vue';
@@ -94,6 +84,13 @@
   // 用 button 样式的单选组替代 Tabs 做分区切换
   const activeTab = ref('content');
   const { t } = useI18n();
+
+  // 分区切换选项交给「实时查询」组件渲染
+  const tabOptions = computed(() => [
+    { label: t('cardList.tab.title.content'), value: 'content' },
+    { label: t('cardList.tab.title.service'), value: 'service' },
+    { label: t('cardList.tab.title.preset'), value: 'preset' },
+  ]);
 
   // 新建弹窗：三个分区各自维护一份「本地新建」的记录，不落库
   const createVisible = ref(false);
@@ -183,29 +180,6 @@
 
   :deep(.arco-list-item) {
     width: 33%;
-  }
-
-  // 搜索框在左、切换器在右，间距 12px
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-
-  .toolbar-search {
-    flex: 0 0 316px;
-    width: 316px;
-  }
-
-  // 新建按钮贴住行尾，前面的元素自然左对齐
-  .toolbar-create {
-    margin-left: auto;
-  }
-
-  .tab-switch {
-    margin-bottom: 0;
   }
 
   // 描述列表条目的下间距已统一到基础包 global.less，此处不再单独覆盖
