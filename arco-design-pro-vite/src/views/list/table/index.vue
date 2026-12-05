@@ -945,6 +945,13 @@
     flex-wrap: nowrap;
   }
 
+  // 右侧操作区固定 316px，与筛选项等宽，按钮组整体靠右对齐
+  .query-actions-right {
+    flex: 0 0 316px;
+    width: 316px;
+    justify-content: flex-end;
+  }
+
   // 平铺在工具栏里的筛选项：与高级筛选行同宽，能塞进一行就平铺
   .query-field--inline {
     flex: 0 0 316px;
