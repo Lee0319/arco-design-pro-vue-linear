@@ -22,8 +22,6 @@ export default {
   'searchTable.form.source.external': '端外内容',
   'searchTable.form.source.partner': '合作方内容',
   'searchTable.form.updatedTime': '更新时间',
-  'searchTable.form.owner': '负责人',
-  'searchTable.form.owner.placeholder': '请输入负责人',
   'searchTable.form.countRange': '内容量',
   'searchTable.form.countRange.small': '100 条以内',
   'searchTable.form.countRange.medium': '100 - 1000 条',

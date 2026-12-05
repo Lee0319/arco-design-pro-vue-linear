@@ -22,8 +22,6 @@ export default {
   'searchTable.form.source.external': 'External content',
   'searchTable.form.source.partner': 'Partner content',
   'searchTable.form.updatedTime': 'Update Date',
-  'searchTable.form.owner': 'Owner',
-  'searchTable.form.owner.placeholder': 'Please enter owner',
   'searchTable.form.countRange': 'Content Count',
   'searchTable.form.countRange.small': 'Under 100',
   'searchTable.form.countRange.medium': '100 - 1000',

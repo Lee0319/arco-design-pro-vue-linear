@@ -670,12 +670,19 @@
     } as unknown as PolicyParams);
   };
   const onPageChange = (current: number) => {
-    fetchData({ ...basePagination, current });
+    // 翻页时保留当前查询条件，否则会退回全量数据
+    fetchData({
+      ...basePagination,
+      current,
+      ...formModel.value,
+    } as unknown as PolicyParams);
   };
 
   fetchData();
   const reset = () => {
     formModel.value = generateFormModel();
+    // 重置后立即按空条件重新查询，避免表格仍停留在上一次结果
+    fetchData({ ...basePagination });
   };
 
   // 新建抽屉（纯前端演示：提交后本地插入表格数据，无真实后端接口）
