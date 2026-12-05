@@ -2,21 +2,20 @@
   <div class="container">
     <a-spin :loading="loading" style="width: 100%">
       <a-card class="general-card">
-        <template #title>
-          {{ $t('stepForm.step.title') }}
-        </template>
+        <page-header
+          :title="$t('stepForm.step.title')"
+          center-extra
+          @back="handleBack"
+        >
+          <template #extra>
+            <a-steps v-model:current="step" small class="steps">
+              <a-step>{{ $t('stepForm.step.title.baseInfo') }}</a-step>
+              <a-step>{{ $t('stepForm.step.title.channel') }}</a-step>
+              <a-step>{{ $t('stepForm.step.title.finish') }}</a-step>
+            </a-steps>
+          </template>
+        </page-header>
         <div class="wrapper">
-          <a-steps v-model:current="step" style="width: 580px" class="steps">
-            <a-step :description="$t('stepForm.step.subTitle.baseInfo')">
-              {{ $t('stepForm.step.title.baseInfo') }}
-            </a-step>
-            <a-step :description="$t('stepForm.step.subTitle.channel')">
-              {{ $t('stepForm.step.title.channel') }}
-            </a-step>
-            <a-step :description="$t('stepForm.step.subTitle.finish')">
-              {{ $t('stepForm.step.title.finish') }}
-            </a-step>
-          </a-steps>
           <keep-alive>
             <BaseInfo v-if="step === 1" @change-step="changeStep" />
             <ChannelInfo v-else-if="step === 2" @change-step="changeStep" />
@@ -30,6 +29,7 @@
 
 <script lang="ts" setup>
   import { ref } from 'vue';
+  import { useRouter } from 'vue-router';
   import useLoading from '@/hooks/loading';
   import {
     submitChannelForm,
@@ -37,12 +37,23 @@
     ChannelInfoModel,
     UnitChannelModel,
   } from '@/api/form';
+  import PageHeader from '@/components/page-header/index.vue';
   import BaseInfo from './components/base-info.vue';
   import ChannelInfo from './components/channel-info.vue';
   import Success from './components/success.vue';
 
+  const router = useRouter();
   const { loading, setLoading } = useLoading(false);
   const step = ref(1);
+
+  // 页头返回：优先回退上一步，首步时退出当前页
+  const handleBack = () => {
+    if (step.value > 1) {
+      step.value -= 1;
+      return;
+    }
+    router.back();
+  };
   const submitModel = ref<UnitChannelModel>({} as UnitChannelModel);
   const submitForm = async () => {
     setLoading(true);
@@ -88,6 +99,26 @@
 </script>
 
 <style scoped lang="less">
+  // 卡片撑满内容区高度
+  .container {
+    display: flex;
+    flex-direction: column;
+
+    :deep(.arco-spin) {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    :deep(.general-card) {
+      flex: 1;
+    }
+  }
+
+  .steps {
+    width: 580px;
+  }
+
   .wrapper {
     display: flex;
     flex-direction: column;
@@ -101,9 +132,5 @@
         }
       }
     }
-  }
-
-  .steps {
-    margin-bottom: 76px;
   }
 </style>
