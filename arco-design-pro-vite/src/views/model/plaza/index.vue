@@ -134,6 +134,16 @@
     width: 320px;
   }
 
+  // 状态筛选：文字不换行，避免「未部署」等按钮被压缩折行
+  .plaza-filter {
+    flex-shrink: 0;
+    white-space: nowrap;
+
+    :deep(.arco-radio-button-content) {
+      white-space: nowrap;
+    }
+  }
+
   .plaza-empty {
     padding: 80px 0;
   }

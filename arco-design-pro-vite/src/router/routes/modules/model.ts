@@ -13,7 +13,7 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
     path: '/model',
     name: 'model',
     component: DEFAULT_LAYOUT,
-    redirect: '/model/dashboard/workplace',
+    redirect: '/model/plaza',
     meta: {
       requiresAuth: true,
       hideInMenu: true,

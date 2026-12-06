@@ -1,24 +1,33 @@
 <template>
-  <a-dropdown trigger="click" @select="handleSelect">
-    <a-button class="subsystem-trigger" type="text">
+  <a-dropdown
+    trigger="hover"
+    position="bl"
+    :mouse-enter-delay="80"
+    @select="handleSelect"
+  >
+    <a-button
+      class="subsystem-trigger"
+      type="text"
+      aria-label="switch subsystem"
+    >
       <template #icon>
-        <component :is="currentSubsystem.icon" />
+        <icon-menu />
       </template>
-      <span class="subsystem-trigger-name">{{
-        t(currentSubsystem.locale)
-      }}</span>
-      <icon-down class="subsystem-trigger-arrow" />
     </a-button>
     <template #content>
       <a-doption
         v-for="item in subsystems"
         :key="item.id"
         :value="item.id"
+        class="subsystem-option"
         :class="{ 'subsystem-option-current': item.id === currentSubsystem.id }"
       >
         <template #icon>
-          <icon-check v-if="item.id === currentSubsystem.id" />
-          <component :is="item.icon" v-else />
+          <img
+            class="subsystem-option-logo"
+            :src="item.logo || DEFAULT_SUBSYSTEM_LOGO"
+            alt=""
+          />
         </template>
         {{ t(item.locale) }}
       </a-doption>
@@ -29,6 +38,7 @@
 <script lang="ts" setup>
   import { useI18n } from 'vue-i18n';
   import useSubsystem from '@/hooks/subsystem';
+  import { DEFAULT_SUBSYSTEM_LOGO } from '@/config/subsystems';
 
   const { t } = useI18n();
   const { subsystems, currentSubsystem, switchSubsystem } = useSubsystem();
@@ -41,30 +51,47 @@
 
 <style scoped lang="less">
   .subsystem-trigger {
-    height: 32px;
-    padding: 0 8px;
-    border-radius: 16px;
-    color: var(--color-text-1);
-    font-size: 14px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 4px;
+    color: var(--color-text-2);
 
     :deep(.arco-icon) {
-      font-size: 16px;
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
     }
 
     &:hover,
     &:focus,
     &:active {
       background-color: var(--color-fill-2);
+      color: rgb(var(--primary-6));
     }
   }
 
-  .subsystem-trigger-name {
-    margin: 0 4px 0 6px;
-    white-space: nowrap;
+  .subsystem-option-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
   }
 
-  .subsystem-trigger-arrow {
-    font-size: 12px;
-    color: var(--color-text-3);
+  // 下拉渲染在 body 下，样式需走全局选择器
+  :global(.subsystem-option) {
+    height: 40px;
+    line-height: 40px;
+    font-size: 16px;
+    font-weight: 600;
+
+    .arco-dropdown-option-content {
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+
+  :global(.subsystem-option-current) {
+    color: rgb(var(--primary-6));
   }
 </style>

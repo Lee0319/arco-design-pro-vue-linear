@@ -7,6 +7,12 @@
  *
  * 导航栏切换器、菜单过滤都读取这份配置，不需要改其他文件。
  */
+import modelCenterLogo from '@/assets/model-center-logo.svg?url';
+
+/** 未单独配置 logo 的子系统使用的默认 LOGO */
+export const DEFAULT_SUBSYSTEM_LOGO =
+  '//p3-armor.byteimg.com/tos-cn-i-49unhts6dw/dfdba5317c0c20ce20e64fac803d52bc.svg~tplv-49unhts6dw-image.image';
+
 export interface SubsystemConfig {
   /** 唯一标识 */
   id: string;
@@ -14,6 +20,8 @@ export interface SubsystemConfig {
   locale: string;
   /** 菜单图标组件名（Arco 图标，如 icon-robot） */
   icon: string;
+  /** 导航栏 LOGO 地址，不填则使用默认 LOGO */
+  logo?: string;
   /**
    * 路由前缀，不带结尾斜杠。
    * 基础子系统固定为 '/'，作为兜底，承载没有归属其他前缀的路由。
@@ -38,8 +46,9 @@ export const SUBSYSTEMS: SubsystemConfig[] = [
     id: 'model',
     locale: 'subsystem.model',
     icon: 'icon-robot',
+    logo: modelCenterLogo,
     prefix: '/model',
-    home: '/model/dashboard/workplace',
+    home: '/model/plaza',
     order: 1,
   },
 ];

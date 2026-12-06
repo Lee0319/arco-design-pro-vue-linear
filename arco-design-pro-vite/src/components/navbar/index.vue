@@ -1,18 +1,15 @@
 <template>
   <div class="navbar">
-    <div class="left-side">
+    <div class="left-side" :class="{ 'left-side-collapsed': menuCollapse }">
       <a-space>
-        <img
-          alt="logo"
-          src="//p3-armor.byteimg.com/tos-cn-i-49unhts6dw/dfdba5317c0c20ce20e64fac803d52bc.svg~tplv-49unhts6dw-image.image"
-        />
+        <SubsystemSwitcher />
+        <img class="navbar-logo" alt="logo" :src="logo" />
         <a-typography-title
           :style="{ margin: 0, fontSize: '18px', whiteSpace: 'nowrap' }"
           :heading="5"
         >
-          Arco Pro
+          {{ t(currentSubsystem.locale) }}
         </a-typography-title>
-        <SubsystemSwitcher />
         <icon-menu-fold
           v-if="!topMenu && appStore.device === 'mobile'"
           style="font-size: 22px; cursor: pointer"
@@ -204,13 +201,26 @@
   import { useDark, useToggle, useFullscreen } from '@vueuse/core';
   import { useAppStore, useUserStore } from '@/store';
   import { LOCALE_OPTIONS } from '@/locale';
+  import { useI18n } from 'vue-i18n';
   import useLocale from '@/hooks/locale';
   import useUser from '@/hooks/user';
+  import useSubsystem from '@/hooks/subsystem';
+  import { DEFAULT_SUBSYSTEM_LOGO } from '@/config/subsystems';
   import Menu from '@/components/menu/index.vue';
   import SubsystemSwitcher from '@/components/subsystem-switcher/index.vue';
   import MessageBox from '../message-box/index.vue';
 
+  const { t } = useI18n();
+  const { currentSubsystem } = useSubsystem();
+  const logo = computed(
+    () => currentSubsystem.value.logo || DEFAULT_SUBSYSTEM_LOGO
+  );
+
   const appStore = useAppStore();
+  // 与左侧菜单的折叠状态保持一致（移动端菜单恒为展开态）
+  const menuCollapse = computed(
+    () => appStore.device === 'desktop' && appStore.menuCollapse
+  );
   const userStore = useUserStore();
   const { logout } = useUser();
   const { changeLocale, currentLocale } = useLocale();
@@ -278,6 +288,24 @@
     display: flex;
     align-items: center;
     padding-left: 20px;
+    transition: padding-left 0.2s;
+  }
+
+  // 菜单折叠后侧栏宽 48px，汉堡按钮 28px，收起时用 12px 内边距微调视觉位置
+  .left-side-collapsed {
+    padding-left: 12px;
+  }
+
+  // 汉堡与 LOGO 的间距：a-space 自带 8px，再补 8px 凑成 16px
+  .left-side :deep(.subsystem-trigger) {
+    margin-right: 8px;
+  }
+
+  // 不同子系统的 LOGO 原始尺寸不一致，统一成 24×24，避免切换时导航栏跳动
+  .navbar-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
   }
 
   .center-side {

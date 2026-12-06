@@ -44,6 +44,12 @@
           return;
         }
         // Trigger router change
+        // hideChildrenInMenu 的单页菜单项挂在父路由上，按 name 跳转不会带上
+        // path 为 '' 的子路由，会导致内容区渲染空白，这里改为按 path 跳转
+        if (item.meta?.hideChildrenInMenu) {
+          router.push(item.path);
+          return;
+        }
         router.push({
           name: item.name,
         });

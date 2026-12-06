@@ -31,7 +31,7 @@ import localeUserSetting from '@/views/user/setting/locale/en-US';
 import localeSettings from './en-US/settings';
 
 export default {
-  'subsystem.base': 'Base Platform',
+  'subsystem.base': 'Base Template',
   'subsystem.model': 'Model Center',
   'menu.dashboard': 'Dashboard',
   'menu.server.dashboard': 'Dashboard-Server',

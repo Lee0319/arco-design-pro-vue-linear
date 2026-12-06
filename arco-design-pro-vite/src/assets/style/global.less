@@ -139,6 +139,19 @@ body::-webkit-scrollbar {
   .arco-menu {
     background-color: transparent;
   }
+
+  // 展开/折叠两种状态的内层上留白本来是 2px / 4px，统一成 2px
+  .arco-menu .arco-menu-inner {
+    padding-top: 2px;
+    // 折叠后内层左右留白 4px、展开 12px，加过渡让菜单图标平滑位移
+    transition: padding 0.2s ease;
+  }
+
+  // 菜单项宽度随折叠变化，一并过渡，避免图标跳到新位置
+  .arco-menu-inner .arco-menu-item,
+  .arco-menu-inner .arco-menu-inline-header {
+    transition: width 0.2s ease, padding 0.2s ease, margin 0.2s ease;
+  }
 }
 
 // 暗色模式下页面底色（与 .layout-content 的浅色渐变对应）

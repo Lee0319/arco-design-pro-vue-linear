@@ -31,7 +31,7 @@ import localeUserSetting from '@/views/user/setting/locale/zh-CN';
 import localeSettings from './zh-CN/settings';
 
 export default {
-  'subsystem.base': '基础平台',
+  'subsystem.base': '基础模板',
   'subsystem.model': '模型中心',
   'menu.dashboard': '仪表盘',
   'menu.server.dashboard': '仪表盘-服务端',
