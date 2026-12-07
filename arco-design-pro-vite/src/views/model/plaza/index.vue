@@ -1,40 +1,29 @@
 <template>
   <div class="container">
     <a-card class="general-card plaza-card" :bordered="false">
-      <div class="plaza-header">
-        <h3 class="plaza-title">{{ $t('menu.model.plaza') }}</h3>
-      </div>
+      <page-header :title="$t('menu.model.plaza')" :show-back="false" />
 
-      <div class="plaza-toolbar">
-        <a-input
-          v-model="keyword"
-          class="plaza-search"
-          allow-clear
-          :placeholder="$t('modelPlaza.searchPlaceholder')"
-        >
-          <template #prefix>
-            <icon-search />
-          </template>
-        </a-input>
-        <a-radio-group v-model="status" type="button" class="plaza-filter">
-          <a-radio
-            v-for="item in statusOptions"
-            :key="item.value"
-            :value="item.value"
-          >
-            {{ $t(item.label) }}
-          </a-radio>
-        </a-radio-group>
-      </div>
+      <realtime-query
+        search-key="keyword"
+        tab-key="status"
+        tab="all"
+        :tab-options="tabOptions"
+        :filters="[]"
+        :show-actions="false"
+        :search-placeholder="$t('modelPlaza.searchPlaceholder')"
+        @search="handleQuery"
+      />
 
-      <a-row v-if="filteredList.length" :gutter="[16, 16]">
+      <a-row v-if="filteredList.length" :gutter="[20, 20]">
         <a-col
           v-for="item in filteredList"
           :key="item.id"
           :xs="24"
           :sm="12"
+          :md="12"
           :lg="8"
           :xl="8"
+          :xxl="6"
         >
           <model-card
             :item="item"
@@ -61,6 +50,8 @@
   import { Message } from '@arco-design/web-vue';
   import { useI18n } from 'vue-i18n';
   import { useRouter } from 'vue-router';
+  import PageHeader from '@/components/business/page-header.vue';
+  import RealtimeQuery from '@/components/business/realtime-query.vue';
   import ModelCard from './components/model-card.vue';
   import { MODEL_LIST, type ModelItem } from './mock';
 
@@ -71,12 +62,19 @@
   const status = ref<'all' | ModelItem['status']>('all');
   const activeId = ref('');
 
-  const statusOptions = [
-    { label: 'modelPlaza.filter.all', value: 'all' },
-    { label: 'modelPlaza.filter.normal', value: 'normal' },
-    { label: 'modelPlaza.filter.abnormal', value: 'abnormal' },
-    { label: 'modelPlaza.filter.undeployed', value: 'undeployed' },
-  ];
+  const tabOptions = computed(() =>
+    [
+      { label: 'modelPlaza.filter.all', value: 'all' },
+      { label: 'modelPlaza.filter.normal', value: 'normal' },
+      { label: 'modelPlaza.filter.abnormal', value: 'abnormal' },
+      { label: 'modelPlaza.filter.undeployed', value: 'undeployed' },
+    ].map((item) => ({ label: t(item.label), value: item.value }))
+  );
+
+  const handleQuery = (values: Record<string, any>) => {
+    keyword.value = String(values.keyword ?? '');
+    status.value = (values.status || 'all') as typeof status.value;
+  };
 
   const filteredList = computed(() =>
     MODEL_LIST.filter((item) => {
@@ -108,40 +106,6 @@
 
   .plaza-card {
     flex: 1;
-  }
-
-  .plaza-header {
-    display: flex;
-    align-items: center;
-    height: 64px;
-  }
-
-  .plaza-title {
-    margin: 0;
-    color: var(--color-text-1);
-    font-weight: 600;
-    font-size: 20px;
-  }
-
-  .plaza-toolbar {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding-bottom: 20px;
-  }
-
-  .plaza-search {
-    width: 320px;
-  }
-
-  // 状态筛选：文字不换行，避免「未部署」等按钮被压缩折行
-  .plaza-filter {
-    flex-shrink: 0;
-    white-space: nowrap;
-
-    :deep(.arco-radio-button-content) {
-      white-space: nowrap;
-    }
   }
 
   .plaza-empty {

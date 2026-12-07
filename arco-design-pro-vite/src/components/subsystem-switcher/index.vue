@@ -11,7 +11,18 @@
       aria-label="switch subsystem"
     >
       <template #icon>
-        <icon-menu />
+        <svg
+          class="subsystem-icon"
+          viewBox="0 0 18 18"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            fill="currentColor"
+            d="M1.5 1.5h3v3h-3zM7.5 1.5h3v3h-3zM13.5 1.5h3v3h-3zM1.5 7.5h3v3h-3zM7.5 7.5h3v3h-3zM13.5 7.5h3v3h-3zM1.5 13.5h3v3h-3zM7.5 13.5h3v3h-3zM13.5 13.5h3v3h-3z"
+          />
+        </svg>
       </template>
     </a-button>
     <template #content>
@@ -61,6 +72,13 @@
       width: 18px;
       height: 18px;
       font-size: 18px;
+    }
+
+    // 九宫格图标：与 18px 图标同尺寸，颜色跟随按钮 currentColor
+    .subsystem-icon {
+      display: block;
+      width: 18px;
+      height: 18px;
     }
 
     &:hover,

@@ -37,7 +37,7 @@
     ChannelInfoModel,
     UnitChannelModel,
   } from '@/api/form';
-  import PageHeader from '@/components/page-header/index.vue';
+  import PageHeader from '@/components/business/page-header.vue';
   import BaseInfo from './components/base-info.vue';
   import ChannelInfo from './components/channel-info.vue';
   import Success from './components/success.vue';

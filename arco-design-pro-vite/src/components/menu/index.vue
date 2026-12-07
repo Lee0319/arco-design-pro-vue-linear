@@ -1,10 +1,9 @@
 <script lang="tsx">
-  import { defineComponent, ref, h, compile, computed } from 'vue';
+  import { defineComponent, ref, h, compile, computed, watch } from 'vue';
   import { useI18n } from 'vue-i18n';
   import { useRoute, useRouter, RouteRecordRaw } from 'vue-router';
   import type { RouteMeta } from 'vue-router';
   import { useAppStore } from '@/store';
-  import { listenerRouteChange } from '@/utils/route-listener';
   import { openWindow, regexUrl } from '@/utils';
   import useMenuTree from './use-menu-tree';
 
@@ -75,11 +74,11 @@
         });
         return result;
       };
-      listenerRouteChange((newRoute) => {
-        const { requiresAuth, activeMenu, hideInMenu } = newRoute.meta;
+      const syncMenuState = () => {
+        const { requiresAuth, activeMenu, hideInMenu } = route.meta;
         if (requiresAuth && (!hideInMenu || activeMenu)) {
           const menuOpenKeys = findMenuOpenKeys(
-            (activeMenu || newRoute.name) as string
+            (activeMenu || route.name) as string
           );
 
           const keySet = new Set([...menuOpenKeys, ...openKeys.value]);
@@ -89,7 +88,10 @@
             activeMenu || menuOpenKeys[menuOpenKeys.length - 1],
           ];
         }
-      }, true);
+      };
+      // 直接跟随 route 同步选中态：路由守卫里广播的事件发生在 beforeEach，
+      // 此时 menuTree 还是切换前子系统的树，跨子系统跳转会找不到目标菜单项
+      watch(() => route.fullPath, syncMenuState, { immediate: true });
       const setCollapse = (val: boolean) => {
         if (appStore.device === 'desktop')
           appStore.updateSettings({ menuCollapse: val });

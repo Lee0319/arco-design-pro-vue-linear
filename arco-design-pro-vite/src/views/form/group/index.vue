@@ -246,7 +246,7 @@
   import { ref } from 'vue';
   import { FormInstance } from '@arco-design/web-vue/es/form';
   import useLoading from '@/hooks/loading';
-  import PageHeader from '@/components/page-header/index.vue';
+  import PageHeader from '@/components/business/page-header.vue';
 
   const formData = ref({});
   const formRef = ref<FormInstance>();

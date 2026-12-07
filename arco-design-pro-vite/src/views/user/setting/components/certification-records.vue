@@ -37,7 +37,7 @@
           :title="$t('userSetting.certification.columns.operation')"
         >
           <template #cell="{ record }">
-            <a-space>
+            <a-space class="cell-ops">
               <a-button type="text">
                 {{ $t('userSetting.certification.button.check') }}
               </a-button>

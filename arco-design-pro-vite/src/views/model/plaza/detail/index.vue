@@ -64,7 +64,7 @@
 <script lang="ts" setup>
   import { computed } from 'vue';
   import { useRoute } from 'vue-router';
-  import PageHeader from '@/components/page-header/index.vue';
+  import PageHeader from '@/components/business/page-header.vue';
   import InfoList from '../components/info-list.vue';
   import type { InfoItem } from '../types';
   import { getModelDetail } from '../mock';

@@ -34,7 +34,7 @@
   import { ref } from 'vue';
   import useLoading from '@/hooks/loading';
   import { queryProfileBasic, ProfileBasicRes } from '@/api/profile';
-  import PageHeader from '@/components/page-header/index.vue';
+  import PageHeader from '@/components/business/page-header.vue';
   import ProfileItem from './components/profile-item.vue';
   import OperationLog from './components/operation-log.vue';
 

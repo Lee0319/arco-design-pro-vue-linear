@@ -217,3 +217,25 @@ body {
   }
 }
 
+// PageHeader 头部里的 Steps 不继承头部行高：
+// .arco-page-header-header 自带 line-height: 28px，Steps 内部所有节点都是 inline-block，
+// 会把 28px 一路继承到 .arco-steps-item 的行盒上，小号 Steps（节点 20px）因此被撑到 28px 高。
+// 在 Steps 根节点处把行高还原成 normal，高度就回到由节点/标题自身撑开。
+// 只作用于 PageHeader 的 extra 区，result 页 dot 型、profile 页 navigation 型 Steps 不受影响。
+.arco-page-header-extra .arco-steps {
+  line-height: normal;
+}
+
+// 表格操作列统一右对齐：
+// 单元格 —— 各页操作列插槽内容加 .cell-ops，内部按钮组靠右贴齐；
+// 表头 —— 仅对存在操作列的表格生效，末列是数据/ID 的表格不会被误伤。
+.arco-table .cell-ops {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// 表头：Arco 的 .arco-table-cell 是 flex 容器，靠 justify-content 对齐，
+// 直接给 th 写 text-align 无效，需要作用到内层 cell。
+.arco-table:has(.cell-ops) .arco-table-th:last-child .arco-table-cell {
+  justify-content: flex-end;
+}

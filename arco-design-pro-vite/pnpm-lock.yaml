@@ -63,8 +63,8 @@ importers:
         specifier: ^1.4.5
         version: 1.4.6
       '@arco-themes/vue-linear':
-        specifier: ^0.0.21
-        version: 0.0.21(@arco-design/web-vue@2.59.0(vue@3.5.46(typescript@4.9.5)))
+        specifier: ^0.0.23
+        version: 0.0.23(@arco-design/web-vue@2.59.0(vue@3.5.46(typescript@4.9.5)))
       '@commitlint/cli':
         specifier: ^17.1.2
         version: 17.8.1
@@ -208,8 +208,8 @@ packages:
   '@arco-plugins/vite-vue@1.4.6':
     resolution: {integrity: sha512-i7asMOIWMKbTBo/ftJ5Kge+3X56b4dUyp1BNtYGc5IXVtCZ5mwnCVTNmfgzkKGXHRWEu01O5JXy/OMbUvzGYQQ==}
 
-  '@arco-themes/vue-linear@0.0.21':
-    resolution: {integrity: sha512-4v7GzeX+WujkBF3dfVT+7wHyfu8U9At0obZdmUwn8pt1kIyyeDJUNTlLRxbn/ApfIkP2N97kOEz9oOQ8wN+LXQ==}
+  '@arco-themes/vue-linear@0.0.23':
+    resolution: {integrity: sha512-iYsVF3Mo6UFl5nGaN45MJvh+7NzMmmq9Xej9MJ+PzYh2Evq5zeaa2JrpeAzJvwC4m6i/6bwnhjeExoGqejC6cA==}
     peerDependencies:
       '@arco-design/web-vue': ^2.59.0
 
@@ -5316,7 +5316,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@arco-themes/vue-linear@0.0.21(@arco-design/web-vue@2.59.0(vue@3.5.46(typescript@4.9.5)))':
+  '@arco-themes/vue-linear@0.0.23(@arco-design/web-vue@2.59.0(vue@3.5.46(typescript@4.9.5)))':
     dependencies:
       '@arco-design/web-vue': 2.59.0(vue@3.5.46(typescript@4.9.5))
 

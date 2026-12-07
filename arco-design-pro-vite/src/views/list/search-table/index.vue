@@ -1,6 +1,7 @@
 <template>
   <div class="container">
-    <a-card class="general-card" :title="$t('menu.list.searchTable')">
+    <a-card class="general-card">
+      <page-header :title="$t('menu.list.searchTable')" :show-back="false" />
       <!-- 手动查询：筛选模块与分割线由业务组件承担 -->
       <manual-query-filter @search="search" @reset="resetQuery" />
       <!-- 表格工具栏：总量与按钮区，按钮区可通过 #actions 插槽自定义 -->
@@ -67,7 +68,7 @@
           />
         </template>
         <template #operations="{ record }">
-          <a-space :size="0">
+          <a-space class="cell-ops" :size="0">
             <a-button
               v-permission="['admin']"
               type="text"
@@ -236,9 +237,10 @@
   import type { FieldRule } from '@arco-design/web-vue/es/form/interface';
   import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
   import cloneDeep from 'lodash/cloneDeep';
-  import TableToolbar from '../components/table-toolbar.vue';
-  import ManualQueryFilter from './components/manual-query-filter.vue';
-  import usePolicyOptions from '../hooks/use-policy-options';
+  import PageHeader from '@/components/business/page-header.vue';
+  import TableToolbar from '@/components/business/table-toolbar.vue';
+  import ManualQueryFilter from '@/components/business/manual-query-filter.vue';
+  import usePolicyOptions from '@/hooks/use-policy-options';
 
   type SizeProps = 'mini' | 'small' | 'medium' | 'large';
   type Column = TableColumnData & { checked?: boolean | string | number };

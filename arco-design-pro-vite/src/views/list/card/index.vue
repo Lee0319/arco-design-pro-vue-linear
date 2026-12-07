@@ -4,7 +4,11 @@
          在无内边距的 .container 里会撑出 10px 横向溢出并触发横向滚动条 -->
     <a-row align="stretch">
       <a-col :span="24">
-        <a-card class="general-card" :title="$t('menu.list.cardList')">
+        <a-card class="general-card">
+          <page-header
+            :title="$t('menu.list.cardList')"
+            :show-back="false"
+          />
           <!-- 复用「实时查询」组件：搜索框 + 分区切换 + 右侧操作区插槽 -->
           <realtime-query
             tab-key="tab"
@@ -76,10 +80,11 @@
   import type { FormInstance } from '@arco-design/web-vue';
   import { useI18n } from 'vue-i18n';
   import type { ServiceRecord } from '@/api/list';
-  import RealtimeQuery from '../table/components/realtime-query.vue';
-  import QualityInspection from './components/quality-inspection.vue';
-  import TheService from './components/the-service.vue';
-  import RulesPreset from './components/rules-preset.vue';
+  import PageHeader from '@/components/business/page-header.vue';
+  import RealtimeQuery from '@/components/business/realtime-query.vue';
+  import QualityInspection from '@/components/business/quality-inspection.vue';
+  import TheService from '@/components/business/the-service.vue';
+  import RulesPreset from '@/components/business/rules-preset.vue';
 
   // 用 button 样式的单选组替代 Tabs 做分区切换
   const activeTab = ref('content');

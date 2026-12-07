@@ -14,6 +14,7 @@ import localeGroupForm from '@/views/form/group/locale/zh-CN';
 
 import localeBasicProfile from '@/views/profile/basic/locale/zh-CN';
 import localeModelPlaza from '@/views/model/plaza/locale/zh-CN';
+import localeModelInference from '@/views/model/inference/locale/zh-CN';
 
 import localeDataAnalysis from '@/views/visualization/data-analysis/locale/zh-CN';
 import localeMultiDAnalysis from '@/views/visualization/multi-dimension-data-analysis/locale/zh-CN';
@@ -31,8 +32,8 @@ import localeUserSetting from '@/views/user/setting/locale/zh-CN';
 import localeSettings from './zh-CN/settings';
 
 export default {
-  'subsystem.base': '基础模板',
-  'subsystem.model': '模型中心',
+  'subsystem.base': '基础页面模板',
+  'subsystem.model': '模型开发平台',
   'menu.dashboard': '仪表盘',
   'menu.server.dashboard': '仪表盘-服务端',
   'menu.server.workplace': '工作台-服务端',
@@ -61,6 +62,7 @@ export default {
   ...localeGroupForm,
   ...localeBasicProfile,
   ...localeModelPlaza,
+  ...localeModelInference,
   ...localeDataAnalysis,
   ...localeMultiDAnalysis,
   ...localeSuccess,

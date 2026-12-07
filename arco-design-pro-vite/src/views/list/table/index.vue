@@ -1,6 +1,7 @@
 <template>
   <div class="container">
-    <a-card class="general-card" :title="$t('menu.list.table')">
+    <a-card class="general-card">
+      <page-header :title="$t('menu.list.table')" :show-back="false" />
       <!-- 实时查询：筛选条件与右侧操作区由业务组件承担，操作区可通过 #actions 插槽自定义 -->
       <realtime-query
         v-model:size="size"
@@ -66,7 +67,7 @@
           />
         </template>
         <template #operations="{ record }">
-          <a-space :size="0">
+          <a-space class="cell-ops" :size="0">
             <a-button
               v-permission="['admin']"
               type="text"
@@ -215,8 +216,9 @@
   import type { FieldRule } from '@arco-design/web-vue/es/form/interface';
   import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
   import cloneDeep from 'lodash/cloneDeep';
-  import RealtimeQuery from './components/realtime-query.vue';
-  import usePolicyOptions from '../hooks/use-policy-options';
+  import PageHeader from '@/components/business/page-header.vue';
+  import RealtimeQuery from '@/components/business/realtime-query.vue';
+  import usePolicyOptions from '@/hooks/use-policy-options';
 
   type SizeProps = 'mini' | 'small' | 'medium' | 'large';
   type Column = TableColumnData & { checked?: boolean | string | number };
@@ -254,11 +256,8 @@
       value: 'large',
     },
   ]);
-  const {
-    contentTypeOptions,
-    filterTypeOptions,
-    statusOptions,
-  } = usePolicyOptions();
+  const { contentTypeOptions, filterTypeOptions, statusOptions } =
+    usePolicyOptions();
 
   // 表头排序状态，交给服务端排序后再分页
   const sorter = reactive<{
