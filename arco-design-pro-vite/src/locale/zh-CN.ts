@@ -1,33 +1,33 @@
 import localeMessageBox from '@/components/message-box/locale/zh-CN';
-import localeLogin from '@/views/login/locale/zh-CN';
+import localeLogin from '@/views/base/login/locale/zh-CN';
 
-import localeWorkplace from '@/views/dashboard/workplace/locale/zh-CN';
+import localeWorkplace from '@/views/base/dashboard/workplace/locale/zh-CN';
 /** simple */
-import localeMonitor from '@/views/dashboard/monitor/locale/zh-CN';
+import localeMonitor from '@/views/base/dashboard/monitor/locale/zh-CN';
 
-import localeListTable from '@/views/list/table/locale/zh-CN';
-import localeSearchTable from '@/views/list/search-table/locale/zh-CN';
-import localeCardList from '@/views/list/card/locale/zh-CN';
+import localeListTable from '@/views/base/list/table/locale/zh-CN';
+import localeSearchTable from '@/views/base/list/search-table/locale/zh-CN';
+import localeCardList from '@/views/base/list/card/locale/zh-CN';
 
-import localeStepForm from '@/views/form/step/locale/zh-CN';
-import localeGroupForm from '@/views/form/group/locale/zh-CN';
+import localeStepForm from '@/views/base/form/step/locale/zh-CN';
+import localeGroupForm from '@/views/base/form/group/locale/zh-CN';
 
-import localeBasicProfile from '@/views/profile/basic/locale/zh-CN';
+import localeBasicProfile from '@/views/base/profile/basic/locale/zh-CN';
 import localeModelPlaza from '@/views/model/plaza/locale/zh-CN';
 import localeModelInference from '@/views/model/inference/locale/zh-CN';
 
-import localeDataAnalysis from '@/views/visualization/data-analysis/locale/zh-CN';
-import localeMultiDAnalysis from '@/views/visualization/multi-dimension-data-analysis/locale/zh-CN';
+import localeDataAnalysis from '@/views/base/visualization/data-analysis/locale/zh-CN';
+import localeMultiDAnalysis from '@/views/base/visualization/multi-dimension-data-analysis/locale/zh-CN';
 
-import localeSuccess from '@/views/result/success/locale/zh-CN';
-import localeError from '@/views/result/error/locale/zh-CN';
+import localeSuccess from '@/views/base/result/success/locale/zh-CN';
+import localeError from '@/views/base/result/error/locale/zh-CN';
 
-import locale403 from '@/views/exception/403/locale/zh-CN';
-import locale404 from '@/views/exception/404/locale/zh-CN';
-import locale500 from '@/views/exception/500/locale/zh-CN';
+import locale403 from '@/views/base/exception/403/locale/zh-CN';
+import locale404 from '@/views/base/exception/404/locale/zh-CN';
+import locale500 from '@/views/base/exception/500/locale/zh-CN';
 
-import localeUserInfo from '@/views/user/info/locale/zh-CN';
-import localeUserSetting from '@/views/user/setting/locale/zh-CN';
+import localeUserInfo from '@/views/base/user/info/locale/zh-CN';
+import localeUserSetting from '@/views/base/user/setting/locale/zh-CN';
 /** simple end */
 import localeSettings from './zh-CN/settings';
 
