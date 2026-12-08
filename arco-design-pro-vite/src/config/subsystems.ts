@@ -8,6 +8,7 @@
  * 导航栏切换器、菜单过滤都读取这份配置，不需要改其他文件。
  */
 import modelCenterLogo from '@/assets/model-center-logo.svg?url';
+import networkLogo from '@/assets/network-logo.svg?url';
 
 /** 未单独配置 logo 的子系统使用的默认 LOGO */
 export const DEFAULT_SUBSYSTEM_LOGO =
@@ -50,6 +51,15 @@ export const SUBSYSTEMS: SubsystemConfig[] = [
     prefix: '/model',
     home: '/model/plaza',
     order: 1,
+  },
+  {
+    id: 'network',
+    locale: 'subsystem.network',
+    icon: 'icon-cloud',
+    logo: networkLogo,
+    prefix: '/network',
+    home: '/network/plaza',
+    order: 2,
   },
 ];
 

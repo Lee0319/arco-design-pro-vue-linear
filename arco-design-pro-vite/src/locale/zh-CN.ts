@@ -15,6 +15,10 @@ import localeGroupForm from '@/views/base/form/group/locale/zh-CN';
 import localeBasicProfile from '@/views/base/profile/basic/locale/zh-CN';
 import localeModelPlaza from '@/views/model/plaza/locale/zh-CN';
 import localeModelInference from '@/views/model/inference/locale/zh-CN';
+import localeModelPlaceholder from '@/views/model/placeholder/locale/zh-CN';
+import localeNetworkPlaza from '@/views/network/plaza/locale/zh-CN';
+import localeNetworkInference from '@/views/network/inference/locale/zh-CN';
+import localeNetworkPlaceholder from '@/views/network/placeholder/locale/zh-CN';
 
 import localeDataAnalysis from '@/views/base/visualization/data-analysis/locale/zh-CN';
 import localeMultiDAnalysis from '@/views/base/visualization/multi-dimension-data-analysis/locale/zh-CN';
@@ -34,6 +38,7 @@ import localeSettings from './zh-CN/settings';
 export default {
   'subsystem.base': '基础页面模板',
   'subsystem.model': '模型开发平台',
+  'subsystem.network': '网络运维平台',
   'menu.dashboard': '仪表盘',
   'menu.server.dashboard': '仪表盘-服务端',
   'menu.server.workplace': '工作台-服务端',
@@ -63,6 +68,10 @@ export default {
   ...localeBasicProfile,
   ...localeModelPlaza,
   ...localeModelInference,
+  ...localeModelPlaceholder,
+  ...localeNetworkPlaza,
+  ...localeNetworkInference,
+  ...localeNetworkPlaceholder,
   ...localeDataAnalysis,
   ...localeMultiDAnalysis,
   ...localeSuccess,

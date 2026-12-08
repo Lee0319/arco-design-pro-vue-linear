@@ -15,6 +15,10 @@ import localeGroupForm from '@/views/base/form/group/locale/en-US';
 import localeBasicProfile from '@/views/base/profile/basic/locale/en-US';
 import localeModelPlaza from '@/views/model/plaza/locale/en-US';
 import localeModelInference from '@/views/model/inference/locale/en-US';
+import localeModelPlaceholder from '@/views/model/placeholder/locale/en-US';
+import localeNetworkPlaza from '@/views/network/plaza/locale/en-US';
+import localeNetworkInference from '@/views/network/inference/locale/en-US';
+import localeNetworkPlaceholder from '@/views/network/placeholder/locale/en-US';
 
 import localeDataAnalysis from '@/views/base/visualization/data-analysis/locale/en-US';
 import localeMultiDAnalysis from '@/views/base/visualization/multi-dimension-data-analysis/locale/en-US';
@@ -34,6 +38,7 @@ import localeSettings from './en-US/settings';
 export default {
   'subsystem.base': 'Base Page Template',
   'subsystem.model': 'Model Development Platform',
+  'subsystem.network': 'Network Operations Platform',
   'menu.dashboard': 'Dashboard',
   'menu.server.dashboard': 'Dashboard-Server',
   'menu.server.workplace': 'Workplace-Server',
@@ -63,6 +68,10 @@ export default {
   ...localeBasicProfile,
   ...localeModelPlaza,
   ...localeModelInference,
+  ...localeModelPlaceholder,
+  ...localeNetworkPlaza,
+  ...localeNetworkInference,
+  ...localeNetworkPlaceholder,
   ...localeDataAnalysis,
   ...localeMultiDAnalysis,
   ...localeSuccess,
