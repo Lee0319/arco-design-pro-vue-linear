@@ -66,7 +66,7 @@
             @search="handleCustomSearch"
           >
             <template #actions>
-              <a-button type="primary">
+              <a-button type="primary" @click="openCreateModal">
                 {{ $t('modelInference.create') }}
               </a-button>
             </template>
@@ -129,6 +129,70 @@
         </template>
       </div>
     </a-card>
+
+    <a-modal
+      v-model:visible="createVisible"
+      :title="$t('modelInference.create.title')"
+      :ok-text="$t('modelInference.create.confirm')"
+      :cancel-text="$t('modelInference.create.cancel')"
+      :width="640"
+      title-align="start"
+      unmount-on-close
+      @before-ok="handleCreateBeforeOk"
+      @cancel="resetCreateForm"
+    >
+      <a-form
+        ref="createFormRef"
+        :model="createFormModel"
+        :rules="createRules"
+        auto-label-width
+      >
+        <a-form-item
+          field="endpointName"
+          :label="$t('modelInference.create.name')"
+        >
+          <a-input
+            v-model="createFormModel.endpointName"
+            :placeholder="$t('modelInference.create.placeholder')"
+            :max-length="64"
+          />
+        </a-form-item>
+        <a-form-item
+          field="endpointSuffix"
+          :label="$t('modelInference.create.endpointId')"
+        >
+          <a-input
+            v-model="createFormModel.endpointSuffix"
+            :prepend="ENDPOINT_ID_PREFIX"
+            :placeholder="$t('modelInference.create.endpointSuffix')"
+            :max-length="32"
+          />
+        </a-form-item>
+        <a-form-item
+          field="service"
+          :label="$t('modelInference.create.service')"
+        >
+          <a-select
+            v-model="createFormModel.service"
+            :placeholder="$t('modelInference.create.servicePlaceholder')"
+            :options="serviceOptions"
+            allow-search
+          />
+        </a-form-item>
+        <a-form-item
+          field="description"
+          :label="$t('modelInference.create.description')"
+        >
+          <a-textarea
+            v-model="createFormModel.description"
+            :placeholder="$t('modelInference.create.placeholder')"
+            :max-length="200"
+            show-word-limit
+            :auto-size="{ minRows: 4, maxRows: 6 }"
+          />
+        </a-form-item>
+      </a-form>
+    </a-modal>
   </div>
 </template>
 
@@ -136,17 +200,21 @@
   import { computed, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
   import { TableColumnData } from '@arco-design/web-vue';
+  import type { FieldRule } from '@arco-design/web-vue';
   import type { QueryTabOption } from '@/components/business/types';
   import PageHeader from '@/components/business/page-header.vue';
   import RealtimeQuery from '@/components/business/realtime-query.vue';
+  import type { CustomServiceItem } from './mock';
   import { CUSTOM_SERVICE_LIST, PRESET_SERVICE_LIST } from './mock';
 
   const { t } = useI18n();
 
-  const activeTab = ref('preset');
+  const ENDPOINT_ID_PREFIX = 'ep_lnx80urlk_';
+
+  const activeTab = ref('custom');
   const tabOptions = computed<QueryTabOption[]>(() => [
-    { label: t('modelInference.tab.preset'), value: 'preset' },
     { label: t('modelInference.tab.custom'), value: 'custom' },
+    { label: t('modelInference.tab.preset'), value: 'preset' },
   ]);
   const presetKeyword = ref('');
   const customKeyword = ref('');
@@ -157,6 +225,83 @@
 
   const handleCustomSearch = (values: Record<string, any>) => {
     customKeyword.value = String(values.keyword ?? '');
+  };
+
+  const createdList = ref<CustomServiceItem[]>([]);
+
+  const createVisible = ref(false);
+  const createFormRef = ref();
+  const generateCreateFormModel = () => ({
+    endpointName: '',
+    endpointSuffix: '',
+    service: '',
+    description: '',
+  });
+  const createFormModel = ref(generateCreateFormModel());
+  const createRules: Record<string, FieldRule[]> = {
+    endpointName: [
+      { required: true, message: t('modelInference.create.required.name') },
+    ],
+    endpointSuffix: [
+      { required: true, message: t('modelInference.create.required.endpoint') },
+    ],
+    service: [
+      { required: true, message: t('modelInference.create.required.service') },
+    ],
+  };
+
+  const serviceOptions = computed(() => {
+    const names = new Set(
+      [...PRESET_SERVICE_LIST, ...CUSTOM_SERVICE_LIST].map(
+        (item) => item.service
+      )
+    );
+    return Array.from(names).map((name) => ({ label: name, value: name }));
+  });
+
+  const formatDateTime = (date: Date) => {
+    const pad = (n: number) => `${n}`.padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+      date.getDate()
+    )} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(
+      date.getSeconds()
+    )}`;
+  };
+
+  const resetCreateForm = () => {
+    createFormModel.value = generateCreateFormModel();
+    createFormRef.value?.resetFields();
+  };
+
+  const openCreateModal = () => {
+    resetCreateForm();
+    createVisible.value = true;
+  };
+
+  const handleCreateBeforeOk = async (done: (closed: boolean) => void) => {
+    const form = createFormRef.value;
+    if (!form) {
+      done(false);
+      return;
+    }
+    try {
+      await form.validate();
+    } catch (err) {
+      done(false);
+      return;
+    }
+    createdList.value.unshift({
+      id: `custom-${Date.now()}`,
+      endpointName: createFormModel.value.endpointName,
+      endpoint: `${ENDPOINT_ID_PREFIX}${createFormModel.value.endpointSuffix}`,
+      service: createFormModel.value.service,
+      status: 'normal',
+      billing: '按Token收费',
+      project: 'default',
+      createdAt: formatDateTime(new Date()),
+      creator: 'admin',
+    });
+    done(true);
   };
 
   const presetList = computed(() =>
@@ -171,7 +316,7 @@
   );
 
   const customList = computed(() =>
-    CUSTOM_SERVICE_LIST.filter((item) => {
+    [...createdList.value, ...CUSTOM_SERVICE_LIST].filter((item) => {
       const keyword = customKeyword.value.trim().toLowerCase();
       if (!keyword) return true;
       return (

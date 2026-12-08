@@ -2,7 +2,6 @@
   <div class="container">
     <a-card class="general-card detail-card" :bordered="false">
       <page-header :title="$t('modelPlaza.detailTitle')" />
-      <a-divider class="header-divider" />
 
       <template v-if="detail">
         <div class="hero">
@@ -119,14 +118,10 @@
     overflow-y: auto;
   }
 
-  // 页头下方的分割线：与卡片左右内边距抵消，做成通栏
-  .header-divider {
-    margin: 0 -20px 20px;
-  }
-
   .hero {
     display: flex;
     align-items: flex-start;
+    margin: 20px 0 0;
   }
 
   .hero-icon {
@@ -134,8 +129,8 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 60px;
+    height: 60px;
     border-radius: 12px;
     color: #fff;
     font-weight: 600;
@@ -164,8 +159,13 @@
     margin-top: 10px;
   }
 
-  .hero-tag {
-    border-radius: 2px;
+  // 与模型卡片能力标签保持一致；带 .arco-tag-checked 以压过暗色默认白字
+  .hero-tag.arco-tag-checked {
+    padding: 1px 4px;
+    border: 0;
+    border-radius: 4px;
+    color: rgb(var(--primary-6));
+    background-color: rgba(var(--primary-6), 0.1);
   }
 
   .hero-meta-text {
@@ -186,7 +186,7 @@
   }
 
   .detail-section {
-    margin-top: 32px;
+    margin: 40px 0 0;
   }
 
   .section-title {

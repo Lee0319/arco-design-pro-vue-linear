@@ -1,7 +1,7 @@
 <template>
   <div
     class="model-card"
-    :class="{ 'model-card-active': active }"
+    :class="{ 'model-card-active': showActions }"
     @click="$emit('open', item)"
   >
     <div class="model-card-header">
@@ -26,7 +26,7 @@
     <div class="model-desc">{{ item.description }}</div>
 
     <div class="model-footer">
-      <div v-if="!active" class="model-meta">
+      <div v-if="!showActions" class="model-meta">
         {{ metaText }}
       </div>
       <div v-else class="model-actions">
@@ -40,7 +40,11 @@
           <a-button type="primary" @click.stop="$emit('use', item)">
             {{ $t('modelPlaza.useNow') }}
           </a-button>
-          <a-dropdown trigger="click" position="br">
+          <a-dropdown
+            trigger="hover"
+            position="br"
+            @popup-visible-change="menuVisible = $event"
+          >
             <a-button
               type="primary"
               class="model-actions-more"
@@ -60,7 +64,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed } from 'vue';
+  import { computed, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
   import type { ModelItem } from '../mock';
 
@@ -76,6 +80,10 @@
   }>();
 
   const { t } = useI18n();
+
+  // 下拉菜单展开时鼠标已离开卡片，需继续显示操作区，否则菜单随按钮一起卸载
+  const menuVisible = ref(false);
+  const showActions = computed(() => props.active || menuVisible.value);
 
   // 来源 · 更新时间 · 版本数
   const metaText = computed(
@@ -128,7 +136,7 @@
     overflow: hidden;
     color: var(--color-text-1);
     font-weight: 600;
-    font-size: 16px;
+    font-size: 20px;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
@@ -137,12 +145,13 @@
     flex: none;
     height: 20px;
     margin-left: 8px;
-    padding: 0 6px;
-    border-radius: 2px;
-    background-color: rgb(var(--orange-2));
-    color: rgb(var(--orange-6));
+    padding: 1px 4px;
+    border: 0;
+    color: var(--color-white);
+    background-color: rgb(var(--orange-6));
+    border-radius: 4px;
     font-size: 12px;
-    line-height: 20px;
+    line-height: 18px;
   }
 
   .model-tags {
@@ -152,8 +161,13 @@
     margin-top: 16px;
   }
 
-  .model-tag {
-    border-radius: 2px;
+  // 能力标签：页内覆盖 Arco 默认灰底，带上 .arco-tag-checked 压过暗色默认白字
+  .model-tag.arco-tag-checked {
+    padding: 1px 4px;
+    border: 0;
+    border-radius: 4px;
+    color: rgb(var(--primary-6));
+    background-color: rgba(var(--primary-6), 0.1);
   }
 
   .model-desc {
@@ -193,6 +207,10 @@
 
   .model-actions-use {
     flex: 1;
+
+    :deep(.arco-btn:first-child) {
+      flex: 1;
+    }
   }
 
   .model-actions-more {

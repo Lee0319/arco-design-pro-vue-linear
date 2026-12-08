@@ -120,6 +120,19 @@ body::-webkit-scrollbar {
   border-radius: 8px;
 }
 
+// 单卡片页面：容器纵向撑满，唯一卡片吃掉剩余高度，
+// 内容不足时卡片背景也铺满内容区（多卡片页面不要加）
+.container.container-fill {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+
+  > .arco-card {
+    flex: 1;
+  }
+}
+
 // 侧栏菜单与页面容器共用一套滚动条：
 // 只写标准属性（细滚动条 + 轨道透明），不用 ::-webkit-scrollbar。
 // 一旦声明 webkit 伪元素，Chrome 会切回经典滚动条，那 6px 槽位由系统画成白色，改不掉。

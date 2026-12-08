@@ -1,6 +1,6 @@
 <template>
-  <div class="container">
-    <a-card class="general-card plaza-card" :bordered="false">
+  <div class="container container-fill">
+    <a-card class="general-card" :bordered="false">
       <page-header :title="$t('menu.model.plaza')" :show-back="false" />
 
       <realtime-query
@@ -97,17 +97,6 @@
 </script>
 
 <style scoped lang="less">
-  .container {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow-y: auto;
-  }
-
-  .plaza-card {
-    flex: 1;
-  }
-
   .plaza-empty {
     padding: 80px 0;
   }
