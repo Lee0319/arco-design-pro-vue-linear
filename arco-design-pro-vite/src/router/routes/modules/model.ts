@@ -20,6 +20,55 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
     },
   },
   {
+    path: '/model/overview',
+    name: 'ModelOverview',
+    component: DEFAULT_LAYOUT,
+    meta: {
+      locale: 'menu.model.overview',
+      icon: 'icon-dashboard',
+      hideChildrenInMenu: true,
+      requiresAuth: true,
+      order: -1,
+    },
+    children: [
+      {
+        path: '',
+        name: 'ModelOverviewPage',
+        component: () => import('@/views/model/overview/index.vue'),
+        meta: {
+          requiresAuth: true,
+          roles: ['*'],
+          activeMenu: 'ModelOverview',
+        },
+      },
+    ],
+  },
+  {
+    path: '/model/monitor-center',
+    name: 'ModelMonitorCenter',
+    component: DEFAULT_LAYOUT,
+    meta: {
+      locale: 'menu.model.monitorCenter',
+      icon: 'icon-desktop',
+      // 单页面菜单：不展开子级，直接作为一级菜单项
+      hideChildrenInMenu: true,
+      requiresAuth: true,
+      order: 0,
+    },
+    children: [
+      {
+        path: '',
+        name: 'ModelMonitorCenterPage',
+        component: () => import('@/views/model/monitor-center/index.vue'),
+        meta: {
+          requiresAuth: true,
+          roles: ['*'],
+          activeMenu: 'ModelMonitorCenter',
+        },
+      },
+    ],
+  },
+  {
     path: '/model/plaza',
     name: 'ModelPlaza',
     component: DEFAULT_LAYOUT,
@@ -29,7 +78,7 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
       // 单页面菜单：不展开子级，直接作为一级菜单项
       hideChildrenInMenu: true,
       requiresAuth: true,
-      order: 0,
+      order: 1,
     },
     children: [
       {
@@ -66,7 +115,7 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
       // 单页面菜单：不展开子级，直接作为一级菜单项
       hideChildrenInMenu: true,
       requiresAuth: true,
-      order: 1,
+      order: 2,
     },
     children: [
       {
@@ -91,7 +140,7 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
       icon: 'icon-experiment',
       hideChildrenInMenu: true,
       requiresAuth: true,
-      order: 2,
+      order: 3,
     },
     children: [
       {
@@ -115,7 +164,7 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
       icon: 'icon-tool',
       hideChildrenInMenu: true,
       requiresAuth: true,
-      order: 3,
+      order: 4,
     },
     children: [
       {
@@ -139,7 +188,7 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
       icon: 'icon-storage',
       hideChildrenInMenu: true,
       requiresAuth: true,
-      order: 4,
+      order: 5,
     },
     children: [
       {
@@ -163,7 +212,7 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
       icon: 'icon-file',
       hideChildrenInMenu: true,
       requiresAuth: true,
-      order: 5,
+      order: 6,
     },
     children: [
       {
@@ -187,7 +236,7 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
       icon: 'icon-folder',
       hideChildrenInMenu: true,
       requiresAuth: true,
-      order: 6,
+      order: 7,
     },
     children: [
       {
@@ -211,7 +260,7 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
       icon: 'icon-notification',
       hideChildrenInMenu: true,
       requiresAuth: true,
-      order: 7,
+      order: 8,
     },
     children: [
       {
@@ -235,7 +284,7 @@ const MODEL_ROUTES: AppRouteRecordRaw[] = [
       icon: 'icon-bar-chart',
       hideChildrenInMenu: true,
       requiresAuth: true,
-      order: 8,
+      order: 9,
     },
     children: [
       {

@@ -4,6 +4,7 @@
       class="page-header"
       :class="{ 'page-header-centered-extra': centerExtra }"
       :title="title"
+      :subtitle="subtitle"
       :show-back="showBack"
       @back="handleBack"
     >
@@ -37,6 +38,8 @@
   withDefaults(
     defineProps<{
       title?: string;
+      // 标题右侧的说明文案（Arco page-header 自带的 subtitle 位）
+      subtitle?: string;
       // 是否展示返回按钮
       showBack?: boolean;
       // extra 内容是否在页头水平居中（如步骤条）
@@ -50,6 +53,7 @@
     }>(),
     {
       title: '',
+      subtitle: '',
       showBack: true,
       centerExtra: false,
       tabOptions: () => [],

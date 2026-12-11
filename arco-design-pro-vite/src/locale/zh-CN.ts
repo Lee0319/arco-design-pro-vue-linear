@@ -13,6 +13,8 @@ import localeStepForm from '@/views/base/form/step/locale/zh-CN';
 import localeGroupForm from '@/views/base/form/group/locale/zh-CN';
 
 import localeBasicProfile from '@/views/base/profile/basic/locale/zh-CN';
+import localeModelOverview from '@/views/model/overview/locale/zh-CN';
+import localeModelMonitorCenter from '@/views/model/monitor-center/locale/zh-CN';
 import localeModelPlaza from '@/views/model/plaza/locale/zh-CN';
 import localeModelInference from '@/views/model/inference/locale/zh-CN';
 import localeModelPlaceholder from '@/views/model/placeholder/locale/zh-CN';
@@ -66,6 +68,8 @@ export default {
   ...localeStepForm,
   ...localeGroupForm,
   ...localeBasicProfile,
+  ...localeModelOverview,
+  ...localeModelMonitorCenter,
   ...localeModelPlaza,
   ...localeModelInference,
   ...localeModelPlaceholder,
