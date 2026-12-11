@@ -1,4 +1,5 @@
 import localeMessageBox from '@/components/message-box/locale/zh-CN';
+import localeTableToolbar from '@/components/business/locale/zh-CN';
 import localeLogin from '@/views/base/login/locale/zh-CN';
 
 import localeWorkplace from '@/views/base/dashboard/workplace/locale/zh-CN';
@@ -58,6 +59,7 @@ export default {
   'navbar.action.locale': '切换为中文',
   ...localeSettings,
   ...localeMessageBox,
+  ...localeTableToolbar,
   ...localeLogin,
   ...localeWorkplace,
   /** simple */

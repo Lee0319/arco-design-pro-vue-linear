@@ -1,6 +1,7 @@
 <template>
   <div class="container">
-    <a-space direction="vertical" fill :size="16">
+    <!-- 骨架取自 /list/search-table：container → 单张 general-card → 页头 + 筛选 + 表格 -->
+    <a-card class="general-card">
       <page-header
         :title="t('modelMonitor.title')"
         :subtitle="t('modelMonitor.desc')"
@@ -18,121 +19,112 @@
         :filters="filterFields"
         @search="handleSearch"
         @update:tab="handleWindowChange"
-      >
-        <template #actions>
-          <a-space :size="8" align="center">
-            <a-switch v-model="followLatest" />
-            <span>{{ t('modelMonitor.followLatest') }}</span>
-          </a-space>
-        </template>
-      </realtime-query>
+      />
 
-      <a-space direction="vertical" fill :size="12">
-        <a-row align="center" justify="space-between">
-          <a-typography-title :heading="5">
-            {{ t('modelMonitor.section.metrics') }}
-          </a-typography-title>
-          <a-typography-text type="secondary">
-            <icon-clock-circle />
-            &#160;{{ t('modelMonitor.updatedAt', { time: updatedAt }) }}
-          </a-typography-text>
-        </a-row>
-
-        <a-grid :cols="24" :col-gap="12" :row-gap="12">
-          <a-grid-item
-            v-for="item in metrics"
-            :key="item.key"
-            :span="{ xs: 24, sm: 12, md: 8, lg: 6, xl: 3 }"
-          >
-            <metric-card v-bind="item" />
-          </a-grid-item>
-        </a-grid>
-      </a-space>
-
-      <a-card class="general-card">
-        <template #title>
-          <a-space :size="8" align="center">
-            <icon-apps />
-            <span>{{ t('modelMonitor.service.title') }}</span>
-            <a-tag color="green" size="small">
-              {{ t('modelMonitor.service.running', { count: rows.length }) }}
-            </a-tag>
-          </a-space>
-        </template>
-        <template #extra>
-          <a-space :size="4">
-            <a-tooltip :content="t('modelMonitor.action.refresh')">
-              <a-button type="text" size="small" @click="refresh">
-                <template #icon>
-                  <icon-refresh />
-                </template>
-              </a-button>
-            </a-tooltip>
-            <a-popover trigger="click" position="br">
-              <a-tooltip :content="t('modelMonitor.action.columns')">
-                <a-button type="text" size="small">
-                  <template #icon>
-                    <icon-settings />
-                  </template>
-                </a-button>
-              </a-tooltip>
-              <template #content>
-                <a-checkbox-group
-                  v-model="visibleColumns"
-                  direction="vertical"
-                  :options="columnOptions"
-                />
-              </template>
-            </a-popover>
-          </a-space>
-        </template>
-
-        <a-table
-          row-key="key"
-          :loading="loading"
-          :columns="columns"
-          :data="rows"
-          :bordered="false"
-          :pagination="pagination"
-          :scroll="{ x: 1180 }"
-          @sort-change="handleSortChange"
-        >
-          <template #name="{ record }">
-            <a-space direction="vertical" :size="2">
-              <a-typography-text bold>{{ record.name }}</a-typography-text>
+      <a-space direction="vertical" fill :size="16">
+        <!-- 运行指标：卡片网格模块借用 /dashboard/workplace -->
+        <a-space direction="vertical" fill :size="12">
+          <a-row align="center" justify="space-between">
+            <a-typography-text bold>
+              {{ t('modelMonitor.section.metrics') }}
+            </a-typography-text>
+            <a-space :size="16" align="center">
+              <a-space :size="8" align="center">
+                <a-switch v-model="followLatest" />
+                <a-typography-text type="secondary">
+                  {{ t('modelMonitor.followLatest') }}
+                </a-typography-text>
+              </a-space>
               <a-typography-text type="secondary">
-                {{ record.runtime }}
+                <icon-clock-circle />
+                &#160;{{ t('modelMonitor.updatedAt', { time: updatedAt }) }}
               </a-typography-text>
             </a-space>
-          </template>
-          <template #status="{ record }">
-            <a-badge
-              :status="record.status === 'running' ? 'success' : 'danger'"
-              :text="t(`modelMonitor.status.${record.status}`)"
-            />
-          </template>
-          <template #health="{ record }">
-            <a-badge
-              :status="record.health === 'healthy' ? 'success' : 'warning'"
-              :text="`${t(`modelMonitor.health.${record.health}`)} · ${duration(record.latency)}`"
-            />
-          </template>
-          <template #replicas="{ record }">
-            {{ record.readyReplicas }}/{{ record.totalReplicas }}
-          </template>
-          <template #reqPerSec="{ record }">{{ record.reqPerSec }}</template>
-          <template #ttft="{ record }">
-            {{ duration(record.ttftP95) }}
-          </template>
-          <template #running="{ record }">
-            {{ record.running }} / {{ record.waiting }}
-          </template>
-          <template #kvCache="{ record }">
-            <a-progress :percent="record.kvCache" size="small" />
-          </template>
-        </a-table>
-      </a-card>
-    </a-space>
+          </a-row>
+
+          <a-grid :cols="24" :col-gap="12" :row-gap="12">
+            <a-grid-item
+              v-for="item in metrics"
+              :key="item.key"
+              :span="{ xs: 24, sm: 12, md: 8, lg: 6, xl: 6, xxl: 3 }"
+            >
+              <metric-card v-bind="item" />
+            </a-grid-item>
+          </a-grid>
+        </a-space>
+
+        <!-- 服务清单 -->
+        <div>
+          <table-toolbar
+            v-model:size="size"
+            :columns="columnSettingList"
+            @refresh="refresh"
+            @toggle-column="handleToggleColumn"
+            @sort-column="handleColumnSort"
+          >
+            <template #title>
+              <a-space :size="8" align="center">
+                <icon-apps />
+                {{ t('modelMonitor.service.title') }}
+                <a-tag color="green" size="small">
+                  {{
+                    t('modelMonitor.service.running', { count: rows.length })
+                  }}
+                </a-tag>
+              </a-space>
+            </template>
+          </table-toolbar>
+
+          <a-table
+            row-key="key"
+            :loading="loading"
+            :columns="columns"
+            :data="rows"
+            :bordered="false"
+            :size="size"
+            :pagination="pagination"
+            :scroll="{ x: 1180 }"
+            @sort-change="handleSortChange"
+          >
+            <template #name="{ record }">
+              <a-space direction="vertical" :size="2">
+                <a-typography-text bold>{{ record.name }}</a-typography-text>
+                <a-typography-text type="secondary" ellipsis>
+                  {{ record.runtime }}
+                </a-typography-text>
+              </a-space>
+            </template>
+            <template #status="{ record }">
+              <a-badge
+                :status="record.status === 'running' ? 'success' : 'danger'"
+                :text="t(`modelMonitor.status.${record.status}`)"
+              />
+            </template>
+            <template #health="{ record }">
+              <a-badge
+                :status="record.health === 'healthy' ? 'success' : 'warning'"
+                :text="`${t(
+                  `modelMonitor.health.${record.health}`
+                )} · ${duration(record.latency)}`"
+              />
+            </template>
+            <template #replicas="{ record }">
+              {{ record.readyReplicas }}/{{ record.totalReplicas }}
+            </template>
+            <template #reqPerSec="{ record }">{{ record.reqPerSec }}</template>
+            <template #ttft="{ record }">
+              {{ duration(record.ttftP95) }}
+            </template>
+            <template #running="{ record }">
+              {{ record.running }} / {{ record.waiting }}
+            </template>
+            <template #kvCache="{ record }">
+              <a-progress :percent="record.kvCache" size="small" />
+            </template>
+          </a-table>
+        </div>
+      </a-space>
+    </a-card>
   </div>
 </template>
 
@@ -142,6 +134,7 @@
   import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
   import PageHeader from '@/components/business/page-header.vue';
   import RealtimeQuery from '@/components/business/realtime-query.vue';
+  import TableToolbar from '@/components/business/table-toolbar.vue';
   import type { QueryFilterField } from '@/components/business/types';
   import MetricCard from './components/metric-card.vue';
   import {
@@ -152,9 +145,13 @@
     ServiceRow,
   } from './mock';
 
+  type Column = TableColumnData & { checked?: boolean };
+  type SizeProps = 'mini' | 'small' | 'medium' | 'large';
+
   const { t } = useI18n();
 
   const loading = ref(false);
+  const size = ref<SizeProps>('medium');
   const followLatest = ref(true);
   // 时间粒度：与实时查询的切换组联动
   const activeWindow = ref('1h');
@@ -250,81 +247,110 @@
     return list;
   });
 
-  const columnOptions = computed(() =>
-    [
-      { key: 'name', title: t('modelMonitor.table.service') },
-      { key: 'status', title: t('modelMonitor.table.status') },
-      { key: 'health', title: t('modelMonitor.table.health') },
-      { key: 'readyReplicas', title: t('modelMonitor.table.replicas') },
-      { key: 'reqPerSec', title: t('modelMonitor.table.reqPerSec') },
-      { key: 'ttftP95', title: t('modelMonitor.table.ttft') },
-      { key: 'running', title: t('modelMonitor.table.running') },
-      { key: 'kvCache', title: t('modelMonitor.table.kvCache') },
-    ].map((item) => ({ label: item.title, value: item.key }))
-  );
+  // 列顺序固定为 dataIndex 序列，列设置拖拽只调整这个序列
+  const columnOrder = ref<string[]>([
+    'name',
+    'status',
+    'health',
+    'readyReplicas',
+    'reqPerSec',
+    'ttftP95',
+    'running',
+    'kvCache',
+  ]);
 
-  const visibleColumns = ref<string[]>(
-    columnOptions.value.map((item) => String(item.value))
-  );
+  const visibleColumns = ref<string[]>([...columnOrder.value]);
+
+  const columnDefs = computed<Record<string, TableColumnData>>(() => ({
+    name: {
+      title: t('modelMonitor.table.service'),
+      dataIndex: 'name',
+      slotName: 'name',
+      width: 280,
+    },
+    status: {
+      title: t('modelMonitor.table.status'),
+      dataIndex: 'status',
+      slotName: 'status',
+      width: 110,
+      sortable: { sortDirections: ['ascend', 'descend'] },
+    },
+    health: {
+      title: t('modelMonitor.table.health'),
+      dataIndex: 'health',
+      slotName: 'health',
+      width: 190,
+    },
+    readyReplicas: {
+      title: t('modelMonitor.table.replicas'),
+      dataIndex: 'readyReplicas',
+      slotName: 'replicas',
+      width: 100,
+      sortable: { sortDirections: ['ascend', 'descend'] },
+    },
+    reqPerSec: {
+      title: t('modelMonitor.table.reqPerSec'),
+      dataIndex: 'reqPerSec',
+      slotName: 'reqPerSec',
+      width: 110,
+      sortable: { sortDirections: ['ascend', 'descend'] },
+    },
+    ttftP95: {
+      title: t('modelMonitor.table.ttft'),
+      dataIndex: 'ttftP95',
+      slotName: 'ttft',
+      width: 140,
+      sortable: { sortDirections: ['ascend', 'descend'] },
+    },
+    running: {
+      title: t('modelMonitor.table.running'),
+      dataIndex: 'running',
+      slotName: 'running',
+      width: 190,
+      sortable: { sortDirections: ['ascend', 'descend'] },
+    },
+    kvCache: {
+      title: t('modelMonitor.table.kvCache'),
+      dataIndex: 'kvCache',
+      slotName: 'kvCache',
+      width: 230,
+      sortable: { sortDirections: ['ascend', 'descend'] },
+    },
+  }));
 
   const columns = computed<TableColumnData[]>(() =>
-    [
-      {
-        title: t('modelMonitor.table.service'),
-        dataIndex: 'name',
-        slotName: 'name',
-        width: 280,
-      },
-      {
-        title: t('modelMonitor.table.status'),
-        dataIndex: 'status',
-        slotName: 'status',
-        width: 110,
-        sortable: { sortDirections: ['ascend', 'descend'] },
-      },
-      {
-        title: t('modelMonitor.table.health'),
-        dataIndex: 'health',
-        slotName: 'health',
-        width: 190,
-      },
-      {
-        title: t('modelMonitor.table.replicas'),
-        dataIndex: 'readyReplicas',
-        slotName: 'replicas',
-        width: 100,
-        sortable: { sortDirections: ['ascend', 'descend'] },
-      },
-      {
-        title: t('modelMonitor.table.reqPerSec'),
-        dataIndex: 'reqPerSec',
-        slotName: 'reqPerSec',
-        width: 110,
-        sortable: { sortDirections: ['ascend', 'descend'] },
-      },
-      {
-        title: t('modelMonitor.table.ttft'),
-        dataIndex: 'ttftP95',
-        slotName: 'ttft',
-        width: 140,
-        sortable: { sortDirections: ['ascend', 'descend'] },
-      },
-      {
-        title: t('modelMonitor.table.running'),
-        dataIndex: 'running',
-        slotName: 'running',
-        width: 190,
-        sortable: { sortDirections: ['ascend', 'descend'] },
-      },
-      {
-        title: t('modelMonitor.table.kvCache'),
-        dataIndex: 'kvCache',
-        slotName: 'kvCache',
-        width: 230,
-        sortable: { sortDirections: ['ascend', 'descend'] },
-      },
-    ].filter((column) => visibleColumns.value.includes(String(column.dataIndex)))
+    columnOrder.value
+      .map((key) => columnDefs.value[key])
+      .filter((column) => visibleColumns.value.includes(column.dataIndex))
   );
+
+  // 列设置面板：顺序与可见状态由页面持有
+  const columnSettingList = computed<Column[]>(() =>
+    columnOrder.value.map((key) => ({
+      ...columnDefs.value[key],
+      checked: visibleColumns.value.includes(key),
+    }))
+  );
+
+  const handleToggleColumn = (payload: {
+    column: Column;
+    checked: boolean;
+  }) => {
+    const key = String(payload.column.dataIndex);
+    visibleColumns.value = payload.checked
+      ? [...visibleColumns.value, key]
+      : visibleColumns.value.filter((item) => item !== key);
+  };
+
+  const handleColumnSort = (payload: {
+    oldIndex: number;
+    newIndex: number;
+  }) => {
+    const next = [...columnOrder.value];
+    const [moved] = next.splice(payload.oldIndex, 1);
+    next.splice(payload.newIndex, 0, moved);
+    columnOrder.value = next;
+  };
 
   const pagination = computed(() => ({
     total: rows.value.length,

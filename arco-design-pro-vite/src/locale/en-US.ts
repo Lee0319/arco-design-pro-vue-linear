@@ -1,4 +1,5 @@
 import localeMessageBox from '@/components/message-box/locale/en-US';
+import localeTableToolbar from '@/components/business/locale/en-US';
 import localeLogin from '@/views/base/login/locale/en-US';
 
 import localeWorkplace from '@/views/base/dashboard/workplace/locale/en-US';
@@ -58,6 +59,7 @@ export default {
   'navbar.action.locale': 'Switch to English',
   ...localeSettings,
   ...localeMessageBox,
+  ...localeTableToolbar,
   ...localeLogin,
   ...localeWorkplace,
   /** simple */

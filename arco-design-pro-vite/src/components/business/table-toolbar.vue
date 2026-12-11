@@ -1,82 +1,70 @@
 <template>
-  <!-- 表格工具栏：左侧数据总量，右侧按钮区为插槽，不传时沿用默认按钮 -->
+  <!-- 表格工具栏：左侧标题（默认「表格标题」），右侧固定刷新/密度/列设置三个图标，业务按钮走 #actions -->
   <div class="table-toolbar">
-    <span class="toolbar-total">
-      {{ $t('searchTable.operation.total', { total }) }}
+    <span class="toolbar-title">
+      <slot name="title">
+        {{ $t('tableToolbar.title') }}
+      </slot>
     </span>
     <a-space class="toolbar-actions">
-      <slot name="actions">
-        <a-upload action="/">
-          <template #upload-button>
-            <a-button>
-              {{ $t('searchTable.operation.import') }}
-            </a-button>
-          </template>
-        </a-upload>
-        <a-button type="primary" @click="emit('create')">
-          <template #icon>
-            <icon-plus />
-          </template>
-          {{ $t('searchTable.operation.create') }}
-        </a-button>
-        <a-tooltip :content="$t('searchTable.actions.refresh')">
-          <div class="action-icon" @click="emit('refresh')"
-            ><icon-refresh size="18"
-          /></div>
+      <slot name="actions" />
+      <a-tooltip :content="$t('searchTable.actions.refresh')">
+        <div class="action-icon" @click="emit('refresh')"
+          ><icon-refresh size="18"
+        /></div>
+      </a-tooltip>
+      <a-dropdown @select="handleSelectDensity">
+        <a-tooltip :content="$t('searchTable.actions.density')">
+          <div class="action-icon"><icon-line-height size="18" /></div>
         </a-tooltip>
-        <a-dropdown @select="handleSelectDensity">
-          <a-tooltip :content="$t('searchTable.actions.density')">
-            <div class="action-icon"><icon-line-height size="18" /></div>
-          </a-tooltip>
-          <template #content>
-            <a-doption
-              v-for="item in densityList"
-              :key="item.value"
-              :value="item.value"
-              :class="{ active: item.value === size }"
-            >
-              <span>{{ item.name }}</span>
-            </a-doption>
-          </template>
-        </a-dropdown>
-        <a-tooltip :content="$t('searchTable.actions.columnSetting')">
-          <a-popover
-            trigger="click"
-            position="bl"
-            @popup-visible-change="popupVisibleChange"
+        <template #content>
+          <a-doption
+            v-for="item in densityList"
+            :key="item.value"
+            :value="item.value"
+            :class="{ active: item.value === size }"
           >
-            <div class="action-icon"><icon-settings size="18" /></div>
-            <template #content>
-              <!-- 面板由弹层懒挂载，用 vnode 的 mounted 钩子初始化拖拽，避免 ref 尚未就绪 -->
+            <span>{{ item.name }}</span>
+          </a-doption>
+        </template>
+      </a-dropdown>
+      <a-tooltip :content="$t('searchTable.actions.columnSetting')">
+        <a-popover
+          trigger="click"
+          position="bl"
+          @popup-visible-change="popupVisibleChange"
+        >
+          <div class="action-icon"><icon-settings size="18" /></div>
+          <template #content>
+            <!-- 面板由弹层懒挂载，用 vnode 的 mounted 钩子初始化拖拽，避免 ref 尚未就绪 -->
+            <div
+              ref="settingRef"
+              class="table-setting"
+              @vue:mounted="initSortable"
+            >
               <div
-                ref="settingRef"
-                class="table-setting"
-                @vue:mounted="initSortable"
+                v-for="(item, index) in columns"
+                :key="item.dataIndex"
+                class="setting"
               >
-                <div
-                  v-for="(item, index) in columns"
-                  :key="item.dataIndex"
-                  class="setting"
-                >
-                  <div style="margin-right: 4px; cursor: move">
-                    <icon-drag-arrow />
-                  </div>
-                  <div>
-                    <a-checkbox
-                      :model-value="Boolean(item.checked)"
-                      @change="handleToggleColumn(item, index, $event)"
-                    >
-                    </a-checkbox>
-                  </div>
-                  <div class="title">
-                    {{ item.title === '#' ? '序列号' : item.title }}
-                  </div>
+                <div style="margin-right: 4px; cursor: move">
+                  <icon-drag-arrow />
+                </div>
+                <div>
+                  <a-checkbox
+                    :model-value="Boolean(item.checked)"
+                    @change="handleToggleColumn(item, index, $event)"
+                  >
+                  </a-checkbox>
+                </div>
+                <div class="title">
+                  {{ item.title === '#' ? '序列号' : item.title }}
                 </div>
               </div>
-            </template>
-          </a-popover>
-        </a-tooltip>
-      </slot>
+            </div>
+          </template>
+        </a-popover>
+      </a-tooltip>
     </a-space>
   </div>
 </template>
@@ -92,15 +80,12 @@
 
   withDefaults(
     defineProps<{
-      // 数据总量：由页面传入，渲染在工具栏左侧
-      total?: number;
       // 表格密度：由页面持有，密度菜单只负责切换
       size?: SizeProps;
       // 列设置列表：由页面把当前列配置传进来
       columns?: Column[];
     }>(),
     {
-      total: 0,
       size: 'medium',
       columns: () => [],
     }
@@ -108,7 +93,6 @@
 
   const emit = defineEmits<{
     (e: 'refresh'): void;
-    (e: 'create'): void;
     (e: 'update:size', value: SizeProps): void;
     // 列显示切换与拖拽排序仍由页面处理数据
     (
@@ -188,8 +172,8 @@
     margin-bottom: 20px;
   }
 
-  // 左侧数据总量文案
-  .toolbar-total {
+  // 左侧标题文案
+  .toolbar-title {
     color: var(--color-text-2);
     font-size: 16px;
     font-weight: 500;

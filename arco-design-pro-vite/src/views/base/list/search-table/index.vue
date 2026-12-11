@@ -7,13 +7,30 @@
       <!-- 表格工具栏：总量与按钮区，按钮区可通过 #actions 插槽自定义 -->
       <table-toolbar
         v-model:size="size"
-        :total="pagination.total"
         :columns="showColumns"
         @refresh="search"
-        @create="openCreateDrawer"
         @toggle-column="handleChange"
         @sort-column="handleColumnSort"
-      />
+      >
+        <template #title>
+          {{ $t('searchTable.operation.total', { total: pagination.total }) }}
+        </template>
+        <template #actions>
+          <a-upload action="/">
+            <template #upload-button>
+              <a-button>
+                {{ $t('searchTable.operation.import') }}
+              </a-button>
+            </template>
+          </a-upload>
+          <a-button type="primary" @click="openCreateDrawer">
+            <template #icon>
+              <icon-plus />
+            </template>
+            {{ $t('searchTable.operation.create') }}
+          </a-button>
+        </template>
+      </table-toolbar>
       <a-table
         row-key="id"
         :loading="loading"
