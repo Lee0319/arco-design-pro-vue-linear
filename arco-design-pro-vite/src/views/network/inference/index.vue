@@ -405,8 +405,8 @@
   .container {
     .cell-link {
       color: rgb(var(--primary-6));
-      cursor: pointer;
       line-height: 20px;
+      cursor: pointer;
     }
 
     .cell-stack {

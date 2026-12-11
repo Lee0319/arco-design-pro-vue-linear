@@ -37,7 +37,9 @@
         </div>
 
         <section class="detail-section">
-          <h3 class="section-title">{{ $t('modelPlaza.section.capability') }}</h3>
+          <h3 class="section-title">{{
+            $t('modelPlaza.section.capability')
+          }}</h3>
           <info-list :items="capabilityItems" />
         </section>
 
@@ -131,10 +133,10 @@
     justify-content: center;
     width: 60px;
     height: 60px;
-    border-radius: 12px;
-    color: #fff;
+    color: var(--color-white);
     font-weight: 600;
     font-size: 22px;
+    border-radius: 12px;
   }
 
   .hero-main {
@@ -154,18 +156,18 @@
   .hero-meta {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 8px;
+    align-items: center;
     margin-top: 10px;
   }
 
   // 与模型卡片能力标签保持一致；带 .arco-tag-checked 以压过暗色默认白字
   .hero-tag.arco-tag-checked {
     padding: 1px 4px;
-    border: 0;
-    border-radius: 4px;
     color: rgb(var(--primary-6));
     background-color: rgba(var(--primary-6), 0.1);
+    border: 0;
+    border-radius: 4px;
   }
 
   .hero-meta-text {

@@ -32,6 +32,8 @@
 
     .banner {
       width: 550px;
+      // 登录页品牌背景渐变，两个色值在主题里没有等价 token，保留原值
+      /* stylelint-disable-next-line color-no-hex */
       background: linear-gradient(163.85deg, #1d2129 0%, #00308f 100%);
     }
 

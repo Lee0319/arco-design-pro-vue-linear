@@ -9,7 +9,9 @@
         {{ item.initial }}
       </span>
       <span class="model-name">{{ item.name }}</span>
-      <span v-if="item.hot" class="model-hot">{{ $t('networkPlaza.hot') }}</span>
+      <span v-if="item.hot" class="model-hot">{{
+        $t('networkPlaza.hot')
+      }}</span>
     </div>
 
     <div class="model-tags">
@@ -36,28 +38,26 @@
         >
           {{ $t('networkPlaza.viewDetail') }}
         </a-button>
-        <a-button-group class="model-actions-use">
-          <a-button type="primary" @click.stop="$emit('use', item)">
-            {{ $t('networkPlaza.useNow') }}
+        <a-button
+          type="primary"
+          class="model-actions-use"
+          @click.stop="$emit('use', item)"
+        >
+          {{ $t('networkPlaza.useNow') }}
+        </a-button>
+        <a-dropdown
+          trigger="hover"
+          position="br"
+          @popup-visible-change="menuVisible = $event"
+        >
+          <a-button type="primary" class="model-actions-more" @click.stop>
+            <icon-down />
           </a-button>
-          <a-dropdown
-            trigger="hover"
-            position="br"
-            @popup-visible-change="menuVisible = $event"
-          >
-            <a-button
-              type="primary"
-              class="model-actions-more"
-              @click.stop
-            >
-              <icon-down />
-            </a-button>
-            <template #content>
-              <a-doption>{{ $t('networkPlaza.apiDoc') }}</a-doption>
-              <a-doption>{{ $t('networkPlaza.addToFavorite') }}</a-doption>
-            </template>
-          </a-dropdown>
-        </a-button-group>
+          <template #content>
+            <a-doption>{{ $t('networkPlaza.apiDoc') }}</a-doption>
+            <a-doption>{{ $t('networkPlaza.addToFavorite') }}</a-doption>
+          </template>
+        </a-dropdown>
       </div>
     </div>
   </div>
@@ -126,10 +126,10 @@
     width: 40px;
     height: 40px;
     margin-right: 12px;
-    border-radius: 10px;
-    color: #fff;
+    color: var(--color-white);
     font-weight: 600;
     font-size: 18px;
+    border-radius: 10px;
   }
 
   .model-name {
@@ -146,12 +146,12 @@
     height: 20px;
     margin-left: 8px;
     padding: 1px 4px;
-    border: 0;
     color: var(--color-white);
-    background-color: rgb(var(--orange-6));
-    border-radius: 4px;
     font-size: 12px;
     line-height: 18px;
+    background-color: rgb(var(--orange-6));
+    border: 0;
+    border-radius: 4px;
   }
 
   .model-tags {
@@ -164,10 +164,10 @@
   // 能力标签：页内覆盖 Arco 默认灰底，带上 .arco-tag-checked 压过暗色默认白字
   .model-tag.arco-tag-checked {
     padding: 1px 4px;
-    border: 0;
-    border-radius: 4px;
     color: rgb(var(--primary-6));
     background-color: rgba(var(--primary-6), 0.1);
+    border: 0;
+    border-radius: 4px;
   }
 
   .model-desc {
@@ -188,12 +188,12 @@
   }
 
   .model-meta {
+    overflow: hidden;
     color: var(--color-text-3);
     font-size: 12px;
     line-height: 32px;
     white-space: nowrap;
     text-overflow: ellipsis;
-    overflow: hidden;
   }
 
   .model-actions {
@@ -207,20 +207,9 @@
 
   .model-actions-use {
     flex: 1;
-
-    :deep(.arco-btn:first-child) {
-      flex: 1;
-    }
   }
 
   .model-actions-more {
     padding: 0 8px;
-  }
-
-  // 主按钮组里的次要按钮拉开一点视觉分隔
-  :deep(.arco-btn-group) {
-    .arco-btn + .arco-btn {
-      border-left: 1px solid rgb(var(--primary-5));
-    }
   }
 </style>

@@ -58,8 +58,8 @@
     align-items: center;
     justify-content: space-between;
     min-height: 56px;
-    border-bottom: 1px solid var(--color-border-2);
     font-size: 14px;
+    border-bottom: 1px solid var(--color-border-2);
   }
 
   .info-label {

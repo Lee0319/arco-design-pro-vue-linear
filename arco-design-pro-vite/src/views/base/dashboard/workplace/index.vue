@@ -109,7 +109,7 @@
       &:hover {
         .icon {
           color: rgb(var(--arcoblue-6));
-          background-color: #e8f3ff;
+          background-color: rgb(var(--arcoblue-1));
         }
         .text {
           color: rgb(var(--arcoblue-6));

@@ -145,7 +145,7 @@
     width: 32px;
     height: 32px;
     line-height: 32px;
-    background-color: #e8f3ff;
+    background-color: rgb(var(--arcoblue-1));
     .arco-icon-camera {
       margin-top: 8px;
       color: rgb(var(--arcoblue-6));

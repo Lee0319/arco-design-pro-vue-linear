@@ -119,6 +119,8 @@
       label: t('searchTable.form.contentType'),
       type: 'select',
       options: contentTypeOptions.value,
+      // 内容体裁支持多选
+      multiple: true,
     },
     {
       key: 'filterType',
