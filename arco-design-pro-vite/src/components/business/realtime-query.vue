@@ -177,20 +177,23 @@
 <script lang="ts" setup>
   import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
   import { useI18n } from 'vue-i18n';
-  import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
   import Sortable from 'sortablejs';
   import usePolicyOptions from '@/hooks/use-policy-options';
-  import type { QueryFilterField, QueryTabOption } from './types';
+  import type {
+    ColumnTogglePayload,
+    QueryFilterField,
+    QueryTabOption,
+    ToolbarColumn,
+  } from './types';
 
   type SizeProps = 'mini' | 'small' | 'medium' | 'large';
-  type Column = TableColumnData & { checked?: boolean | string | number };
 
   const props = withDefaults(
     defineProps<{
       // 表格密度：由页面持有，密度菜单只负责切换
       size?: SizeProps;
       // 列设置列表：由页面把当前列配置传进来
-      columns?: Column[];
+      columns?: ToolbarColumn[];
       // 搜索框：绑定的字段名与占位文案
       searchKey?: string;
       searchPlaceholder?: string;
@@ -228,10 +231,7 @@
     (e: 'create'): void;
     (e: 'update:size', value: SizeProps): void;
     // 列显示切换与拖拽排序仍由页面处理数据
-    (
-      e: 'toggleColumn',
-      payload: { column: Column; index: number; checked: boolean }
-    ): void;
+    (e: 'toggleColumn', payload: ColumnTogglePayload): void;
     (e: 'sortColumn', payload: { oldIndex: number; newIndex: number }): void;
   }>();
 
@@ -421,7 +421,11 @@
     emit('update:size', value as SizeProps);
   };
 
-  const handleToggleColumn = (column: Column, index: number, checked: any) => {
+  const handleToggleColumn = (
+    column: ToolbarColumn,
+    index: number,
+    checked: any
+  ) => {
     const next = Array.isArray(checked) ? checked.length > 0 : Boolean(checked);
     column.checked = next;
     emit('toggleColumn', { column, index, checked: next });

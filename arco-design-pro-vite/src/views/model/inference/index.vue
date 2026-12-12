@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div class="container container-fill">
     <a-card class="general-card">
       <page-header
         v-model:tab="activeTab"
@@ -23,6 +23,7 @@
             :columns="presetColumns"
             :pagination="false"
             :bordered="false"
+            :scroll="{ x: 958 }"
           >
             <template #service="{ record }">
               <a-space direction="vertical" :size="0" class="cell-stack">
@@ -77,6 +78,7 @@
             :columns="customColumns"
             :pagination="false"
             :bordered="false"
+            :scroll="{ x: 1062 }"
           >
             <template #endpointName="{ record }">
               <a-space direction="vertical" :size="0" class="cell-stack">
@@ -331,28 +333,34 @@
     {
       title: t('modelInference.columns.service'),
       dataIndex: 'service',
+      width: 170,
       slotName: 'service',
     },
     {
       title: t('modelInference.columns.modelId'),
       dataIndex: 'modelId',
+      width: 228,
       slotName: 'modelId',
     },
     {
       title: t('modelInference.columns.billing'),
       dataIndex: 'billing',
+      width: 106,
     },
     {
       title: t('modelInference.columns.project'),
       dataIndex: 'project',
+      width: 72,
     },
     {
       title: t('modelInference.columns.createdAt'),
       dataIndex: 'createdAt',
+      width: 168,
     },
     {
       title: t('modelInference.columns.operations'),
       slotName: 'operations',
+      width: 214,
     },
   ]);
 
@@ -360,37 +368,45 @@
     {
       title: t('modelInference.columns.endpoint'),
       dataIndex: 'endpointName',
+      width: 206,
       slotName: 'endpointName',
     },
     {
       title: t('modelInference.columns.service'),
       dataIndex: 'service',
+      width: 176,
       slotName: 'service',
     },
     {
       title: t('modelInference.columns.status'),
       dataIndex: 'status',
+      width: 56,
       slotName: 'status',
     },
     {
       title: t('modelInference.columns.billing'),
       dataIndex: 'billing',
+      width: 105,
     },
     {
       title: t('modelInference.columns.project'),
       dataIndex: 'project',
+      width: 72,
     },
     {
       title: t('modelInference.columns.createdAt'),
       dataIndex: 'createdAt',
+      width: 168,
     },
     {
       title: t('modelInference.columns.creator'),
       dataIndex: 'creator',
+      width: 64,
     },
     {
       title: t('modelInference.columns.operations'),
       slotName: 'operations',
+      width: 216,
     },
   ]);
 </script>

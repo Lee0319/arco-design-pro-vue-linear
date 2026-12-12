@@ -1,4 +1,6 @@
 export default {
+  'menu.network.plaza': 'Network Topology',
+  'menu.network.inference': 'Devices',
   'menu.network.batchInference': 'Config Deployment',
   'menu.network.fineTune': 'Policy Tuning',
   'menu.network.warehouse': 'Asset Repository',

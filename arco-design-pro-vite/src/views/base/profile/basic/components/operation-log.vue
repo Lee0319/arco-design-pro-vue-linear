@@ -4,19 +4,22 @@
       {{ $t('basicProfile.title.operationLog') }}
     </div>
     <a-spin :loading="loading" style="width: 100%">
-      <a-table :data="renderData" size="medium">
+      <a-table :data="renderData" size="medium" :scroll="{ x: 716 }">
         <template #columns>
           <a-table-column
             :title="$t('basicProfile.column.contentNumber')"
             data-index="contentNumber"
+            :width="120"
           />
           <a-table-column
             :title="$t('basicProfile.column.updateContent')"
             data-index="updateContent"
+            :width="220"
           />
           <a-table-column
             :title="$t('basicProfile.column.status')"
             data-index="status"
+            :width="100"
           >
             <template #cell="{ record }">
               <a-badge
@@ -32,8 +35,12 @@
           <a-table-column
             :title="$t('basicProfile.column.updateTime')"
             data-index="updateTime"
+            :width="180"
           />
-          <a-table-column :title="$t('basicProfile.column.operation')">
+          <a-table-column
+            :title="$t('basicProfile.column.operation')"
+            :width="96"
+          >
             <template #cell>
               <a-button type="text">{{
                 $t('basicProfile.cell.view')

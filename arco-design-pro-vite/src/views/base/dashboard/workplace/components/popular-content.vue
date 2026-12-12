@@ -32,7 +32,7 @@
           :pagination="false"
           :bordered="false"
           size="medium"
-          :scroll="{ x: '100%', y: '264px' }"
+          :scroll="{ x: 500, y: '264px' }"
         >
           <template #columns>
             <a-table-column
@@ -40,7 +40,7 @@
               data-index="key"
               :width="60"
             ></a-table-column>
-            <a-table-column title="内容标题" data-index="title">
+            <a-table-column title="内容标题" data-index="title" :width="200">
               <template #cell="{ record }">
                 <a-typography-paragraph
                   :ellipsis="{

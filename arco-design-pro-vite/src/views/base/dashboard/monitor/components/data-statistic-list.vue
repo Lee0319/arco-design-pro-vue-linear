@@ -10,6 +10,7 @@
       }"
       :border="false"
       :pagination="false"
+      :scroll="{ x: 570 }"
     />
     <a-typography-text type="secondary" class="data-statistic-list-tip">
       {{ $t('monitor.list.tip.rotations') }} {{ data.length }}
@@ -59,6 +60,7 @@
     return [
       {
         title: t('monitor.list.title.order'),
+        width: 60,
         render({
           rowIndex,
         }: {
@@ -72,6 +74,7 @@
       },
       {
         title: t('monitor.list.title.cover'),
+        width: 140,
         render({
           record,
         }: {
@@ -89,14 +92,17 @@
       {
         title: t('monitor.list.title.name'),
         dataIndex: 'name',
+        width: 120,
       },
       {
         dataIndex: 'duration',
         title: t('monitor.list.title.duration'),
+        width: 110,
       },
       {
         dataIndex: 'id',
         title: t('monitor.list.title.id'),
+        width: 100,
       },
     ];
   });

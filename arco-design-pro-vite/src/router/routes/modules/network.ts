@@ -35,22 +35,11 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
       {
         path: '',
         name: 'NetworkPlazaPage',
-        component: () => import('@/views/network/plaza/index.vue'),
+        component: () => import('@/views/network/placeholder/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],
           // 菜单高亮跟随一级菜单项
-          activeMenu: 'NetworkPlaza',
-        },
-      },
-      {
-        path: 'detail/:id',
-        name: 'NetworkPlazaDetail',
-        component: () => import('@/views/network/plaza/detail/index.vue'),
-        meta: {
-          requiresAuth: true,
-          roles: ['*'],
-          hideInMenu: true,
           activeMenu: 'NetworkPlaza',
         },
       },
@@ -72,7 +61,7 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
       {
         path: '',
         name: 'NetworkInferencePage',
-        component: () => import('@/views/network/inference/index.vue'),
+        component: () => import('@/views/network/placeholder/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],

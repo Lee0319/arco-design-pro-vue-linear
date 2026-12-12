@@ -36,26 +36,29 @@
         >
           {{ $t('modelPlaza.viewDetail') }}
         </a-button>
-        <a-button
-          type="primary"
-          class="model-actions-use"
-          @click.stop="$emit('use', item)"
-        >
-          {{ $t('modelPlaza.useNow') }}
-        </a-button>
-        <a-dropdown
-          trigger="hover"
-          position="br"
-          @popup-visible-change="menuVisible = $event"
-        >
-          <a-button type="primary" class="model-actions-more" @click.stop>
-            <icon-down />
+        <!-- 「立即使用」与更多箭头拼为一体，用按钮组自带的中缝分隔 -->
+        <a-button-group class="model-actions-group">
+          <a-button
+            type="primary"
+            class="model-actions-use"
+            @click.stop="$emit('use', item)"
+          >
+            {{ $t('modelPlaza.useNow') }}
           </a-button>
-          <template #content>
-            <a-doption>{{ $t('modelPlaza.apiDoc') }}</a-doption>
-            <a-doption>{{ $t('modelPlaza.addToFavorite') }}</a-doption>
-          </template>
-        </a-dropdown>
+          <a-dropdown
+            trigger="hover"
+            position="br"
+            @popup-visible-change="menuVisible = $event"
+          >
+            <a-button type="primary" class="model-actions-more" @click.stop>
+              <icon-down />
+            </a-button>
+            <template #content>
+              <a-doption>{{ $t('modelPlaza.apiDoc') }}</a-doption>
+              <a-doption>{{ $t('modelPlaza.addToFavorite') }}</a-doption>
+            </template>
+          </a-dropdown>
+        </a-button-group>
       </div>
     </div>
   </div>
@@ -200,6 +203,10 @@
   }
 
   .model-actions-detail {
+    flex: 1;
+  }
+
+  .model-actions-group {
     flex: 1;
   }
 

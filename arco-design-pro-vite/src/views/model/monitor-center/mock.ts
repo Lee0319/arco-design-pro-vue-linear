@@ -6,8 +6,6 @@ export interface MetricItem {
   precision: number;
   // 值后面的副数值或单位，如 "/ 18"、"%"、"/s"
   suffix: string;
-  // 是否展示说明文案，文案取自语言包 modelMonitor.caption.<key>
-  caption: boolean;
   // 迷你折线的采样点
   points: number[];
 }
@@ -21,8 +19,6 @@ const wave = (seed: number) =>
   );
 
 const flat = (value: number) => Array.from({ length: 20 }, () => value);
-
-export const UPDATED_AT = '2026-11-09 22:24:20';
 
 export const WINDOW_OPTIONS = [
   { value: '15m', label: 'modelMonitor.window.15m' },
@@ -38,7 +34,6 @@ export const METRICS: MetricItem[] = [
     value: 18,
     precision: 0,
     suffix: '/ 18',
-    caption: true,
     points: flat(18),
   },
   {
@@ -46,7 +41,6 @@ export const METRICS: MetricItem[] = [
     value: 0,
     precision: 0,
     suffix: '%',
-    caption: true,
     points: flat(0),
   },
   {
@@ -54,7 +48,6 @@ export const METRICS: MetricItem[] = [
     value: 1.4,
     precision: 1,
     suffix: '/ 9.8',
-    caption: false,
     points: wave(0.4),
   },
   {
@@ -62,7 +55,6 @@ export const METRICS: MetricItem[] = [
     value: 2820.9,
     precision: 1,
     suffix: '/ 448.9',
-    caption: true,
     points: wave(2.1),
   },
   {
@@ -70,7 +62,6 @@ export const METRICS: MetricItem[] = [
     value: 2.4,
     precision: 1,
     suffix: '/ 2.5 s',
-    caption: true,
     points: wave(3.6),
   },
   {
@@ -78,7 +69,6 @@ export const METRICS: MetricItem[] = [
     value: 48.8,
     precision: 1,
     suffix: '/ 49.2 ms',
-    caption: true,
     points: flat(48.8),
   },
   {
@@ -86,7 +76,6 @@ export const METRICS: MetricItem[] = [
     value: 0,
     precision: 0,
     suffix: '',
-    caption: false,
     points: flat(0),
   },
   {
@@ -94,7 +83,6 @@ export const METRICS: MetricItem[] = [
     value: 0,
     precision: 0,
     suffix: '/s',
-    caption: false,
     points: flat(0),
   },
 ];

@@ -49,7 +49,7 @@
   };
   // 系列色自上而下 25% → 1% 的线性渐变，形成半透明曲面
   const areaGradient = (hex: string) => ({
-    type: 'linear',
+    type: 'linear' as const,
     x: 0,
     y: 0,
     x2: 0,

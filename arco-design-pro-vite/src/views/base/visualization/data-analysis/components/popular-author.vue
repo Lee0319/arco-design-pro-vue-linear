@@ -13,7 +13,7 @@
         :bordered="false"
         style="margin-bottom: 20px"
         size="medium"
-        :scroll="{ x: '100%', y: '350px' }"
+        :scroll="{ x: 400, y: '350px' }"
       >
         <template #columns>
           <a-table-column
@@ -25,6 +25,7 @@
           <a-table-column
             :title="$t('dataAnalysis.popularAuthor.column.author')"
             data-index="author"
+            :width="140"
           >
           </a-table-column>
           <a-table-column

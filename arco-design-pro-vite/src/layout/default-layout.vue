@@ -148,7 +148,7 @@
   .layout-content {
     height: 100vh;
     overflow: hidden;
-    background: #f6f6fc;
+    background: #f6f7fc;
     transition: padding 0.2s cubic-bezier(0.34, 0.69, 0.1, 1);
 
     // 内容区不再整体滚动，交给页面自己的 .container 滚动

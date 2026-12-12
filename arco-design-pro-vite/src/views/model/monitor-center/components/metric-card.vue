@@ -4,10 +4,6 @@
       <a-statistic :title="label" :value="value" :precision="precision">
         <template v-if="suffix" #suffix>&#160;{{ suffix }}</template>
       </a-statistic>
-      <!-- 无说明的指标也占一行，保证各卡折线在同一水平线上 -->
-      <a-typography-text type="secondary">
-        {{ caption || '\u00A0' }}
-      </a-typography-text>
       <Chart :option="chartOption" height="40px" />
     </a-space>
   </a-card>
@@ -26,12 +22,10 @@
       precision?: number;
       // 数值后缀：副数值或单位
       suffix?: string;
-      // 指标说明
-      caption?: string;
       // 迷你折线采样点
       points: number[];
     }>(),
-    { precision: 0, suffix: '', caption: '' }
+    { precision: 0, suffix: '' }
   );
 
   const { chartOption } = useChartOption(() => {
@@ -61,6 +55,8 @@
         {
           type: 'line',
           data: props.points,
+          // 圆滑曲线
+          smooth: true,
           symbol: 'none',
           lineStyle: { color: `rgb(${primary})`, width: 1.5 },
           areaStyle: hasWave ? { color: `rgba(${primary}, 0.12)` } : undefined,
@@ -80,5 +76,14 @@
   // 仅做栅格等高，卡片外观全部交给主题包
   .metric-card {
     height: 100%;
+
+    // 内边距 16px、内部行间距 4px：覆盖 global.less 里 Space/栅格的 20px 全局规则
+    :deep(.arco-card-body) {
+      padding: 16px;
+    }
+
+    :deep(.arco-card-body .arco-space) {
+      row-gap: 4px !important;
+    }
   }
 </style>

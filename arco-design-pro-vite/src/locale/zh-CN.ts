@@ -19,8 +19,6 @@ import localeModelMonitorCenter from '@/views/model/monitor-center/locale/zh-CN'
 import localeModelPlaza from '@/views/model/plaza/locale/zh-CN';
 import localeModelInference from '@/views/model/inference/locale/zh-CN';
 import localeModelPlaceholder from '@/views/model/placeholder/locale/zh-CN';
-import localeNetworkPlaza from '@/views/network/plaza/locale/zh-CN';
-import localeNetworkInference from '@/views/network/inference/locale/zh-CN';
 import localeNetworkPlaceholder from '@/views/network/placeholder/locale/zh-CN';
 
 import localeDataAnalysis from '@/views/base/visualization/data-analysis/locale/zh-CN';
@@ -75,8 +73,6 @@ export default {
   ...localeModelPlaza,
   ...localeModelInference,
   ...localeModelPlaceholder,
-  ...localeNetworkPlaza,
-  ...localeNetworkInference,
   ...localeNetworkPlaceholder,
   ...localeDataAnalysis,
   ...localeMultiDAnalysis,

@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div class="container container-fill">
     <!-- 骨架取自 /list/search-table：container → 单张 general-card → 页头 + 筛选 + 表格 -->
     <a-card class="general-card">
       <page-header
@@ -23,38 +23,18 @@
 
       <a-space direction="vertical" fill :size="16">
         <!-- 运行指标：卡片网格模块借用 /dashboard/workplace -->
-        <a-space direction="vertical" fill :size="12">
-          <a-row align="center" justify="space-between">
-            <a-typography-text bold>
-              {{ t('modelMonitor.section.metrics') }}
-            </a-typography-text>
-            <a-space :size="16" align="center">
-              <a-space :size="8" align="center">
-                <a-switch v-model="followLatest" />
-                <a-typography-text type="secondary">
-                  {{ t('modelMonitor.followLatest') }}
-                </a-typography-text>
-              </a-space>
-              <a-typography-text type="secondary">
-                <icon-clock-circle />
-                &#160;{{ t('modelMonitor.updatedAt', { time: updatedAt }) }}
-              </a-typography-text>
-            </a-space>
-          </a-row>
-
-          <a-grid :cols="24" :col-gap="12" :row-gap="12">
-            <a-grid-item
-              v-for="item in metrics"
-              :key="item.key"
-              :span="{ xs: 24, sm: 12, md: 8, lg: 6, xl: 6, xxl: 3 }"
-            >
-              <metric-card v-bind="item" />
-            </a-grid-item>
-          </a-grid>
-        </a-space>
+        <a-grid class="metric-grid" :cols="24" :col-gap="16" :row-gap="16">
+          <a-grid-item
+            v-for="item in metrics"
+            :key="item.key"
+            :span="{ xs: 24, sm: 12, md: 8, lg: 6, xl: 6, xxl: 3 }"
+          >
+            <metric-card v-bind="item" />
+          </a-grid-item>
+        </a-grid>
 
         <!-- 服务清单 -->
-        <div>
+        <div class="service-section">
           <table-toolbar
             v-model:size="size"
             :columns="columnSettingList"
@@ -64,7 +44,6 @@
           >
             <template #title>
               <a-space :size="8" align="center">
-                <icon-apps />
                 {{ t('modelMonitor.service.title') }}
                 <a-tag color="green" size="small">
                   {{
@@ -87,9 +66,13 @@
             @sort-change="handleSortChange"
           >
             <template #name="{ record }">
-              <a-space direction="vertical" :size="2">
+              <a-space class="service-name" direction="vertical" :size="2" fill>
                 <a-typography-text bold>{{ record.name }}</a-typography-text>
-                <a-typography-text type="secondary" ellipsis>
+                <a-typography-text
+                  class="service-runtime"
+                  type="secondary"
+                  ellipsis
+                >
                   {{ record.runtime }}
                 </a-typography-text>
               </a-space>
@@ -135,30 +118,25 @@
   import PageHeader from '@/components/business/page-header.vue';
   import RealtimeQuery from '@/components/business/realtime-query.vue';
   import TableToolbar from '@/components/business/table-toolbar.vue';
-  import type { QueryFilterField } from '@/components/business/types';
+  import type {
+    ColumnTogglePayload,
+    QueryFilterField,
+    ToolbarColumn,
+  } from '@/components/business/types';
   import MetricCard from './components/metric-card.vue';
-  import {
-    METRICS,
-    SERVICES,
-    UPDATED_AT,
-    WINDOW_OPTIONS,
-    ServiceRow,
-  } from './mock';
+  import { METRICS, SERVICES, WINDOW_OPTIONS, ServiceRow } from './mock';
 
-  type Column = TableColumnData & { checked?: boolean };
   type SizeProps = 'mini' | 'small' | 'medium' | 'large';
 
   const { t } = useI18n();
 
   const loading = ref(false);
   const size = ref<SizeProps>('medium');
-  const followLatest = ref(true);
   // 时间粒度：与实时查询的切换组联动
   const activeWindow = ref('1h');
   // 搜索框当前值（请求 ID / Trace ID）
   const keyword = ref('');
   const timeRange = ref<(string | number | Date)[]>([]);
-  const updatedAt = ref(UPDATED_AT);
 
   const windowOptions = computed(() =>
     WINDOW_OPTIONS.map((item) => ({ value: item.value, label: t(item.label) }))
@@ -175,20 +153,9 @@
       value: item.value,
       precision: item.precision,
       suffix: item.suffix,
-      caption: item.caption ? t(`modelMonitor.caption.${item.key}`) : '',
       points: item.points,
     }))
   );
-
-  const pad = (value: number) => String(value).padStart(2, '0');
-  const timeText = () => {
-    const date = new Date();
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
-      date.getDate()
-    )} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(
-      date.getSeconds()
-    )}`;
-  };
 
   // 毫秒以上自动换算成秒，与指标卡的展示口径一致
   const duration = (ms: number) =>
@@ -197,7 +164,6 @@
   const refresh = () => {
     loading.value = true;
     window.setTimeout(() => {
-      updatedAt.value = timeText();
       loading.value = false;
     }, 300);
   };
@@ -321,21 +287,20 @@
   const columns = computed<TableColumnData[]>(() =>
     columnOrder.value
       .map((key) => columnDefs.value[key])
-      .filter((column) => visibleColumns.value.includes(column.dataIndex))
+      .filter((column) =>
+        visibleColumns.value.includes(String(column.dataIndex))
+      )
   );
 
   // 列设置面板：顺序与可见状态由页面持有
-  const columnSettingList = computed<Column[]>(() =>
+  const columnSettingList = computed<ToolbarColumn[]>(() =>
     columnOrder.value.map((key) => ({
       ...columnDefs.value[key],
       checked: visibleColumns.value.includes(key),
     }))
   );
 
-  const handleToggleColumn = (payload: {
-    column: Column;
-    checked: boolean;
-  }) => {
+  const handleToggleColumn = (payload: ColumnTogglePayload) => {
     const key = String(payload.column.dataIndex);
     visibleColumns.value = payload.checked
       ? [...visibleColumns.value, key]
@@ -367,3 +332,28 @@
     name: 'ModelMonitorCenter',
   };
 </script>
+
+<style scoped lang="less">
+  // 服务名列两行间距 2px：fill 会命中 global.less 对 .arco-space-fill 的
+  // row-gap 20px 全局规则，这里用更高特异性压回 2px
+  .service-name.arco-space-vertical {
+    row-gap: 2px !important;
+  }
+
+  // 服务名下方运行信息：12px、去默认下边距、颜色走主题 token
+  .service-runtime {
+    font-size: 12px;
+    margin: 0;
+    color: var(--color-text-3);
+  }
+
+  // 服务列表区块上边距 12px
+  .service-section {
+    padding: 12px 0 0;
+  }
+
+  // 指标卡片间距 16px：覆盖 global.less 中 .arco-grid 的 20px 全局规则
+  .metric-grid {
+    gap: 16px !important;
+  }
+</style>

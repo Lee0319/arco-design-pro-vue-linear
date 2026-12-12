@@ -39,6 +39,7 @@
         :data="renderData"
         :bordered="false"
         :size="size"
+        :scroll="{ x: 980 }"
         @page-change="onPageChange"
       >
         <template #index="{ rowIndex }">
@@ -283,41 +284,50 @@
     {
       title: t('searchTable.columns.index'),
       dataIndex: 'index',
+      width: 46,
       slotName: 'index',
     },
     {
       title: t('searchTable.columns.number'),
       dataIndex: 'number',
+      width: 90,
     },
     {
       title: t('searchTable.columns.name'),
       dataIndex: 'name',
+      width: 112,
     },
     {
       title: t('searchTable.columns.contentType'),
       dataIndex: 'contentType',
+      width: 132,
       slotName: 'contentType',
     },
     {
       title: t('searchTable.columns.filterType'),
       dataIndex: 'filterType',
+      width: 90,
     },
     {
       title: t('searchTable.columns.count'),
       dataIndex: 'count',
+      width: 74,
     },
     {
       title: t('searchTable.columns.createdTime'),
       dataIndex: 'createdTime',
+      width: 188,
     },
     {
       title: t('searchTable.columns.status'),
       dataIndex: 'status',
+      width: 92,
       slotName: 'status',
     },
     {
       title: t('searchTable.columns.operations'),
       dataIndex: 'operations',
+      width: 156,
       slotName: 'operations',
     },
   ]);

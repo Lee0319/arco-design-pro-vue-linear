@@ -46,6 +46,8 @@
 
     &-content {
       flex: 1;
+      // 允许收缩到比内容更窄，表格才能在卡片内部横向滚动
+      min-width: 0;
       padding: 0 20px;
     }
 
