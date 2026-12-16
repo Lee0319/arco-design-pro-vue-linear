@@ -269,7 +269,7 @@
   const cloneColumns = ref<Column[]>([]);
   const showColumns = ref<Column[]>([]);
 
-  const size = ref<SizeProps>('medium');
+  const size = ref<SizeProps>('large');
 
   const basePagination: Pagination = {
     current: 1,

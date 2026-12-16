@@ -164,7 +164,8 @@
     margin-bottom: 12px;
   }
   .percent-text {
-    margin-left: 16px;
+    margin: 0 0 0 8px;
+    padding: 8px 0 0 0;
   }
   .chart {
     width: 100%;
