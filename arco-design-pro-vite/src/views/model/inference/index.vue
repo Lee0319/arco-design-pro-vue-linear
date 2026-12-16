@@ -23,7 +23,7 @@
             :columns="presetColumns"
             :pagination="false"
             :bordered="false"
-            :scroll="{ x: 958 }"
+            :scroll="{ x: 982 }"
           >
             <template #service="{ record }">
               <a-space direction="vertical" :size="0" class="cell-stack">
@@ -37,7 +37,7 @@
             </template>
             <template #modelId="{ record }">
               <a-space direction="vertical" :size="0" class="cell-stack">
-                <span>{{ record.modelId }}</span>
+                <span class="cell-main">{{ record.modelId }}</span>
                 <span class="cell-sub">{{ record.endpoint }}</span>
               </a-space>
             </template>
@@ -78,7 +78,7 @@
             :columns="customColumns"
             :pagination="false"
             :bordered="false"
-            :scroll="{ x: 1062 }"
+            :scroll="{ x: 1123 }"
           >
             <template #endpointName="{ record }">
               <a-space direction="vertical" :size="0" class="cell-stack">
@@ -90,7 +90,7 @@
             </template>
             <template #service="{ record }">
               <a-space direction="vertical" :size="0" class="cell-stack">
-                <span>{{ record.service }}</span>
+                <span class="cell-main">{{ record.service }}</span>
                 <span class="cell-sub">
                   {{ $t('modelInference.fromPlaza') }}
                 </span>
@@ -335,32 +335,38 @@
       dataIndex: 'service',
       width: 170,
       slotName: 'service',
+      fixed: 'left',
     },
     {
       title: t('modelInference.columns.modelId'),
       dataIndex: 'modelId',
       width: 228,
       slotName: 'modelId',
+      ellipsis: true,
     },
     {
       title: t('modelInference.columns.billing'),
       dataIndex: 'billing',
       width: 106,
+      ellipsis: true,
     },
     {
       title: t('modelInference.columns.project'),
       dataIndex: 'project',
-      width: 72,
+      width: 96,
+      ellipsis: true,
     },
     {
       title: t('modelInference.columns.createdAt'),
       dataIndex: 'createdAt',
       width: 168,
+      ellipsis: true,
     },
     {
       title: t('modelInference.columns.operations'),
       slotName: 'operations',
       width: 214,
+      fixed: 'right',
     },
   ]);
 
@@ -370,43 +376,51 @@
       dataIndex: 'endpointName',
       width: 206,
       slotName: 'endpointName',
+      fixed: 'left',
     },
     {
       title: t('modelInference.columns.service'),
       dataIndex: 'service',
       width: 176,
       slotName: 'service',
+      ellipsis: true,
     },
     {
       title: t('modelInference.columns.status'),
       dataIndex: 'status',
-      width: 56,
+      width: 76,
       slotName: 'status',
+      ellipsis: true,
     },
     {
       title: t('modelInference.columns.billing'),
       dataIndex: 'billing',
       width: 105,
+      ellipsis: true,
     },
     {
       title: t('modelInference.columns.project'),
       dataIndex: 'project',
-      width: 72,
+      width: 96,
+      ellipsis: true,
     },
     {
       title: t('modelInference.columns.createdAt'),
       dataIndex: 'createdAt',
       width: 168,
+      ellipsis: true,
     },
     {
       title: t('modelInference.columns.creator'),
       dataIndex: 'creator',
-      width: 64,
+      width: 80,
+      ellipsis: true,
     },
     {
       title: t('modelInference.columns.operations'),
       slotName: 'operations',
       width: 216,
+      fixed: 'right',
     },
   ]);
 </script>
@@ -419,6 +433,12 @@
 
 <style scoped lang="less">
   .container {
+    .cell-main {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .cell-link {
       color: rgb(var(--primary-6));
       line-height: 20px;
@@ -426,13 +446,23 @@
     }
 
     .cell-stack {
+      width: 100%;
       line-height: 20px;
+    }
+
+    .cell-link {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .cell-sub {
       color: var(--color-text-3);
       font-size: 12px;
       line-height: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 </style>

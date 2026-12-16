@@ -100,7 +100,7 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 16px;
+    padding: 20px;
     background-color: var(--color-bg-2);
     border: 1px solid var(--color-border-2);
     border-radius: 8px;
@@ -130,7 +130,7 @@
     color: var(--color-white);
     font-weight: 600;
     font-size: 18px;
-    border-radius: 10px;
+    border-radius: 8px;
   }
 
   .model-name {
@@ -198,23 +198,27 @@
   }
 
   .model-actions {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
 
   .model-actions-detail {
-    flex: 1;
+    min-width: 0;
   }
 
   .model-actions-group {
-    flex: 1;
+    display: flex;
+    min-width: 0;
   }
 
   .model-actions-use {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .model-actions-more {
+    flex: none;
     padding: 0 8px;
   }
 </style>
