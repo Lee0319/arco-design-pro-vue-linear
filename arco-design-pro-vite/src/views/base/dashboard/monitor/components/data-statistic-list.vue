@@ -4,6 +4,7 @@
       :columns="columns"
       :data="data"
       row-key="id"
+      size="medium"
       :row-selection="{
         type: 'checkbox',
         showCheckedAll: true,
