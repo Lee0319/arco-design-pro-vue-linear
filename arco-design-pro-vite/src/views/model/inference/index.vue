@@ -23,6 +23,7 @@
             :columns="presetColumns"
             :pagination="false"
             :bordered="false"
+            size="medium"
             :scroll="{ x: 982 }"
           >
             <template #service="{ record }">
@@ -78,6 +79,7 @@
             :columns="customColumns"
             :pagination="false"
             :bordered="false"
+            size="medium"
             :scroll="{ x: 1123 }"
           >
             <template #endpointName="{ record }">

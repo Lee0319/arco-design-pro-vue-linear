@@ -47,7 +47,7 @@ export const PRESET_SERVICE_LIST: PresetServiceItem[] = createRows((index) => ({
 
 export const CUSTOM_SERVICE_LIST: CustomServiceItem[] = createRows((index) => ({
   id: `custom-${index}`,
-  endpointName: 'XXXXXXXX接入点',
+  endpointName: '测试接入点',
   endpoint: `ep-m-2026071412405${index % 10}-g9mhn`,
   service: 'Doubao-Seed-Evolving',
   status: 'normal',
