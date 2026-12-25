@@ -5,6 +5,7 @@
   import type { RouteMeta } from 'vue-router';
   import { useAppStore } from '@/store';
   import { openWindow, regexUrl } from '@/utils';
+  import useSubsystem from '@/hooks/subsystem';
   import useMenuTree from './use-menu-tree';
 
   export default defineComponent({
@@ -103,6 +104,17 @@
           appStore.updateSettings({ menuCollapse: val });
       };
 
+      const { subsystems, currentSubsystem, switchSubsystem } = useSubsystem();
+
+      // 顶部菜单展示子系统而非页面菜单：点击即切换子系统（跳其首页），
+      // 页面菜单始终由左侧栏/移动端抽屉的纵向菜单承担
+      const renderSubsystemItems = () =>
+        subsystems.value.map((item) => (
+          <a-menu-item key={item.id} onClick={() => switchSubsystem(item.id)}>
+            {t(item.locale)}
+          </a-menu-item>
+        ));
+
       const renderSubMenu = () => {
         function travel(_route: RouteRecordRaw[], nodes = []) {
           if (_route) {
@@ -148,13 +160,15 @@
           v-model:open-keys={openKeys.value}
           show-collapse-button={appStore.device !== 'mobile'}
           auto-open={false}
-          selected-keys={selectedKey.value}
+          selected-keys={
+            isHorizontal.value ? [currentSubsystem.value.id] : selectedKey.value
+          }
           auto-open-selected={true}
           level-indent={34}
           style="height: 100%;width:100%;"
           onCollapse={setCollapse}
         >
-          {renderSubMenu()}
+          {isHorizontal.value ? renderSubsystemItems() : renderSubMenu()}
         </a-menu>
       );
     },

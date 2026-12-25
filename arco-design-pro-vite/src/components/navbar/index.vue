@@ -318,7 +318,8 @@
     padding: 12px 20px;
   }
 
-  // 顶部菜单一级项文字 16px，「…」溢出项同为 pop-header 结构一并生效
+  // 顶部菜单一级项文字 16px（子系统项为 menu-item，「…」溢出项为 pop-header）
+  .center-side :deep(.arco-menu-item),
   .center-side :deep(.arco-menu-pop-header) {
     font-size: 16px;
   }
