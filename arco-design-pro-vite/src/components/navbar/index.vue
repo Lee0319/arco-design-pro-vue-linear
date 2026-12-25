@@ -318,6 +318,11 @@
     padding: 12px 20px;
   }
 
+  // 顶部菜单一级项文字 16px，「…」溢出项同为 pop-header 结构一并生效
+  .center-side :deep(.arco-menu-pop-header) {
+    font-size: 16px;
+  }
+
   .center-side :deep(.arco-menu-selected-label) {
     display: none;
   }
@@ -338,7 +343,7 @@
     li {
       display: flex;
       align-items: center;
-      padding: 0 10px;
+      padding: 0 8px;
     }
 
     a {
