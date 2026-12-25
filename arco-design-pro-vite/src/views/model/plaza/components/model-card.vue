@@ -177,7 +177,7 @@
     margin-top: 12px;
     overflow: hidden;
     color: var(--color-text-2);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 22px;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
