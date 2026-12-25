@@ -1,18 +1,13 @@
 <template>
   <div class="tab-bar-container">
     <a-affix ref="affixRef" :offset-top="offsetTop">
-      <div class="tab-bar-box">
-        <div class="tab-bar-scroll">
-          <div class="tags-wrap">
-            <tab-item
-              v-for="(tag, index) in tagList"
-              :key="tag.fullPath"
-              :index="index"
-              :item-data="tag"
-            />
-          </div>
-        </div>
-        <div class="tag-bar-operation"></div>
+      <div class="tags-wrap">
+        <tab-item
+          v-for="(tag, index) in tagList"
+          :key="tag.fullPath"
+          :index="index"
+          :item-data="tag"
+        />
       </div>
     </a-affix>
   </div>
@@ -36,7 +31,7 @@
     return tabBarStore.getTabList;
   });
   const offsetTop = computed(() => {
-    return appStore.navbar ? 60 : 0;
+    return appStore.navbar ? 56 : 0;
   });
 
   watch(
@@ -60,42 +55,27 @@
 </script>
 
 <style scoped lang="less">
+  // 只保留标签组：无底色、无分割线，左右留白与下方内容区一致
   .tab-bar-container {
-    position: relative;
-    background-color: var(--color-bg-2);
-    .tab-bar-box {
-      display: flex;
-      padding: 0 0 0 20px;
-      background-color: var(--color-bg-2);
-      border-bottom: 1px solid var(--color-border);
-      .tab-bar-scroll {
-        height: 32px;
-        flex: 1;
-        overflow: hidden;
-        .tags-wrap {
-          padding: 4px 0;
-          height: 48px;
-          white-space: nowrap;
-          overflow-x: auto;
+    padding: 0 8px;
 
-          :deep(.arco-tag) {
-            display: inline-flex;
-            align-items: center;
-            margin-right: 6px;
-            cursor: pointer;
-            &:first-child {
-              .arco-tag-close-btn {
-                display: none;
-              }
-            }
+    .tags-wrap {
+      height: 32px;
+      white-space: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+
+      :deep(.arco-tag) {
+        display: inline-flex;
+        align-items: center;
+        margin-right: 6px;
+        cursor: pointer;
+        &:first-child {
+          .arco-tag-close-btn {
+            display: none;
           }
         }
       }
-    }
-
-    .tag-bar-operation {
-      width: 100px;
-      height: 32px;
     }
   }
 </style>
