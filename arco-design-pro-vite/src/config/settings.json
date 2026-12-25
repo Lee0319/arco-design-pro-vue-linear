@@ -9,6 +9,7 @@
   "footer": false,
   "themeColor": "#165DFF",
   "menuWidth": 220,
+  "menuVariant": "sidebar",
   "globalSettings": false,
   "device": "desktop",
   "tabBar": false,

@@ -11,6 +11,7 @@ export interface AppState {
   footer: boolean;
   themeColor: string;
   menuWidth: number;
+  menuVariant: string;
   globalSettings: boolean;
   device: string;
   tabBar: boolean;

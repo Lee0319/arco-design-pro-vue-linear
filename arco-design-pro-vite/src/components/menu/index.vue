@@ -8,8 +8,12 @@
   import useMenuTree from './use-menu-tree';
 
   export default defineComponent({
+    props: {
+      // 显式指定方向；不传时跟随「顶部菜单」开关
+      mode: { type: String, default: '' },
+    },
     emit: ['collapse'],
-    setup() {
+    setup(props) {
       const { t } = useI18n();
       const appStore = useAppStore();
       const router = useRouter();
@@ -25,7 +29,9 @@
         },
       });
 
-      const topMenu = computed(() => appStore.topMenu);
+      const isHorizontal = computed(
+        () => props.mode === 'horizontal' || (!props.mode && appStore.topMenu)
+      );
       const openKeys = ref<string[]>([]);
       const selectedKey = ref<string[]>([]);
 
@@ -102,9 +108,11 @@
           if (_route) {
             _route.forEach((element) => {
               // This is demo, modify nodes as needed
-              const icon = element?.meta?.icon
-                ? () => h(compile(`<${element?.meta?.icon}/>`))
-                : null;
+              // 顶部菜单模式不显示图标
+              const icon =
+                !isHorizontal.value && element?.meta?.icon
+                  ? () => h(compile(`<${element?.meta?.icon}/>`))
+                  : null;
               const node =
                 element?.children && element?.children.length !== 0 ? (
                   <a-sub-menu
@@ -135,7 +143,7 @@
 
       return () => (
         <a-menu
-          mode={topMenu.value ? 'horizontal' : 'vertical'}
+          mode={isHorizontal.value ? 'horizontal' : 'vertical'}
           v-model:collapsed={collapsed.value}
           v-model:open-keys={openKeys.value}
           show-collapse-button={appStore.device !== 'mobile'}

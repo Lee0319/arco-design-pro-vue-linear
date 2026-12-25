@@ -18,7 +18,7 @@
       </a-space>
     </div>
     <div class="center-side">
-      <Menu v-if="topMenu" />
+      <Menu v-if="topMenu" mode="horizontal" />
     </div>
     <ul class="right-side">
       <li>
@@ -310,6 +310,22 @@
 
   .center-side {
     flex: 1;
+  }
+
+  // Arco 横向菜单按 60px 头部设计，这里导航栏是 56px：上下内边距 12px，
+  // 选中态不显示下划线，避免撑出纵向滚动条
+  .center-side :deep(.arco-menu-inner) {
+    padding: 12px 20px;
+  }
+
+  .center-side :deep(.arco-menu-selected-label) {
+    display: none;
+  }
+
+  // 下拉菜单项下方 16px 的悬停过渡区同步收窄，它会把内层撑出滚动条
+  .center-side :deep(.arco-menu-pop::after) {
+    bottom: -12px;
+    height: 12px;
   }
 
   .right-side {

@@ -37,18 +37,11 @@
   const { copy } = useClipboard();
   const visible = computed(() => appStore.globalSettings);
   const contentOpts = computed(() => [
-    { name: 'settings.navbar', key: 'navbar', defaultVal: appStore.navbar },
-    {
-      name: 'settings.menu',
-      key: 'menu',
-      defaultVal: appStore.menu,
-    },
     {
       name: 'settings.topMenu',
       key: 'topMenu',
       defaultVal: appStore.topMenu,
     },
-    { name: 'settings.footer', key: 'footer', defaultVal: appStore.footer },
     { name: 'settings.tabBar', key: 'tabBar', defaultVal: appStore.tabBar },
     {
       name: 'settings.menuFromServer',
@@ -60,6 +53,16 @@
       key: 'menuWidth',
       defaultVal: appStore.menuWidth,
       type: 'number',
+    },
+    {
+      name: 'settings.menuVariant',
+      key: 'menuVariant',
+      defaultVal: appStore.menuVariant,
+      type: 'radioButton',
+      options: (['sidebar', 'floating', 'inset'] as const).map((value) => ({
+        value,
+        label: t(`settings.menuVariant.${value}`),
+      })),
     },
   ]);
   const othersOpts = computed(() => [

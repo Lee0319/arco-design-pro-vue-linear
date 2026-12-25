@@ -1,5 +1,8 @@
 <template>
-  <a-layout class="layout" :class="{ mobile: appStore.hideMenu }">
+  <a-layout
+    class="layout"
+    :class="[`menu-${appStore.menuVariant}`, { mobile: appStore.hideMenu }]"
+  >
     <div v-if="navbar" class="layout-navbar">
       <NavBar />
     </div>
@@ -13,12 +16,12 @@
           :collapsed="collapsed"
           :collapsible="true"
           :width="menuWidth"
-          :style="{ paddingTop: navbar ? navbarHeight : '' }"
+          :style="siderStyle"
           :hide-trigger="true"
           @collapse="setCollapsed"
         >
           <div class="menu-wrapper">
-            <Menu />
+            <Menu mode="vertical" />
           </div>
         </a-layout-sider>
         <a-drawer
@@ -30,7 +33,7 @@
           :closable="false"
           @cancel="drawerCancel"
         >
-          <Menu />
+          <Menu mode="vertical" />
         </a-drawer>
         <a-layout class="layout-content" :style="paddingStyle">
           <TabBar v-if="appStore.tabBar" />
@@ -63,10 +66,19 @@
   useResponsive(true);
   const navbarHeight = '56px';
   const navbar = computed(() => appStore.navbar);
-  const renderMenu = computed(() => appStore.menu && !appStore.topMenu);
+  const renderMenu = computed(() => appStore.menu);
   const hideMenu = computed(() => appStore.hideMenu);
   const menuWidth = computed(() => {
     return appStore.menuCollapse ? 48 : appStore.menuWidth;
+  });
+  // 菜单外观（menuVariant）：sidebar 贴边 / floating 浮动 / inset 内嵌
+  const isFloating = computed(() => appStore.menuVariant === 'floating');
+  const siderStyle = computed(() => {
+    if (isFloating.value) {
+      const top = navbar.value ? 56 : 8;
+      return { top: `${top}px`, height: `calc(100% - ${top + 8}px)` };
+    }
+    return { paddingTop: navbar.value ? navbarHeight : '' };
   });
   const collapsed = computed(() => {
     return appStore.menuCollapse;
@@ -74,7 +86,7 @@
   const paddingStyle = computed(() => {
     const paddingLeft =
       renderMenu.value && !hideMenu.value
-        ? { paddingLeft: `${menuWidth.value}px` }
+        ? { paddingLeft: `${menuWidth.value + (isFloating.value ? 20 : 0)}px` }
         : {};
     const paddingTop = navbar.value ? { paddingTop: navbarHeight } : {};
     return { ...paddingLeft, ...paddingTop };
@@ -143,6 +155,18 @@
     height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
+  }
+
+  // 菜单外观「浮动」：侧栏变成四周留边的卡片
+  &.menu-floating .layout-sider {
+    left: 8px;
+    background-color: var(--color-bg-2);
+    border: 0.5px solid var(--color-border-2);
+    border-radius: 12px;
+
+    :deep(.arco-menu .arco-menu-inner) {
+      padding: 8px 4px;
+    }
   }
 
   .layout-content {
