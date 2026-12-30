@@ -1,0 +1,15 @@
+export default {
+  'networkTraffic.title': '流量统计',
+  'networkTraffic.desc': '查看全网吞吐、连接与链路流量分布',
+  'networkTraffic.metric.throughput': '总吞吐',
+  'networkTraffic.metric.ingress': '入向带宽',
+  'networkTraffic.metric.egress': '出向带宽',
+  'networkTraffic.metric.connections': '活跃连接',
+  'networkTraffic.metric.latency': '平均时延',
+  'networkTraffic.metric.loss': '丢包率',
+  'networkTraffic.topLinks.title': '链路流量 TopN',
+  'networkTraffic.topLinks.link': '链路',
+  'networkTraffic.topLinks.ingress': '入向 Mbps',
+  'networkTraffic.topLinks.egress': '出向 Mbps',
+  'networkTraffic.topLinks.utilization': '利用率',
+};

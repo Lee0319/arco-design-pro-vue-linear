@@ -20,6 +20,19 @@ import localeModelPlaza from '@/views/model/plaza/locale/zh-CN';
 import localeModelInference from '@/views/model/inference/locale/zh-CN';
 import localeModelPlaceholder from '@/views/model/placeholder/locale/zh-CN';
 import localeNetworkPlaceholder from '@/views/network/placeholder/locale/zh-CN';
+import localeNetworkTopology from '@/views/network/topology/locale/zh-CN';
+import localeNetworkDevices from '@/views/network/devices/locale/zh-CN';
+import localeNetworkAlarms from '@/views/network/alarms/locale/zh-CN';
+import localeNetworkTraffic from '@/views/network/traffic/locale/zh-CN';
+import localeNetworkConfigPush from '@/views/network/config-push/locale/zh-CN';
+import localeNetworkAssets from '@/views/network/assets/locale/zh-CN';
+import localeNetworkCollection from '@/views/network/collection/locale/zh-CN';
+import localeNetworkPolicy from '@/views/network/policy/locale/zh-CN';
+import localeNetworkTemplates from '@/views/network/templates/locale/zh-CN';
+import localeNetworkControllers from '@/views/network/controllers/locale/zh-CN';
+import localeNetworkVirtualNetwork from '@/views/network/virtual-network/locale/zh-CN';
+import localeNetworkProbe from '@/views/network/probe/locale/zh-CN';
+import localeNetworkAuditLog from '@/views/network/audit-log/locale/zh-CN';
 
 import localeDataAnalysis from '@/views/base/visualization/data-analysis/locale/zh-CN';
 import localeMultiDAnalysis from '@/views/base/visualization/multi-dimension-data-analysis/locale/zh-CN';
@@ -72,6 +85,19 @@ export default {
   ...localeModelInference,
   ...localeModelPlaceholder,
   ...localeNetworkPlaceholder,
+  ...localeNetworkTopology,
+  ...localeNetworkDevices,
+  ...localeNetworkAlarms,
+  ...localeNetworkTraffic,
+  ...localeNetworkConfigPush,
+  ...localeNetworkAssets,
+  ...localeNetworkCollection,
+  ...localeNetworkPolicy,
+  ...localeNetworkTemplates,
+  ...localeNetworkControllers,
+  ...localeNetworkVirtualNetwork,
+  ...localeNetworkProbe,
+  ...localeNetworkAuditLog,
   ...localeDataAnalysis,
   ...localeMultiDAnalysis,
   ...localeSuccess,

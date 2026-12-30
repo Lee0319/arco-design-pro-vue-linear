@@ -1,0 +1,23 @@
+export default {
+  'networkCollection.title': 'Data Collection',
+  'networkCollection.desc':
+    'Manage collection tasks for device status, traffic and telemetry',
+  'networkCollection.searchPlaceholder': 'Search by task name or target',
+  'networkCollection.filter.protocol': 'Protocol',
+  'networkCollection.filter.status': 'Status',
+  'networkCollection.protocol.snmp': 'SNMP',
+  'networkCollection.protocol.netflow': 'NetFlow',
+  'networkCollection.protocol.telemetry': 'Telemetry',
+  'networkCollection.protocol.cli': 'CLI',
+  'networkCollection.status.running': 'Running',
+  'networkCollection.status.stopped': 'Stopped',
+  'networkCollection.status.error': 'Error',
+  'networkCollection.columns.name': 'Task',
+  'networkCollection.columns.target': 'Target',
+  'networkCollection.columns.protocol': 'Protocol',
+  'networkCollection.columns.interval': 'Interval',
+  'networkCollection.columns.lastRun': 'Last Run',
+  'networkCollection.columns.status': 'Status',
+  'networkCollection.start.success': 'Task started',
+  'networkCollection.stop.success': 'Task stopped',
+};

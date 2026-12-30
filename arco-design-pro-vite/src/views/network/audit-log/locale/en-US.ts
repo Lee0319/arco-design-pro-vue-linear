@@ -1,0 +1,20 @@
+export default {
+  'networkAuditLog.title': 'Audit Log',
+  'networkAuditLog.desc':
+    'Track logins, config changes, policy updates and alarm acknowledgements',
+  'networkAuditLog.searchPlaceholder': 'Search by operator, target or summary',
+  'networkAuditLog.filter.action': 'Action',
+  'networkAuditLog.action.login': 'Login',
+  'networkAuditLog.action.config': 'Config Change',
+  'networkAuditLog.action.policy': 'Policy Update',
+  'networkAuditLog.action.ack': 'Alarm Ack',
+  'networkAuditLog.action.delete': 'Delete',
+  'networkAuditLog.result.success': 'Success',
+  'networkAuditLog.result.failure': 'Failure',
+  'networkAuditLog.columns.time': 'Time',
+  'networkAuditLog.columns.operator': 'Operator',
+  'networkAuditLog.columns.action': 'Type',
+  'networkAuditLog.columns.target': 'Target',
+  'networkAuditLog.columns.summary': 'Summary',
+  'networkAuditLog.columns.result': 'Result',
+};

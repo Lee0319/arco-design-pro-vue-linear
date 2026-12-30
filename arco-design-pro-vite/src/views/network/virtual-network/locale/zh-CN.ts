@@ -1,0 +1,17 @@
+export default {
+  'networkVirtualNetwork.title': '虚拟网络',
+  'networkVirtualNetwork.desc': '管理 VPC 网段、子网、安全组与关联实例',
+  'networkVirtualNetwork.searchPlaceholder': '搜索 VPC 名称或网段',
+  'networkVirtualNetwork.filter.status': '状态',
+  'networkVirtualNetwork.status.active': '使用中',
+  'networkVirtualNetwork.status.idle': '空闲',
+  'networkVirtualNetwork.columns.name': 'VPC 名称',
+  'networkVirtualNetwork.columns.cidr': '网段 CIDR',
+  'networkVirtualNetwork.columns.subnets': '子网数',
+  'networkVirtualNetwork.columns.securityGroups': '安全组',
+  'networkVirtualNetwork.columns.instances': '关联实例',
+  'networkVirtualNetwork.columns.status': '状态',
+  'networkVirtualNetwork.columns.operations': '操作',
+  'networkVirtualNetwork.actions.detail': '详情',
+  'networkVirtualNetwork.detail.title': '虚拟网络详情',
+};

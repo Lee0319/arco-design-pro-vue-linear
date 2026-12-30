@@ -1,0 +1,22 @@
+export default {
+  'networkAssets.title': 'Asset Repository',
+  'networkAssets.desc':
+    'Register devices, links, ports, VLANs and IP pools in one place',
+  'networkAssets.searchPlaceholder': 'Search by asset name or identifier',
+  'networkAssets.filter.type': 'Type',
+  'networkAssets.type.device': 'Device',
+  'networkAssets.type.link': 'Link',
+  'networkAssets.type.port': 'Port',
+  'networkAssets.type.vlan': 'VLAN',
+  'networkAssets.type.ipPool': 'IP Pool',
+  'networkAssets.status.inUse': 'In Use',
+  'networkAssets.status.idle': 'Idle',
+  'networkAssets.status.reserved': 'Reserved',
+  'networkAssets.card.identifier': 'Identifier',
+  'networkAssets.card.zone': 'Zone',
+  'networkAssets.zone.core': 'Core',
+  'networkAssets.zone.aggregation': 'Aggregation',
+  'networkAssets.zone.access': 'Access',
+  'networkAssets.zone.edge': 'Edge',
+  'networkAssets.empty': 'No matching assets',
+};

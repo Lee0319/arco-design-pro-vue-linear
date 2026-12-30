@@ -8,6 +8,8 @@
       <table-toolbar
         v-model:size="size"
         :columns="showColumns"
+        :show-density="true"
+        :show-columns="true"
         @refresh="search"
         @toggle-column="handleChange"
         @sort-column="handleColumnSort"

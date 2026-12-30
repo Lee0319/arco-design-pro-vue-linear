@@ -35,13 +35,7 @@
 
         <!-- 服务清单 -->
         <div class="service-section">
-          <table-toolbar
-            v-model:size="size"
-            :columns="columnSettingList"
-            @refresh="refresh"
-            @toggle-column="handleToggleColumn"
-            @sort-column="handleColumnSort"
-          >
+          <table-toolbar @refresh="refresh">
             <template #title>
               <a-space :size="8" align="center">
                 {{ t('modelMonitor.service.title') }}
@@ -60,7 +54,7 @@
             :columns="columns"
             :data="rows"
             :bordered="false"
-            :size="size"
+            size="medium"
             :pagination="pagination"
             :scroll="{ x: 1180 }"
             @sort-change="handleSortChange"
@@ -102,7 +96,7 @@
               {{ record.running }} / {{ record.waiting }}
             </template>
             <template #kvCache="{ record }">
-              <a-progress :percent="record.kvCache" size="small" />
+              <progress-cell :percent="record.kvCache * 100" />
             </template>
           </a-table>
         </div>
@@ -118,20 +112,14 @@
   import PageHeader from '@/components/business/page-header.vue';
   import RealtimeQuery from '@/components/business/realtime-query.vue';
   import TableToolbar from '@/components/business/table-toolbar.vue';
-  import type {
-    ColumnTogglePayload,
-    QueryFilterField,
-    ToolbarColumn,
-  } from '@/components/business/types';
-  import MetricCard from './components/metric-card.vue';
+  import type { QueryFilterField } from '@/components/business/types';
+  import MetricCard from '@/components/business/metric-card.vue';
+  import ProgressCell from '@/components/business/progress-cell.vue';
   import { METRICS, SERVICES, WINDOW_OPTIONS, ServiceRow } from './mock';
-
-  type SizeProps = 'mini' | 'small' | 'medium' | 'large';
 
   const { t } = useI18n();
 
   const loading = ref(false);
-  const size = ref<SizeProps>('medium');
   // 时间粒度：与实时查询的切换组联动
   const activeWindow = ref('1h');
   // 搜索框当前值（请求 ID / Trace ID）
@@ -213,109 +201,62 @@
     return list;
   });
 
-  // 列顺序固定为 dataIndex 序列，列设置拖拽只调整这个序列
-  const columnOrder = ref<string[]>([
-    'name',
-    'status',
-    'health',
-    'readyReplicas',
-    'reqPerSec',
-    'ttftP95',
-    'running',
-    'kvCache',
-  ]);
-
-  const visibleColumns = ref<string[]>([...columnOrder.value]);
-
-  const columnDefs = computed<Record<string, TableColumnData>>(() => ({
-    name: {
+  const columns = computed<TableColumnData[]>(() => [
+    {
       title: t('modelMonitor.table.service'),
       dataIndex: 'name',
       slotName: 'name',
       width: 280,
     },
-    status: {
+    {
       title: t('modelMonitor.table.status'),
       dataIndex: 'status',
       slotName: 'status',
       width: 110,
       sortable: { sortDirections: ['ascend', 'descend'] },
     },
-    health: {
+    {
       title: t('modelMonitor.table.health'),
       dataIndex: 'health',
       slotName: 'health',
       width: 190,
     },
-    readyReplicas: {
+    {
       title: t('modelMonitor.table.replicas'),
       dataIndex: 'readyReplicas',
       slotName: 'replicas',
       width: 100,
       sortable: { sortDirections: ['ascend', 'descend'] },
     },
-    reqPerSec: {
+    {
       title: t('modelMonitor.table.reqPerSec'),
       dataIndex: 'reqPerSec',
       slotName: 'reqPerSec',
       width: 110,
       sortable: { sortDirections: ['ascend', 'descend'] },
     },
-    ttftP95: {
+    {
       title: t('modelMonitor.table.ttft'),
       dataIndex: 'ttftP95',
       slotName: 'ttft',
       width: 140,
       sortable: { sortDirections: ['ascend', 'descend'] },
     },
-    running: {
+    {
       title: t('modelMonitor.table.running'),
       dataIndex: 'running',
       slotName: 'running',
       width: 190,
       sortable: { sortDirections: ['ascend', 'descend'] },
     },
-    kvCache: {
+    {
       title: t('modelMonitor.table.kvCache'),
       dataIndex: 'kvCache',
       slotName: 'kvCache',
       width: 230,
       sortable: { sortDirections: ['ascend', 'descend'] },
     },
-  }));
-
-  const columns = computed<TableColumnData[]>(() =>
-    columnOrder.value
-      .map((key) => columnDefs.value[key])
-      .filter((column) =>
-        visibleColumns.value.includes(String(column.dataIndex))
-      )
-  );
-
-  // 列设置面板：顺序与可见状态由页面持有
-  const columnSettingList = computed<ToolbarColumn[]>(() =>
-    columnOrder.value.map((key) => ({
-      ...columnDefs.value[key],
-      checked: visibleColumns.value.includes(key),
-    }))
-  );
-
-  const handleToggleColumn = (payload: ColumnTogglePayload) => {
-    const key = String(payload.column.dataIndex);
-    visibleColumns.value = payload.checked
-      ? [...visibleColumns.value, key]
-      : visibleColumns.value.filter((item) => item !== key);
-  };
-
-  const handleColumnSort = (payload: {
-    oldIndex: number;
-    newIndex: number;
-  }) => {
-    const next = [...columnOrder.value];
-    const [moved] = next.splice(payload.oldIndex, 1);
-    next.splice(payload.newIndex, 0, moved);
-    columnOrder.value = next;
-  };
+  ]);
 
   const pagination = computed(() => ({
     total: rows.value.length,

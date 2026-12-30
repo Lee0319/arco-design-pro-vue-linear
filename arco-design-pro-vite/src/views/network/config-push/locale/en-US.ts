@@ -1,0 +1,28 @@
+export default {
+  'networkConfigPush.title': 'Config Deployment',
+  'networkConfigPush.desc':
+    'Push flow entries and ACL rules to devices, with status tracking and rollback',
+  'networkConfigPush.searchPlaceholder': 'Search by rule name or target device',
+  'networkConfigPush.filter.type': 'Type',
+  'networkConfigPush.filter.status': 'Status',
+  'networkConfigPush.type.flow': 'Flow Entry',
+  'networkConfigPush.type.acl': 'ACL',
+  'networkConfigPush.status.pushed': 'Pushed',
+  'networkConfigPush.status.pending': 'Pending',
+  'networkConfigPush.status.failed': 'Failed',
+  'networkConfigPush.status.rolled_back': 'Rolled Back',
+  'networkConfigPush.columns.name': 'Rule',
+  'networkConfigPush.columns.type': 'Type',
+  'networkConfigPush.columns.target': 'Target',
+  'networkConfigPush.columns.match': 'Match',
+  'networkConfigPush.columns.status': 'Status',
+  'networkConfigPush.columns.lastPush': 'Last Push',
+  'networkConfigPush.columns.operations': 'Actions',
+  'networkConfigPush.actions.push': 'Push',
+  'networkConfigPush.actions.rollback': 'Rollback',
+  'networkConfigPush.rollback.title': 'Rollback this rule?',
+  'networkConfigPush.rollback.content':
+    'The rule will be removed from the device. Continue?',
+  'networkConfigPush.push.success': 'Rule pushed',
+  'networkConfigPush.rollback.success': 'Rule rolled back',
+};

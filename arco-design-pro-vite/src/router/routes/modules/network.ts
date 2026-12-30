@@ -13,20 +13,19 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
     path: '/network',
     name: 'network',
     component: DEFAULT_LAYOUT,
-    redirect: '/network/plaza',
+    redirect: '/network/topology',
     meta: {
       requiresAuth: true,
       hideInMenu: true,
     },
   },
   {
-    path: '/network/plaza',
-    name: 'NetworkPlaza',
+    path: '/network/topology',
+    name: 'NetworkTopology',
     component: DEFAULT_LAYOUT,
     meta: {
-      locale: 'menu.network.plaza',
-      icon: 'icon-apps',
-      // 单页面菜单：不展开子级，直接作为一级菜单项
+      locale: 'menu.network.topology',
+      icon: 'icon-share-alt',
       hideChildrenInMenu: true,
       requiresAuth: true,
       order: 0,
@@ -34,25 +33,23 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
     children: [
       {
         path: '',
-        name: 'NetworkPlazaPage',
-        component: () => import('@/views/network/placeholder/index.vue'),
+        name: 'NetworkTopologyPage',
+        component: () => import('@/views/network/topology/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],
-          // 菜单高亮跟随一级菜单项
-          activeMenu: 'NetworkPlaza',
+          activeMenu: 'NetworkTopology',
         },
       },
     ],
   },
   {
-    path: '/network/inference',
-    name: 'NetworkInference',
+    path: '/network/devices',
+    name: 'NetworkDevices',
     component: DEFAULT_LAYOUT,
     meta: {
-      locale: 'menu.network.inference',
-      icon: 'icon-robot',
-      // 单页面菜单：不展开子级，直接作为一级菜单项
+      locale: 'menu.network.devices',
+      icon: 'icon-computer',
       hideChildrenInMenu: true,
       requiresAuth: true,
       order: 1,
@@ -60,24 +57,23 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
     children: [
       {
         path: '',
-        name: 'NetworkInferencePage',
-        component: () => import('@/views/network/placeholder/index.vue'),
+        name: 'NetworkDevicesPage',
+        component: () => import('@/views/network/devices/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],
-          // 菜单高亮跟随一级菜单项
-          activeMenu: 'NetworkInference',
+          activeMenu: 'NetworkDevices',
         },
       },
     ],
   },
   {
-    path: '/network/batch-inference',
-    name: 'NetworkBatchInference',
+    path: '/network/controllers',
+    name: 'NetworkControllers',
     component: DEFAULT_LAYOUT,
     meta: {
-      locale: 'menu.network.batchInference',
-      icon: 'icon-experiment',
+      locale: 'menu.network.controllers',
+      icon: 'icon-cloud',
       hideChildrenInMenu: true,
       requiresAuth: true,
       order: 2,
@@ -85,23 +81,23 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
     children: [
       {
         path: '',
-        name: 'NetworkBatchInferencePage',
-        component: () => import('@/views/network/placeholder/index.vue'),
+        name: 'NetworkControllersPage',
+        component: () => import('@/views/network/controllers/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],
-          activeMenu: 'NetworkBatchInference',
+          activeMenu: 'NetworkControllers',
         },
       },
     ],
   },
   {
-    path: '/network/fine-tune',
-    name: 'NetworkFineTune',
+    path: '/network/assets',
+    name: 'NetworkAssets',
     component: DEFAULT_LAYOUT,
     meta: {
-      locale: 'menu.network.fineTune',
-      icon: 'icon-tool',
+      locale: 'menu.network.assets',
+      icon: 'icon-storage',
       hideChildrenInMenu: true,
       requiresAuth: true,
       order: 3,
@@ -109,23 +105,23 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
     children: [
       {
         path: '',
-        name: 'NetworkFineTunePage',
-        component: () => import('@/views/network/placeholder/index.vue'),
+        name: 'NetworkAssetsPage',
+        component: () => import('@/views/network/assets/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],
-          activeMenu: 'NetworkFineTune',
+          activeMenu: 'NetworkAssets',
         },
       },
     ],
   },
   {
-    path: '/network/warehouse',
-    name: 'NetworkWarehouse',
+    path: '/network/virtual-network',
+    name: 'NetworkVirtualNetwork',
     component: DEFAULT_LAYOUT,
     meta: {
-      locale: 'menu.network.warehouse',
-      icon: 'icon-storage',
+      locale: 'menu.network.virtualNetwork',
+      icon: 'icon-share-internal',
       hideChildrenInMenu: true,
       requiresAuth: true,
       order: 4,
@@ -133,23 +129,23 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
     children: [
       {
         path: '',
-        name: 'NetworkWarehousePage',
-        component: () => import('@/views/network/placeholder/index.vue'),
+        name: 'NetworkVirtualNetworkPage',
+        component: () => import('@/views/network/virtual-network/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],
-          activeMenu: 'NetworkWarehouse',
+          activeMenu: 'NetworkVirtualNetwork',
         },
       },
     ],
   },
   {
-    path: '/network/prompt',
-    name: 'NetworkPrompt',
+    path: '/network/config-push',
+    name: 'NetworkConfigPush',
     component: DEFAULT_LAYOUT,
     meta: {
-      locale: 'menu.network.prompt',
-      icon: 'icon-file',
+      locale: 'menu.network.configPush',
+      icon: 'icon-upload',
       hideChildrenInMenu: true,
       requiresAuth: true,
       order: 5,
@@ -157,23 +153,23 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
     children: [
       {
         path: '',
-        name: 'NetworkPromptPage',
-        component: () => import('@/views/network/placeholder/index.vue'),
+        name: 'NetworkConfigPushPage',
+        component: () => import('@/views/network/config-push/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],
-          activeMenu: 'NetworkPrompt',
+          activeMenu: 'NetworkConfigPush',
         },
       },
     ],
   },
   {
-    path: '/network/dataset',
-    name: 'NetworkDataset',
+    path: '/network/policy',
+    name: 'NetworkPolicy',
     component: DEFAULT_LAYOUT,
     meta: {
-      locale: 'menu.network.dataset',
-      icon: 'icon-folder',
+      locale: 'menu.network.policy',
+      icon: 'icon-safe',
       hideChildrenInMenu: true,
       requiresAuth: true,
       order: 6,
@@ -181,23 +177,23 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
     children: [
       {
         path: '',
-        name: 'NetworkDatasetPage',
-        component: () => import('@/views/network/placeholder/index.vue'),
+        name: 'NetworkPolicyPage',
+        component: () => import('@/views/network/policy/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],
-          activeMenu: 'NetworkDataset',
+          activeMenu: 'NetworkPolicy',
         },
       },
     ],
   },
   {
-    path: '/network/monitor',
-    name: 'NetworkMonitor',
+    path: '/network/templates',
+    name: 'NetworkTemplates',
     component: DEFAULT_LAYOUT,
     meta: {
-      locale: 'menu.network.monitor',
-      icon: 'icon-notification',
+      locale: 'menu.network.templates',
+      icon: 'icon-code',
       hideChildrenInMenu: true,
       requiresAuth: true,
       order: 7,
@@ -205,23 +201,23 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
     children: [
       {
         path: '',
-        name: 'NetworkMonitorPage',
-        component: () => import('@/views/network/placeholder/index.vue'),
+        name: 'NetworkTemplatesPage',
+        component: () => import('@/views/network/templates/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],
-          activeMenu: 'NetworkMonitor',
+          activeMenu: 'NetworkTemplates',
         },
       },
     ],
   },
   {
-    path: '/network/usage',
-    name: 'NetworkUsage',
+    path: '/network/collection',
+    name: 'NetworkCollection',
     component: DEFAULT_LAYOUT,
     meta: {
-      locale: 'menu.network.usage',
-      icon: 'icon-bar-chart',
+      locale: 'menu.network.collection',
+      icon: 'icon-import',
       hideChildrenInMenu: true,
       requiresAuth: true,
       order: 8,
@@ -229,12 +225,108 @@ const NETWORK_ROUTES: AppRouteRecordRaw[] = [
     children: [
       {
         path: '',
-        name: 'NetworkUsagePage',
-        component: () => import('@/views/network/placeholder/index.vue'),
+        name: 'NetworkCollectionPage',
+        component: () => import('@/views/network/collection/index.vue'),
         meta: {
           requiresAuth: true,
           roles: ['*'],
-          activeMenu: 'NetworkUsage',
+          activeMenu: 'NetworkCollection',
+        },
+      },
+    ],
+  },
+  {
+    path: '/network/probe',
+    name: 'NetworkProbe',
+    component: DEFAULT_LAYOUT,
+    meta: {
+      locale: 'menu.network.probe',
+      icon: 'icon-eye',
+      hideChildrenInMenu: true,
+      requiresAuth: true,
+      order: 9,
+    },
+    children: [
+      {
+        path: '',
+        name: 'NetworkProbePage',
+        component: () => import('@/views/network/probe/index.vue'),
+        meta: {
+          requiresAuth: true,
+          roles: ['*'],
+          activeMenu: 'NetworkProbe',
+        },
+      },
+    ],
+  },
+  {
+    path: '/network/alarms',
+    name: 'NetworkAlarms',
+    component: DEFAULT_LAYOUT,
+    meta: {
+      locale: 'menu.network.alarms',
+      icon: 'icon-notification',
+      hideChildrenInMenu: true,
+      requiresAuth: true,
+      order: 10,
+    },
+    children: [
+      {
+        path: '',
+        name: 'NetworkAlarmsPage',
+        component: () => import('@/views/network/alarms/index.vue'),
+        meta: {
+          requiresAuth: true,
+          roles: ['*'],
+          activeMenu: 'NetworkAlarms',
+        },
+      },
+    ],
+  },
+  {
+    path: '/network/traffic',
+    name: 'NetworkTraffic',
+    component: DEFAULT_LAYOUT,
+    meta: {
+      locale: 'menu.network.traffic',
+      icon: 'icon-bar-chart',
+      hideChildrenInMenu: true,
+      requiresAuth: true,
+      order: 11,
+    },
+    children: [
+      {
+        path: '',
+        name: 'NetworkTrafficPage',
+        component: () => import('@/views/network/traffic/index.vue'),
+        meta: {
+          requiresAuth: true,
+          roles: ['*'],
+          activeMenu: 'NetworkTraffic',
+        },
+      },
+    ],
+  },
+  {
+    path: '/network/audit-log',
+    name: 'NetworkAuditLog',
+    component: DEFAULT_LAYOUT,
+    meta: {
+      locale: 'menu.network.auditLog',
+      icon: 'icon-history',
+      hideChildrenInMenu: true,
+      requiresAuth: true,
+      order: 12,
+    },
+    children: [
+      {
+        path: '',
+        name: 'NetworkAuditLogPage',
+        component: () => import('@/views/network/audit-log/index.vue'),
+        meta: {
+          requiresAuth: true,
+          roles: ['*'],
+          activeMenu: 'NetworkAuditLog',
         },
       },
     ],

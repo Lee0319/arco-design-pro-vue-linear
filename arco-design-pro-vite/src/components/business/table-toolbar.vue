@@ -1,5 +1,5 @@
 <template>
-  <!-- 表格工具栏：左侧标题（默认「表格标题」），右侧固定刷新/密度/列设置三个图标，业务按钮走 #actions -->
+  <!-- 表格工具栏：左侧标题（默认「表格标题」），右侧默认仅刷新，密度/列设置按 prop 开启，业务按钮走 #actions -->
   <div class="table-toolbar">
     <span class="toolbar-title">
       <slot name="title">
@@ -8,12 +8,15 @@
     </span>
     <a-space class="toolbar-actions">
       <slot name="actions" />
-      <a-tooltip :content="$t('searchTable.actions.refresh')">
+      <a-tooltip
+        v-if="showRefresh"
+        :content="$t('searchTable.actions.refresh')"
+      >
         <div class="action-icon" @click="emit('refresh')"
           ><icon-refresh size="18"
         /></div>
       </a-tooltip>
-      <a-dropdown @select="handleSelectDensity">
+      <a-dropdown v-if="showDensity" @select="handleSelectDensity">
         <a-tooltip :content="$t('searchTable.actions.density')">
           <div class="action-icon"><icon-line-height size="18" /></div>
         </a-tooltip>
@@ -28,7 +31,10 @@
           </a-doption>
         </template>
       </a-dropdown>
-      <a-tooltip :content="$t('searchTable.actions.columnSetting')">
+      <a-tooltip
+        v-if="showColumns && columns.length > 0"
+        :content="$t('searchTable.actions.columnSetting')"
+      >
         <a-popover
           trigger="click"
           position="bl"
@@ -83,10 +89,17 @@
       size?: SizeProps;
       // 列设置列表：由页面把当前列配置传进来
       columns?: ToolbarColumn[];
+      // 右侧操作显隐，默认仅刷新；密度、列设置按需开启
+      showRefresh?: boolean;
+      showDensity?: boolean;
+      showColumns?: boolean;
     }>(),
     {
       size: 'medium',
       columns: () => [],
+      showRefresh: true,
+      showDensity: false,
+      showColumns: false,
     }
   );
 

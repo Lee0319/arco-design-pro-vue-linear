@@ -58,7 +58,7 @@ export const SUBSYSTEMS: SubsystemConfig[] = [
     icon: 'icon-cloud',
     logo: networkLogo,
     prefix: '/network',
-    home: '/network/plaza',
+    home: '/network/topology',
     order: 2,
   },
 ];

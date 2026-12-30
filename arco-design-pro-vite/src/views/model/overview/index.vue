@@ -392,7 +392,7 @@
   import { useRouter } from 'vue-router';
   import type { TableColumnData } from '@arco-design/web-vue/es/table/interface';
   import PageHeader from '@/components/business/page-header.vue';
-  import OverviewCard from './components/overview-card.vue';
+  import OverviewCard from '@/components/business/overview-card.vue';
   import TokenUsageChart from './components/token-usage-chart.vue';
   import { HARDWARE, INFERENCE, QUALITY, TASKS, TOKENS, USAGE } from './mock';
 
