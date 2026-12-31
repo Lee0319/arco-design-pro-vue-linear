@@ -24,12 +24,23 @@
           :sm="12"
           :md="12"
           :lg="8"
-          :xl="6"
+          :xl="8"
+          :xxl="6"
         >
           <a-card class="tpl-card" hoverable>
             <a-space direction="vertical" fill :size="12">
-              <a-space justify="space-between" wrap>
-                <a-typography-text bold>{{ item.name }}</a-typography-text>
+              <a-space class="card-row" wrap fill>
+                <a-space :size="8" align="center">
+                  <span
+                    class="tpl-icon-badge"
+                    :style="iconBadgeStyle(item.type)"
+                  >
+                    <component :is="typeIcon(item.type)" />
+                  </span>
+                  <a-typography-text class="tpl-title" bold>{{
+                    item.name
+                  }}</a-typography-text>
+                </a-space>
                 <a-tag :color="typeColor(item.type)" size="small">
                   {{ t(`networkTemplates.type.${item.type}`) }}
                 </a-tag>
@@ -37,17 +48,19 @@
               <a-typography-text type="secondary">{{
                 item.summary
               }}</a-typography-text>
-              <a-space justify="space-between" align="center">
+              <a-descriptions
+                :data="tplFields(item)"
+                layout="inline-horizontal"
+                :column="1"
+              />
+              <a-space class="card-row" fill align="center">
                 <a-typography-text type="secondary">
-                  {{ t('networkTemplates.card.usage') }} {{ item.usageCount }}
+                  {{ t('networkTemplates.card.updatedAt') }}：{{ item.updatedAt }}
                 </a-typography-text>
-                <a-button type="text" size="small" @click="handleCopy(item)">
+                <a-button type="text" size="medium" @click="handleCopy(item)">
                   {{ t('networkTemplates.actions.copy') }}
                 </a-button>
               </a-space>
-              <a-typography-text type="secondary">
-                {{ t('networkTemplates.card.updatedAt') }} {{ item.updatedAt }}
-              </a-typography-text>
             </a-space>
           </a-card>
         </a-col>
@@ -91,13 +104,25 @@
     },
   ]);
 
-  const typeMap: Record<TemplateType, { color: string }> = {
-    cli: { color: 'blue' },
-    netconf: { color: 'purple' },
-    rest: { color: 'green' },
+  const typeMap: Record<TemplateType, { color: string; icon: string }> = {
+    cli: { color: 'blue', icon: 'IconCommand' },
+    netconf: { color: 'purple', icon: 'IconSettings' },
+    rest: { color: 'green', icon: 'IconCode' },
   };
 
   const typeColor = (type: TemplateType) => typeMap[type].color;
+  const typeIcon = (type: TemplateType) => typeMap[type].icon;
+  const iconBadgeStyle = (type: TemplateType) => {
+    const { color } = typeMap[type];
+    return {
+      backgroundColor: `rgb(var(--${color}-6))`,
+      color: 'var(--color-white)',
+    };
+  };
+
+  const tplFields = (item: TemplateItem) => [
+    { label: t('networkTemplates.card.usage'), value: String(item.usageCount) },
+  ];
 
   const handleSearch = (values: Record<string, any>) => {
     keyword.value = String(values.keyword ?? '');
@@ -132,6 +157,32 @@
 <style scoped lang="less">
   .tpl-card {
     height: 100%;
+
+    :deep(.arco-card-body .arco-space) {
+      row-gap: 12px !important;
+    }
+  }
+
+  .tpl-title {
+    font-size: 16px;
+  }
+
+  .tpl-icon-badge {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    :deep(.arco-icon) {
+      font-size: 14px;
+    }
+  }
+
+  .card-row {
+    justify-content: space-between;
   }
 
   .tpl-empty {

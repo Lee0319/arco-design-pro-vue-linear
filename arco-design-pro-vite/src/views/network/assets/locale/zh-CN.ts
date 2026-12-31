@@ -12,6 +12,7 @@ export default {
   'networkAssets.status.idle': '空闲',
   'networkAssets.status.reserved': '预留',
   'networkAssets.card.identifier': '标识',
+  'networkAssets.card.detail': '规格',
   'networkAssets.card.zone': '区域',
   'networkAssets.zone.core': '核心区',
   'networkAssets.zone.aggregation': '汇聚区',

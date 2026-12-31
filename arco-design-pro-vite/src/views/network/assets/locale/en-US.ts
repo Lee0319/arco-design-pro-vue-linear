@@ -13,6 +13,7 @@ export default {
   'networkAssets.status.idle': 'Idle',
   'networkAssets.status.reserved': 'Reserved',
   'networkAssets.card.identifier': 'Identifier',
+  'networkAssets.card.detail': 'Spec',
   'networkAssets.card.zone': 'Zone',
   'networkAssets.zone.core': 'Core',
   'networkAssets.zone.aggregation': 'Aggregation',

@@ -24,34 +24,40 @@
           :sm="12"
           :md="12"
           :lg="8"
-          :xl="6"
+          :xl="8"
+          :xxl="6"
         >
           <a-card class="asset-card" hoverable>
             <a-space direction="vertical" fill :size="12">
-              <a-space justify="space-between" wrap>
-                <a-typography-text bold>{{ item.name }}</a-typography-text>
+              <a-space class="card-row" wrap fill>
+                <a-space :size="8" align="center">
+                  <span
+                    class="asset-icon-badge"
+                    :style="iconBadgeStyle(item.type)"
+                  >
+                    <component :is="typeIcon(item.type)" />
+                  </span>
+                  <a-typography-text class="asset-title" bold>{{
+                    item.name
+                  }}</a-typography-text>
+                </a-space>
                 <a-tag :color="typeColor(item.type)" size="small">
                   {{ t(`networkAssets.type.${item.type}`) }}
                 </a-tag>
               </a-space>
-              <a-space direction="vertical" :size="4" fill>
+              <a-descriptions
+                :data="assetFields(item)"
+                layout="inline-horizontal"
+                :column="1"
+              />
+              <a-space class="card-row" fill>
                 <a-typography-text type="secondary">
-                  {{ t('networkAssets.card.identifier') }}：{{
-                    item.identifier
-                  }}
+                  {{ t(`networkAssets.zone.${item.zone}`) }}
                 </a-typography-text>
-                <a-typography-text type="secondary">{{
-                  item.detail
-                }}</a-typography-text>
-              </a-space>
-              <a-space justify="space-between">
                 <a-badge
                   :status="statusBadge(item.status)"
                   :text="t(`networkAssets.status.${item.status}`)"
                 />
-                <a-typography-text type="secondary">
-                  {{ t(`networkAssets.zone.${item.zone}`) }}
-                </a-typography-text>
               </a-space>
             </a-space>
           </a-card>
@@ -72,7 +78,12 @@
   import PageHeader from '@/components/business/page-header.vue';
   import RealtimeQuery from '@/components/business/realtime-query.vue';
   import type { QueryFilterField } from '@/components/business/types';
-  import { ASSET_LIST, type AssetStatus, type AssetType } from './mock';
+  import {
+    ASSET_LIST,
+    type AssetItem,
+    type AssetStatus,
+    type AssetType,
+  } from './mock';
 
   const { t } = useI18n();
 
@@ -95,12 +106,12 @@
     },
   ]);
 
-  const typeMap: Record<AssetType, { color: string }> = {
-    device: { color: 'blue' },
-    link: { color: 'green' },
-    port: { color: 'purple' },
-    vlan: { color: 'orange' },
-    ipPool: { color: 'cyan' },
+  const typeMap: Record<AssetType, { color: string; icon: string }> = {
+    device: { color: 'blue', icon: 'IconComputer' },
+    link: { color: 'green', icon: 'IconLink' },
+    port: { color: 'purple', icon: 'IconCommon' },
+    vlan: { color: 'orange', icon: 'IconTag' },
+    ipPool: { color: 'cyan', icon: 'IconStorage' },
   };
 
   const statusMap: Record<
@@ -113,7 +124,20 @@
   };
 
   const typeColor = (type: AssetType) => typeMap[type].color;
+  const typeIcon = (type: AssetType) => typeMap[type].icon;
+  const iconBadgeStyle = (type: AssetType) => {
+    const { color } = typeMap[type];
+    return {
+      backgroundColor: `rgb(var(--${color}-6))`,
+      color: 'var(--color-white)',
+    };
+  };
   const statusBadge = (status: AssetStatus) => statusMap[status].badge;
+
+  const assetFields = (item: AssetItem) => [
+    { label: t('networkAssets.card.identifier'), value: item.identifier },
+    { label: t('networkAssets.card.detail'), value: item.detail },
+  ];
 
   const handleSearch = (values: Record<string, any>) => {
     keyword.value = String(values.keyword ?? '');
@@ -146,6 +170,32 @@
 <style scoped lang="less">
   .asset-card {
     height: 100%;
+
+    :deep(.arco-card-body .arco-space) {
+      row-gap: 12px !important;
+    }
+  }
+
+  .asset-title {
+    font-size: 16px;
+  }
+
+  .card-row {
+    justify-content: space-between;
+  }
+
+  .asset-icon-badge {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    :deep(.arco-icon) {
+      font-size: 14px;
+    }
   }
 
   .assets-empty {
