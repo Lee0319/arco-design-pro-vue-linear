@@ -66,3 +66,63 @@ export const DEVICE_LIST: DeviceItem[] = rows.map(
     };
   }
 );
+
+export const ZONES = ['core', 'aggregation', 'access', 'edge'] as const;
+
+export interface DeviceDraft {
+  name: string;
+  role: DeviceRole;
+  ip: string;
+  zone: string;
+  model?: string;
+  remark?: string;
+  status?: DeviceStatus;
+}
+
+export const buildDevice = (draft: DeviceDraft): DeviceItem => {
+  const status = draft.status ?? 'online';
+  return {
+    id: `device-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+    name: draft.name,
+    role: draft.role,
+    ip: draft.ip,
+    status,
+    model: draft.model || ROLE_MODELS[draft.role][0],
+    version: draft.role === 'controller' ? 'v1.8.2' : 'v2.1.0',
+    ports: ROLE_PORTS[draft.role][0],
+    utilization: status === 'offline' ? 0 : 20,
+    zone: draft.zone,
+    heartbeat: status === 'offline' ? '—' : HEARTBEAT,
+    remark: draft.remark,
+  };
+};
+
+export const DISCOVERY_POOL: DeviceDraft[] = [
+  {
+    name: 'sw-access-03',
+    role: 'switch',
+    ip: '10.2.2.17',
+    zone: 'access',
+    model: 'S5735-L24T4S-A',
+  },
+  {
+    name: 'rt-edge-03',
+    role: 'router',
+    ip: '10.4.2.18',
+    zone: 'edge',
+    model: 'AR6121',
+  },
+  {
+    name: 'sw-agg-03',
+    role: 'switch',
+    ip: '10.1.2.19',
+    zone: 'aggregation',
+    model: 'S6720-30C-EI',
+  },
+  {
+    name: 'ctrl-node-03',
+    role: 'controller',
+    ip: '10.0.2.20',
+    zone: 'core',
+  },
+];
